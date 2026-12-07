@@ -17,9 +17,10 @@ window.FLIX_ADS_CONFIG = {
     IOS_REWARDED_SHOTS: 'ca-app-pub-9939733946730095/8690024054',  // rewarded: +2 shots when the 8 shots run out
     IOS_INTERSTITIAL: 'ca-app-pub-9939733946730095/4226220778',    // interstitial: after every 3rd finished level
     IOS_BANNER: '',
-    ANDROID_REWARDED: '',
-    ANDROID_REWARDED_SHOTS: '',
-    ANDROID_INTERSTITIAL: '',
+    ANDROID_APP_ID: 'ca-app-pub-9939733946730095~1819949631',
+    ANDROID_REWARDED: 'ca-app-pub-9939733946730095/4391427602',
+    ANDROID_REWARDED_SHOTS: 'ca-app-pub-9939733946730095/2534265509',
+    ANDROID_INTERSTITIAL: 'ca-app-pub-9939733946730095/1412755527',
     ANDROID_BANNER: ''
   },
   // No banner in Flix Atış (Kaan, 2026-11-09). Banner at the bottom of the home screen only (never during a run, never with "No Ads"). Off: the home screen's
