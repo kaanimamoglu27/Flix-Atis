@@ -1897,9 +1897,12 @@ function win() {
     $('endStars').querySelectorAll('svg').forEach((s, k) => setTimeout(() => { s.classList.add('show'); if (k < nStars) SFX.star(k); }, 250 + k * 260));
     $('retry3').hidden = false; endAd('double', fe); if (window.FlixAds) window.FlixAds.setScreen('over');
     $('next').querySelector('b').textContent = WLOC(cur) < PER_WORLD - 1 ? 'SONRAKİ' : 'BÖLÜMLER';
-    $('next').onclick = async () => { if ($('next').dataset.busy) return; $('next').dataset.busy = 1; await maybeInterstitial(); delete $('next').dataset.busy; if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); };
+    $('next').onclick = () => endGo(maybeInterstitial, () => { if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); });
   }, BOT ? 50 : 1500);
 }
+// leaving the score card: one break (and at most one ad) per finished level, however often the button is tapped
+let endBusy = false;
+async function endGo(brk, go) { if (endBusy) return; endBusy = true; try { await brk(); } catch (e) { console.warn('break', e); } endBusy = false; go(); }
 // reward ad on the score card: 2x feathers after a win, +2 shots once after running out
 function endAd(kind, fe) {
   const b = $('endAd'); if (!kind || BOT) { b.hidden = true; return; }
@@ -1923,7 +1926,7 @@ function lose() {
     state = 'end'; show('hud', false); show('endL', true);
     $('endT').textContent = 'OLMADI!'; $('endT').className = 'big meh'; $('endW').innerHTML = `${SHOT_LIMIT + (P.bonus || 0)} atış hakkın bitti. Bir daha dene!`;
     $('endStars').innerHTML = ''; $('endRows').innerHTML = '<div class="row"><span>İpucu: atmadan önce sağa sola kaydırıp yolu seç, harita tuşuyla tüm sokağa bak.</span></div>';
-    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = async () => { await maybeLoseAd(); startLevel(cur); }; endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over');
+    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = () => endGo(maybeLoseAd, () => startLevel(cur)); endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over');
   }, BOT ? 50 : 1000);
 }
 
@@ -2070,7 +2073,7 @@ $('adsRow').addEventListener('click', () => { show('setL', false); openShop('fe'
 $('restRow').addEventListener('click', async () => { if (!window.FlixNative) return; $('restT').textContent = '...'; try { await window.FlixNative.restore(); toastShop('Geri yüklendi', 'satın alımların kontrol edildi'); } catch (e) { toastShop('Geri yükleme olmadı', 'internet bağlantını kontrol et'); } $('restT').textContent = 'Geri yükle'; setUI(); });
 $('sndRow').addEventListener('click', () => { SAVE.snd = SAVE.snd ? 0 : 1; save(); setUI(); if (SAVE.snd) audio(); });
 $('vibRow').addEventListener('click', () => { SAVE.vib = SAVE.vib === 0 ? 1 : 0; save(); setUI(); buzz(15); });
-$('back1').addEventListener('click', openHome); $('retry3').addEventListener('click', () => startLevel(cur)); $('menu2').addEventListener('click', openLevels); $('menu3').addEventListener('click', openLevels);
+$('back1').addEventListener('click', openHome); $('retry3').addEventListener('click', () => { if (!endBusy) startLevel(cur); }); $('menu2').addEventListener('click', openLevels); $('menu3').addEventListener('click', () => { if (!endBusy) openLevels(); });
 $('pauseB').addEventListener('click', () => pause(true)); $('resume').addEventListener('click', () => pause(false)); $('retryP').addEventListener('click', () => startLevel(cur));
 $('homeP').addEventListener('click', openHome);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); if (AC) AC.suspend(); } else if (AC) AC.resume(); });
