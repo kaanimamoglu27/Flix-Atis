@@ -336,13 +336,14 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
 <div class="layer" id="setL" hidden>
   <div id="setS"><h2 class="big">AYARLAR</h2>
     <button class="srow" id="sndRow"><span>Ses</span><span id="sndT">Açık</span></button>
+    <button class="srow" id="musRow"><span>Müzik</span><span id="musT">Açık</span></button>
     <button class="srow" id="vibRow"><span>Titreşim</span><span id="vibT">Açık</span></button>
     <button class="srow link" id="adsRow"><span>Reklamlar<small>Reklamsız paket dükkânda</small></span><span id="adsT">Açık</span></button>
     <button class="srow link" id="restRow" hidden><span>Satın alımlar<small>Başka cihazdan aldıkların</small></span><span id="restT">Geri yükle</span></button>
     <button class="srow link" id="privRow" hidden><span>Gizlilik Seçenekleri<small>Privacy Options · reklam izinleri</small></span><span id="privT">Aç</span></button>
     <button class="srow link" data-flixlegal="legal"><span>Yasal Bilgiler<small>Legal &amp; Information</small></span><span>Aç</span></button>
     <button class="srow link" data-flixlegal="about"><span>Hakkında<small>About · Credits</small></span><span>Aç</span></button>
-    <div class="ver">Flix Atış 1.5.9 · FLIX TOYS</div></div>
+    <div class="ver">Flix Atış 1.6.0 · FLIX TOYS</div></div>
   <button class="btn" id="setClose"><b>TAMAM</b></button>
 </div>
 <div class="layer" id="shopL" hidden>
@@ -659,14 +660,14 @@ const SKIN = [0xf1c7a0, 0xd9a27a, 0xa86f4c, 0xffd9b8, 0xc68a5e], CLOTH = [0x1f6f
 const HAIR = [0x2b1d14, 0x5a3a22, 0xc8a060, 0x111111, 0x9a9a9a, 0x8a3a1a];
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 10), SPH = new THREE.SphereGeometry(1, 16, 12);
 function part(geo, mat, sx, sy, sz, x, y, z, par) { const m = new THREE.Mesh(geo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; }
-function limb(par, mat, x, y, len, r, endMat, endR) { const piv = new THREE.Group(); piv.position.set(x, y, 0); par.add(piv); part(CYL, mat, r, len, r, 0, -len / 2, 0, piv); if (endMat) part(SPH, endMat, endR, endR * 0.8, endR * 1.3, 0, -len, endR * 0.3, piv); return piv; }
+function limb(par, mat, x, y, len, r, endMat, endR) { const piv = new THREE.Group(); piv.position.set(x, y, 0); par.add(piv); part(CYL, mat, r, len, r, 0, -len / 2, 0, piv); if (endMat) part(SPH, endMat, endR, endR * 0.8, endR * 1.3, 0, -len, endR * 0.3, piv); part(SPH, mat, r * 1.0, r * 0.8, r * 1.0, 0, 0, 0, piv); return piv; }
 function makePerson(o) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   let sk = std(pick(SKIN), 0.7), cl = std(o.col || pick(CLOTH), 0.75), pn = std(pick([0x22304a, 0x3a3f4a, 0x6b4a2a, 0x1b1330, 0x5a6a80]), 0.8), hr = std(pick(HAIR), 0.8), shoe = std(0x1b1330, 0.6);
   const NS = npcSkin(o.npcSkin); if (NS.cloth) cl = std(NS.cloth, 0.75); if (NS.pants) pn = std(NS.pants, 0.8); if (NS.shoe) shoe = std(NS.shoe, 0.6);
   const legs = [limb(body, pn, -0.1, 0.74, 0.7, 0.085, shoe, 0.09), limb(body, pn, 0.1, 0.74, 0.7, 0.085, shoe, 0.09)];
   if (o.skirt) part(new THREE.ConeGeometry(1, 1, 14), cl, 0.3, 0.42, 0.26, 0, 0.78, 0, body);
-  part(CYL, cl, 0.2, 0.62, 0.15, 0, 1.06, 0, body); part(SPH, cl, 0.2, 0.1, 0.15, 0, 1.37, 0, body);
+  part(CYL, cl, 0.2, 0.62, 0.15, 0, 1.06, 0, body); part(SPH, cl, 0.206, 0.1, 0.156, 0, 1.368, 0, body);
   const arms = [limb(body, cl, -0.27, 1.34, 0.56, 0.06, sk, 0.065), limb(body, cl, 0.27, 1.34, 0.56, 0.06, sk, 0.065)];
   arms[0].rotation.z = -0.12; arms[1].rotation.z = 0.12;
   const head = new THREE.Group(); head.position.set(0, 1.6, 0); body.add(head);
@@ -683,7 +684,7 @@ function makePerson(o) {
   return {g, body, legs, arms, head, eyes, mouth, s};
 }
 function makeCat(o) {
-  { const AS = aniSkin(o.aniSkin); if (!o.aniSkin && AS.id === 'normal' && (CUR_THEME === 'uzay' || LOCAL_ANI[CUR_THEME])) { pick([0]); return CUR_THEME === 'uzay' ? makeAlien() : makeCreature(LOCAL_ANI[CUR_THEME], 'cat'); } if (AS.id !== 'normal') { pick([0]); return makeCreature(AS.id, 'cat'); } }
+  { const AS = aniSkin(o.aniSkin); if (!o.aniSkin && AS.id === 'normal' && (CUR_THEME === 'uzay' || LOCAL_ANI[CUR_THEME])) { pick([0]); return CUR_THEME === 'uzay' ? makeAlien() : makeCreature(LOCAL_ANI[CUR_THEME], 'cat'); } if (AS.id !== 'normal') { if (!o.col || CUR_THEME === 'uzay' || LOCAL_ANI[CUR_THEME]) pick([0]); return makeCreature(AS.id, 'cat'); } }
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const c = std(o.col || pick([0xf0912e, 0x8a8a92, 0x2a2a2e, 0xf4f0e8, 0xc8a070]), 0.8), w = std(0xf4f0e8, 0.8);
   part(SPH, c, 0.17, 0.16, 0.28, 0, 0.27, 0, body);
@@ -758,24 +759,30 @@ function dressPerson(m, NS) {
     part(CYL, std(0xc8ccd6, 0.5), 0.2, 0.06, 0.2, 0, -0.2, 0, m.head);
     part(BOX, std(0xd8dce4, 0.6), 0.3, 0.42, 0.14, 0, 1.08, -0.2, m.body); part(BOX, std(0xe22511, 0.5), 0.1, 0.06, 0.02, -0.07, 1.18, 0.155, m.body);
   }
-  if (NS.cape) { const c = part(BOX, std(NS.cape, 0.7), 0.46, 0.8, 0.025, 0, 1.0, -0.19, m.body); c.rotation.x = 0.14; part(BOX, std(0xffc20e, 0.5), 0.41, 0.06, 0.31, 0, 0.8, 0, m.body); }
-  if (NS.hat === 'cap') { part(CYL, std(0x1f3f7a, 0.6), 0.2, 0.08, 0.2, 0, 0.14, 0, m.head); part(CYL, std(0x1b2440, 0.6), 0.24, 0.02, 0.24, 0, 0.1, 0.04, m.head); part(BOX, std(0xffc20e, 0.3, 0.6), 0.06, 0.05, 0.02, 0, 0.15, 0.2, m.head); part(BOX, std(0xffc20e, 0.3, 0.6), 0.07, 0.08, 0.02, -0.07, 1.2, 0.155, m.body); }
-  if (NS.hat === 'doc') { part(BOX, std(0xf8f8f8, 0.8), 0.36, 0.5, 0.3, 0, 0.8, 0, m.body); const st = part(new THREE.TorusGeometry(1, 0.15, 6, 16, Math.PI), std(0x333333, 0.4), 0.09, 0.12, 0.09, 0, 1.12, 0.15, m.body); st.rotation.z = Math.PI; part(SPH, std(0xbbbbbb, 0.3, 0.6), 0.03, 0.03, 0.03, 0.02, 0.98, 0.16, m.body); }
-  if (NS.hat === 'fire') { part(SPH, std(0xc8302a, 0.4), 0.2, 0.13, 0.22, 0, 0.12, 0.01, m.head); part(CYL, std(0xc8302a, 0.4), 0.26, 0.02, 0.28, 0, 0.06, -0.02, m.head); part(BOX, std(0xffc20e, 0.3, 0.6), 0.08, 0.07, 0.02, 0, 0.16, 0.21, m.head); part(BOX, std(0xffe14a, 0.5), 0.38, 0.05, 0.25, 0, 0.75, 0, m.body); }
-  if (NS.hat === 'cowboy') { part(CYL, std(0x8a5a2a, 0.8), 0.33, 0.02, 0.33, 0, 0.12, 0, m.head); part(CYL, std(0x8a5a2a, 0.8), 0.15, 0.14, 0.15, 0, 0.2, 0, m.head); part(CYL, std(0x3a2a1a, 0.8), 0.155, 0.03, 0.155, 0, 0.15, 0, m.head); part(BOX, std(0xe22511, 0.8), 0.2, 0.06, 0.2, 0, 1.25, 0.05, m.body); }
-  if (NS.hat === 'clown') { part(SPH, std(0xe22511, 0.4), 0.04, 0.04, 0.04, 0, 0, 0.17, m.head); for (const [sx, c] of [[-1, 0xff2bd6], [1, 0x2fa84f]]) part(SPH, std(c, 0.9), 0.1, 0.1, 0.1, sx * 0.13, 0.08, -0.02, m.head); part(CYL, std(0xffffff, 0.8), 0.16, 0.05, 0.16, 0, 1.32, 0, m.body); for (let i = 0; i < 3; i++) part(SPH, std([0xe22511, 0x1f6fd1, 0x2fa84f][i], 0.6), 0.04, 0.04, 0.03, 0, 1.12 - i * 0.12, 0.155, m.body); }
-  if (NS.hat === 'ninja') { part(SPH, std(0x1b1b22, 0.8), 0.175, 0.17, 0.17, 0, 0.01, 0, m.head); part(BOX, std(0xf1c7a0, 0.7), 0.2, 0.05, 0.03, 0, 0.03, 0.155, m.head); part(CYL, std(0xc8102e, 0.7), 0.18, 0.03, 0.18, 0, 0.1, 0, m.head); const t = part(BOX, std(0xc8102e, 0.7), 0.03, 0.18, 0.02, 0.04, 0.02, -0.18, m.head); t.rotation.z = 0.4; part(BOX, std(0xc8102e, 0.7), 0.38, 0.05, 0.27, 0, 0.78, 0, m.body); }
+  if (NS.cape) { const cm = std(NS.cape, 0.7); cm.side = THREE.DoubleSide; const c = part(new THREE.CylinderGeometry(0.2, 0.34, 0.95, 18, 1, true, Math.PI * 0.55, Math.PI * 0.9), cm, 1.08, 1, 0.95, 0, 0.94, -0.015, m.body); c.userData.noInk = true; part(CYL, std(0xffc20e, 0.5), 0.212, 0.06, 0.162, 0, 0.8, 0, m.body); }
+  if (NS.hat === 'cap') { part(SPH, std(0x1f3f7a, 0.6), 0.23, 0.17, 0.23, 0, 0.1, -0.01, m.head); part(CYL, std(0x1b2440, 0.6), 0.226, 0.05, 0.226, 0, 0.09, -0.01, m.head); part(SPH, std(0x10162a, 0.4), 0.15, 0.015, 0.12, 0, 0.075, 0.2, m.head); part(BOX, std(0xffc20e, 0.3, 0.6), 0.06, 0.05, 0.02, 0, 0.16, 0.205, m.head); part(BOX, std(0xffc20e, 0.3, 0.6), 0.07, 0.08, 0.02, -0.07, 1.2, 0.155, m.body); }
+  if (NS.hat === 'doc') { part(new THREE.CylinderGeometry(0.206, 0.25, 0.52, 20), std(0xf8f8f8, 0.8), 1, 1, 0.8, 0, 0.76, 0, m.body); part(BOX, std(0xc8d4dc, 0.8), 0.012, 0.5, 0.012, 0, 0.77, 0.184, m.body).userData.noInk = true; const st = part(new THREE.TorusGeometry(1, 0.15, 6, 16, Math.PI), std(0x333333, 0.4), 0.09, 0.12, 0.09, 0, 1.12, 0.15, m.body); st.rotation.z = Math.PI; part(SPH, std(0xbbbbbb, 0.3, 0.6), 0.03, 0.03, 0.03, 0.02, 0.98, 0.16, m.body); }
+  if (NS.hat === 'fire') { part(SPH, std(0xc8302a, 0.4), 0.2, 0.13, 0.22, 0, 0.12, 0.01, m.head); part(CYL, std(0xc8302a, 0.4), 0.26, 0.02, 0.28, 0, 0.06, -0.02, m.head); part(BOX, std(0xffc20e, 0.3, 0.6), 0.08, 0.07, 0.02, 0, 0.16, 0.21, m.head); part(CYL, std(0xffe14a, 0.5), 0.21, 0.05, 0.16, 0, 0.86, 0, m.body); part(CYL, std(0xffe14a, 0.5), 0.21, 0.04, 0.16, 0, 1.14, 0, m.body); }
+  if (NS.hat === 'cowboy') { part(CYL, std(0x8a5a2a, 0.8), 0.33, 0.02, 0.33, 0, 0.12, 0, m.head); part(SPH, std(0x8a5a2a, 0.8), 0.19, 0.2, 0.2, 0, 0.17, 0, m.head); part(CYL, std(0x3a2a1a, 0.8), 0.196, 0.035, 0.205, 0, 0.155, 0, m.head); part(CYL, std(0xe22511, 0.8), 0.15, 0.06, 0.14, 0, 1.43, 0.01, m.body); { const bn = part(new THREE.ConeGeometry(1, 1, 4), std(0xe22511, 0.8), 0.09, 0.14, 0.03, 0, 1.34, 0.15, m.body); bn.rotation.x = Math.PI - 0.15; } }
+  if (NS.hat === 'clown') { part(SPH, std(0xe22511, 0.4), 0.04, 0.04, 0.04, 0, 0, 0.17, m.head); for (const [sx, c] of [[-1, 0xff2bd6], [1, 0x2fa84f]]) part(SPH, std(c, 0.9), 0.1, 0.1, 0.1, sx * 0.13, 0.08, -0.02, m.head); part(CYL, std(0xffffff, 0.8), 0.23, 0.035, 0.2, 0, 1.43, 0, m.body); for (let i = 0; i < 3; i++) part(SPH, std([0xe22511, 0x1f6fd1, 0x2fa84f][i], 0.6), 0.04, 0.04, 0.03, 0, 1.12 - i * 0.12, 0.155, m.body); }
+  if (NS.hat === 'ninja') { part(SPH, std(0x1b1b22, 0.8), 0.226, 0.226, 0.224, 0, 0.01, -0.004, m.head); part(SPH, std(0xf1c7a0, 0.7), 0.15, 0.048, 0.05, 0, 0.025, 0.185, m.head).userData.noInk = true; for (const sx of [-1, 1]) part(SPH, std(0x111111, 0.3), 0.024, 0.03, 0.015, sx * 0.065, 0.025, 0.228, m.head).userData.noInk = true; part(CYL, std(0xc8102e, 0.7), 0.222, 0.045, 0.22, 0, 0.1, 0, m.head); for (const sx of [-1, 1]) { const t = part(BOX, std(0xc8102e, 0.7), 0.04, 0.2, 0.015, sx * 0.04, 0.0, -0.235, m.head); t.rotation.z = sx * 0.35; } part(CYL, std(0xc8102e, 0.7), 0.21, 0.055, 0.16, 0, 0.82, 0, m.body); }
   if (NS.hat === 'crown') { const gd = std(0xffc20e, 0.25, 0.7); part(CYL, gd, 0.15, 0.08, 0.15, 0, 0.17, 0, m.head); for (let i = 0; i < 5; i++) { const a = i * 1.257; part(new THREE.ConeGeometry(1, 1, 4), gd, 0.03, 0.08, 0.03, Math.sin(a) * 0.14, 0.25, Math.cos(a) * 0.14, m.head); } part(SPH, std(0xc8102e, 0.2), 0.025, 0.025, 0.02, 0, 0.18, 0.15, m.head); }
   if (NS.id === 'futbolcu') { part(BOX, std(0xffffff, 0.7), 0.12, 0.1, 0.02, 0, 1.12, 0.152, m.body); }
 }
 // animal skins: same parts as the cat / dog (body, head, 4 legs, tail) so the walking and reaction code works unchanged
 function makeCreature(id, kind) {
+  const m = makeCreature0(id, kind); m.g.updateMatrixWorld(true);
+  const h = new THREE.Box3().setFromObject(m.g).max.y, lim = kind === 'dog' ? 0.92 : 0.68; if (h > lim) m.g.scale.multiplyScalar(lim / h); return m;
+}
+// a wing on a shoulder joint (the limb cylinders looked like cut pipes)
+function wingOn(body, mat, x, y, z, rx, ry, rz) { const p = new THREE.Group(); p.position.set(x, y, z); body.add(p); part(SPH, mat, rx, ry, rz, 0, -ry * 0.8, 0, p); return p; }
+function makeCreature0(id, kind) {
   if (NEW_ANI.includes(id)) return makeCreature2(id, kind);
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body); const legs = []; let head, tail;
   const leg = (mat, x, y, z, len, r, end, er) => { const l = limb(body, mat, x, y, len, r, end, er); l.position.z = z; legs.push(l); return l; };
   if (id === 'dino') {
     const c = std(0x5fae3a, 0.7), b = std(0xd8e8a0, 0.8), sp = std(0xff9a1a, 0.6);
-    part(SPH, c, 0.2, 0.21, 0.3, 0, 0.36, 0, body); part(SPH, b, 0.15, 0.15, 0.22, 0, 0.32, 0.08, body);
+    part(SPH, c, 0.2, 0.21, 0.3, 0, 0.36, 0, body); part(SPH, b, 0.15, 0.15, 0.22, 0, 0.32, 0.08, body); { const nk = part(CYL, c, 0.085, 0.3, 0.085, 0, 0.55, 0.23, body); nk.rotation.x = 0.4; }
     head = new THREE.Group(); head.position.set(0, 0.66, 0.3); body.add(head);
     part(SPH, c, 0.14, 0.13, 0.19, 0, 0, 0.04, head); part(SPH, b, 0.11, 0.05, 0.15, 0, -0.07, 0.07, head);
     for (const sx of [-1, 1]) { part(SPH, std(0xffffff, 0.3), 0.04, 0.045, 0.03, sx * 0.07, 0.05, 0.15, head); part(SPH, std(0x111111, 0.3), 0.02, 0.028, 0.015, sx * 0.07, 0.05, 0.175, head); }
@@ -793,7 +800,7 @@ function makeCreature(id, kind) {
     tail = new THREE.Group(); tail.position.set(0, 0.1, -0.16); body.add(tail); part(SPH, k, 0.06, 0.03, 0.08, 0, 0.02, 0, tail);
   } else if (id === 'panda') {
     const w = std(0xf8f8f4, 0.8), k = std(0x1b1f2a, 0.7);
-    part(SPH, w, 0.22, 0.21, 0.32, 0, 0.4, 0, body); part(SPH, k, 0.23, 0.12, 0.12, 0, 0.44, 0.1, body);
+    part(SPH, w, 0.22, 0.21, 0.32, 0, 0.4, 0, body); part(SPH, k, 0.222, 0.212, 0.1, 0, 0.405, 0.15, body);
     head = new THREE.Group(); head.position.set(0, 0.62, 0.3); body.add(head);
     part(SPH, w, 0.17, 0.15, 0.15, 0, 0, 0, head); part(SPH, w, 0.08, 0.06, 0.07, 0, -0.05, 0.12, head); part(SPH, k, 0.03, 0.025, 0.02, 0, -0.03, 0.19, head);
     for (const sx of [-1, 1]) { part(SPH, k, 0.06, 0.06, 0.04, sx * 0.13, 0.13, -0.02, head); part(SPH, k, 0.05, 0.04, 0.02, sx * 0.065, 0.03, 0.13, head); part(SPH, std(0xffffff, 0.3), 0.015, 0.015, 0.01, sx * 0.065, 0.035, 0.148, head); }
@@ -807,7 +814,7 @@ function makeCreature(id, kind) {
     const bk = part(new THREE.ConeGeometry(1, 1, 5), y, 0.03, 0.07, 0.03, 0, -0.01, 0.11, head); bk.rotation.x = Math.PI / 2;
     for (const sx of [-1, 1]) part(SPH, std(0x111111, 0.3), 0.016, 0.02, 0.012, sx * 0.05, 0.02, 0.075, head);
     leg(y, -0.06, 0.18, 0.02, 0.16, 0.018, y, 0.035); leg(y, 0.06, 0.18, 0.02, 0.16, 0.018, y, 0.035);
-    const wg1 = leg(w, -0.16, 0.38, -0.02, 0.15, 0.06, w, 0.03), wg2 = leg(w, 0.16, 0.38, -0.02, 0.15, 0.06, w, 0.03); wg1.scale.set(0.6, 1, 1.6); wg2.scale.set(0.6, 1, 1.6);
+    for (const sx of [-1, 1]) legs.push(wingOn(body, w, sx * 0.155, 0.4, -0.02, 0.035, 0.1, 0.13));
     tail = new THREE.Group(); tail.position.set(0, 0.38, -0.18); body.add(tail); for (const [c, a] of [[w, -0.3], [std(0x1b1330, 0.6), 0], [w, 0.3]]) { const f = part(SPH, c, 0.03, 0.12, 0.05, a * 0.2, 0.08, 0, tail); f.rotation.z = a; }
   }
   ink(g, 0.014); if (kind === 'dog') g.scale.setScalar(1.2);
@@ -1053,7 +1060,7 @@ function makeToy() {
     const k = i - 1, piv = new THREE.Group(); piv.position.set(k * 0.12, 0.42, 0); g.add(piv);
     piv.rotation.z = -k * 0.42; piv.rotation.x = k === 0 ? -0.08 : 0.06;
     mesh(lg, new THREE.MeshStandardMaterial({color: c, roughness: 0.45, emissive: c, emissiveIntensity: 0.3, side: THREE.DoubleSide}), 0, 0, 0, piv);
-    const rib = mesh(new THREE.CylinderGeometry(0.012, 0.02, 1.05, 5), std(0xffffff, 0.5), 0, 0.52, 0.012, piv); rib.userData.noInk = true;
+    const rib = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 0.2, 0.4, 0.6, 0.8, 0.93].map((v) => new THREE.Vector3(0, v * 1.25, -0.12 * v * v * 1.25 + 0.004))), 14, 0.011, 5), std(0xffffff, 0.5), 0, 0, 0, piv); rib.userData.noInk = true; // follows the bend of the feather
     fe.push(piv);
   });
   ink(g, 0.022); g.userData.fe = fe; return g;
@@ -1139,24 +1146,206 @@ function stepBody(B, dt, wind, lv) {
 }
 function lvPhys() { return {boxes, bucket, stars: stars.map((s) => s.p), actors: actorsPhys()}; }
 // ---------- audio ----------
-let AC = null;
-function audio() { if (!SAVE.snd) return; if (AC) { if (AC.state !== 'running') AC.resume().catch(() => {}); return; } try { AC = new (window.AudioContext || window.webkitAudioContext)(); const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(0); } catch (e) {} }
-function tone(f, d, type, vol, slide, delay) { if (!AC || !SAVE.snd) return; const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02); }
-function noise(d, vol, f0, f1) { if (!AC || !SAVE.snd) return; const n = AC.sampleRate * d, b = AC.createBuffer(1, n, AC.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = AC.createBufferSource(); s.buffer = b; const fl = AC.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.setValueAtTime(f0, AC.currentTime); fl.frequency.exponentialRampToValueAtTime(f1, AC.currentTime + d); const g = AC.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(AC.destination); s.start(); }
+// >>> FLIX SES
+/* FLIX SES: the sound engine shared by the Flix games. Every instrument is computed here (no samples, no files, no licences).
+   The FLIX signature is four notes: root, fifth, fourth, octave. The feather is kicked up, dips, and is kicked higher.
+   const ses = FlixSes({songs: {menu: {...}}});  ses.unlock() on a tap;  ses.play('menu');  ses.level(0..1);  ses.hit('bell', ses.deg(4), {v: .3}); */
+(function (root) {
+  'use strict';
+  const SR = 32000, TAU = Math.PI * 2, hz = (m) => 440 * Math.pow(2, (m - 69) / 12), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  let rs = 12345; const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647 * 2 - 1; };
+  const make = (sec, fn) => { const n = Math.floor(sec * SR), a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = fn(i / SR, i); const f = Math.min(n, 320); for (let i = 0; i < f; i++) a[n - 1 - i] *= i / f; return a; };
+  const norm = (a, p) => { let m = 1e-6; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i])); const k = (p || 0.9) / m; for (let i = 0; i < a.length; i++) a[i] *= k; return a; };
+  const exp = Math.exp, sin = Math.sin;
+  const lp = (c) => { let y = 0; return (x) => (y += (x - y) * c); };                       // one-pole low-pass, c in 0..1
+  const reson = () => { let a = 0, b = 0; return (x, f, q) => { const g = 2 * sin(Math.PI * Math.min(f, SR / 5) / SR); a += g * b; const h = x - a - b / q; b += g * h; return b / q; }; }; // band-pass (state variable)
+  const table = (h) => { const t = new Float32Array(2049); for (let i = 0; i < 2049; i++) { let s = 0; for (let k = 0; k < h.length; k++) s += h[k] * sin(TAU * (k + 1) * i / 2048); t[i] = s; } return t; };
+  const osc = (t) => { let p = 0; return (f) => { p += f / SR; p -= Math.floor(p); const x = p * 2048, i = x | 0; return t[i] + (t[i + 1] - t[i]) * (x - i); }; };
+  const sawH = (n) => Array.from({length: n}, (_, i) => 1 / (i + 1));
+  // plucked string (Karplus-Strong), two strings per course like a baglama
+  function string(f, sec, damp, dec, bright, cents) {
+    const one = (ff) => { const N = SR / ff - damp, L = Math.ceil(N) + 2, b = new Float32Array(L), soft = lp(bright); for (let i = 0; i < L; i++) b[i] = soft(rnd()); let w = 0, last = 0; return () => { let r = w - N; if (r < 0) r += L; const i = r | 0, fr = r - i, x = b[i] * (1 - fr) + b[(i + 1) % L] * fr, y = (x * (1 - damp) + last * damp) * dec; last = x; b[w] = y; w = (w + 1) % L; return x; }; };
+    const a = one(f), c = one(f * Math.pow(2, cents / 1200)); let d = 0; const q = [];
+    return norm(make(sec, (t, i) => { q.push(c()); if (q.length > 150) q.shift(); d = a() + q[0] * 0.7; return d * Math.min(1, (sec - t) / 0.15); }));
+  }
+  const modal = (f, sec, parts, click) => norm(make(sec, (t) => { let s = 0; for (const [r, a, d] of parts) if (f * r < SR * 0.45) s += a * sin(TAU * f * r * t) * exp(-t * d); return s + (t < 0.006 ? rnd() * click * (1 - t / 0.006) : 0); }));
+  // a voice: a buzzing throat through two moving formants (animals, people)
+  function voice(sec, pitch, f1, f2, rough, breath) {
+    const o = osc(table(sawH(26))), r1 = reson(), r2 = reson(); let jit = 0;
+    return norm(make(sec, (t) => { const u = t / sec; jit += (rnd() - jit) * 0.02; const env = Math.min(1, u * 14) * Math.pow(1 - u, 0.6), x = o(pitch(u) * (1 + jit * rough)) * (rough > 0.5 ? 0.6 + 0.4 * Math.sign(sin(TAU * 55 * t)) : 1) + rnd() * breath; return (r1(x, f1(u), 5) * 1.4 + r2(x, f2(u), 7)) * env; }));
+  }
+  const mix = (a, b) => (u) => a + (b - a) * u, arc = (a, b, c) => (u) => u < 0.4 ? a + (b - a) * u / 0.4 : b + (c - b) * (u - 0.4) / 0.6;
+  const burst = (sec, f, q, dec, sweep) => { const r = reson(); return norm(make(sec, (t) => r(rnd(), f * Math.pow(sweep || 1, t / sec), q) * exp(-t * dec) * Math.min(1, t * 900))); };
+  const drop = (sec, f0, f1, k, dec, click) => { let p = 0; return norm(make(sec, (t) => { p += (f1 + (f0 - f1) * exp(-t * k)) / SR; return Math.tanh(1.6 * sin(TAU * p)) * exp(-t * dec) + (t < 0.004 ? rnd() * click : 0); })); };
+  const add = (n, ...list) => { const a = new Float32Array(n); for (const [b, v, at] of list) { const o = Math.floor((at || 0) * SR); for (let i = 0; i < b.length && i + o < n; i++) a[i + o] += b[i] * v; } return norm(a); };
+
+  // [builder(f), rendered at these midi notes]: the nearest one is re-pitched. No notes: an unpitched sound.
+  const I = {
+    saz: [(f) => string(f, 1.5, 0.28, 0.9965, 0.75, 5), [50, 62, 74]],
+    nylon: [(f) => string(f, 1.6, 0.46, 0.996, 0.35, 2), [45, 57, 69]],
+    koto: [(f) => string(f, 1.8, 0.16, 0.9975, 0.9, 1), [55, 67, 79]],
+    banjo: [(f) => string(f, 0.7, 0.2, 0.986, 1, 3), [55, 67, 79]],
+    marimba: [(f) => modal(f, 0.9, [[1, 1, 5], [3.93, 0.35, 14], [9.2, 0.12, 30]], 0.25), [48, 60, 72, 84]],
+    kalimba: [(f) => modal(f, 1.3, [[1, 1, 3.4], [2.0, 0.1, 5], [5.42, 0.22, 11], [8.9, 0.08, 20]], 0.3), [60, 72, 84]],
+    bell: [(f) => norm(make(1.8, (t) => sin(TAU * f * t + 2.2 * exp(-t * 5) * sin(TAU * f * 3.5 * t)) * exp(-t * 2.6) + 0.3 * sin(TAU * f * 2 * t) * exp(-t * 4))), [72, 84]],
+    glass: [(f) => modal(f, 1.6, [[1, 1, 3], [2.76, 0.5, 5], [5.4, 0.3, 8], [8.9, 0.15, 12]], 0.1), [72, 84]],
+    tine: [(f) => norm(make(1.5, (t) => (sin(TAU * f * t + 1.1 * exp(-t * 3) * sin(TAU * f * t)) + 0.25 * sin(TAU * f * 14 * t) * exp(-t * 18)) * exp(-t * 2.4) * Math.min(1, t * 400))), [48, 60, 72]],
+    whistle: [(f) => { const r = reson(); let p = 0; return norm(make(0.75, (t) => { const u = t / 0.75; p += f * (1 - 0.05 * exp(-t * 45) + 0.009 * sin(TAU * 5.6 * t) * clamp(t * 5 - 0.6, 0, 1)) / SR; return (sin(TAU * p) + 0.12 * sin(TAU * 2 * p) + r(rnd(), f, 9) * 0.5) * Math.min(1, t * 40) * Math.pow(1 - u, 0.7); })); }, [72, 84]],
+    flute: [(f) => { const r = reson(); let p = 0; return norm(make(0.9, (t) => { p += f * (1 + 0.006 * sin(TAU * 5 * t) * clamp(t * 4 - 0.5, 0, 1)) / SR; return (sin(TAU * p) + 0.32 * sin(TAU * 2 * p) + 0.12 * sin(TAU * 3 * p) + r(rnd(), f * 2, 4) * (0.35 + exp(-t * 30))) * Math.min(1, t * 25) * Math.pow(1 - t / 0.9, 0.5); })); }, [67, 79]],
+    brass: [(f) => { const o = osc(table(sawH(16))), o2 = osc(table(sawH(16))), l = [0, 0]; return norm(make(0.7, (t) => { const c = clamp(0.04 + 0.5 * Math.min(1, t * 16) * exp(-t * 4.5), 0, 0.9), x = o(f) + o2(f * 1.005); l[0] += (x - l[0]) * c; l[1] += (l[0] - l[1]) * c; return Math.tanh(l[1]) * Math.min(1, t * 70) * exp(-t * 2.6); })); }, [55, 67]],
+    bass: [(f) => { const o = osc(table(sawH(8))); let l = 0; return norm(make(0.9, (t) => { l += (o(f) - l) * (0.05 + 0.25 * exp(-t * 14)); return Math.tanh(1.5 * (l + 0.8 * sin(TAU * f * t))) * Math.min(1, t * 300) * exp(-t * 2.8); })); }, [33, 45]],
+    acid: [(f) => { const o = osc(table(sawH(22))), r = reson(); return norm(make(0.35, (t) => Math.tanh(1.6 * r(o(f), 300 + 2600 * exp(-t * 16), 3.5) + 0.5 * sin(TAU * f * t)) * exp(-t * 7))); }, [36, 48]],
+    pad: [(f) => { const T = table(sawH(9)), o = [osc(T), osc(T), osc(T)], a = lp(0.16), b = lp(0.16); return norm(make(3.6, (t) => b(a(o[0](f) + o[1](f * 1.006) + o[2](f * 0.9945))) * Math.min(1, t / 0.5) * Math.min(1, (3.6 - t) / 1.4)), 0.7); }, [48, 60]],
+    choir: [(f) => { const T = table(sawH(14)), o = [osc(T), osc(T), osc(T)], r1 = reson(), r2 = reson(); return norm(make(3.6, (t) => { const v = 1 + 0.004 * sin(TAU * 4.7 * t), x = o[0](f * v) + o[1](f * 1.007) + o[2](f * 0.993 * v); return (r1(x, 640, 4) + 0.5 * r2(x, 1080, 6)) * Math.min(1, t / 0.6) * Math.min(1, (3.6 - t) / 1.4); }), 0.7); }, [55, 67]],
+    didge: [(f) => { const o = osc(table(sawH(18))), r = reson(), r2 = reson(); return norm(make(1.9, (t) => { const x = o(f), w = 0.5 + 0.5 * sin(TAU * 2.6 * t); return (sin(TAU * f * t) * 0.7 + r(x, 350 + 700 * w, 5) + r2(x, 1500 + 500 * w, 8) * 0.5) * Math.min(1, t * 12) * Math.min(1, (1.9 - t) * 4); })); }, [36]],
+    // drums and noises
+    kick: [() => drop(0.32, 170, 46, 34, 11, 0.5)], boom: [() => drop(0.9, 110, 34, 16, 4.5, 0.3)], tom: [() => drop(0.4, 190, 92, 16, 9, 0.3)],
+    dum: [() => add(SR * 0.4, [drop(0.4, 130, 72, 40, 9, 0.6), 1], [burst(0.05, 500, 2, 60), 0.25])],
+    tek: [() => add(SR * 0.16, [modal(820, 0.14, [[1, 1, 42], [1.59, 0.7, 50], [2.3, 0.5, 60]], 1), 1], [burst(0.06, 3600, 2, 70), 0.6])],
+    ka: [() => add(SR * 0.12, [modal(1150, 0.1, [[1, 1, 60], [1.7, 0.6, 70]], 1), 0.8], [burst(0.04, 5200, 2, 90), 0.5])],
+    snare: [() => add(SR * 0.26, [drop(0.14, 260, 180, 40, 22, 0.3), 0.6], [burst(0.26, 3800, 0.8, 17), 0.8])],
+    clap: [() => { const b = burst(0.2, 1500, 1.6, 26), c = burst(0.03, 1500, 1.4, 70); return add(SR * 0.25, [c, 0.7, 0], [c, 0.6, 0.011], [c, 0.7, 0.023], [b, 1, 0.034]); }],
+    snap: [() => add(SR * 0.16, [burst(0.14, 2300, 6, 40), 1], [burst(0.02, 5500, 2, 120), 0.6])],
+    hat: [() => { let l = 0; return norm(make(0.06, (t) => { const x = rnd(), y = x - l; l = x; return y * exp(-t * 75); })); }], ohat: [() => { let l = 0; return norm(make(0.32, (t) => { const x = rnd(), y = x - l; l = x; return y * exp(-t * 13); })); }],
+    shaker: [() => { let l = 0; return norm(make(0.1, (t) => { const x = rnd(), y = x - l * 0.8; l = x; return y * sin(Math.PI * t / 0.1); })); }],
+    wood: [() => modal(930, 0.12, [[1, 1, 45], [2.6, 0.4, 70]], 0.4)], wood2: [() => modal(690, 0.14, [[1, 1, 40], [2.6, 0.4, 65]], 0.4)],
+    cow: [() => norm(make(0.3, (t) => Math.tanh(2 * (sin(TAU * 562 * t) + sin(TAU * 845 * t))) * exp(-t * 14)))],
+    anvil: [() => modal(610, 0.9, [[1, 0.6, 7], [2.32, 1, 9], [4.1, 0.7, 12], [6.7, 0.5, 18]], 0.7)],
+    crash: [() => { let l = 0; return norm(make(1.5, (t) => { const x = rnd(), y = x - l * 0.9; l = x; return y * exp(-t * 3.2); })); }],
+    swish: [() => { const r = reson(); return norm(make(0.34, (t) => { const u = t / 0.34; return r(rnd(), 700 + 3000 * u, 1.6) * sin(Math.PI * Math.pow(u, 0.6)); })); }],
+    air: [() => { const r = reson(); return norm(make(0.5, (t) => { const u = t / 0.5; return r(rnd(), 2600 - 1900 * u, 1.3) * sin(Math.PI * u); })); }],
+    riser: [() => { const r = reson(); return norm(make(1.2, (t) => { const u = t / 1.2; return r(rnd(), 300 * Math.pow(14, u), 3) * u * u; })); }],
+    boing: [() => { let p = 0; return norm(make(0.34, (t) => { p += (170 + 330 * (1 - exp(-t * 14)) + 60 * sin(TAU * 21 * t) * exp(-t * 7)) / SR; return (sin(TAU * p) + 0.3 * sin(TAU * 2 * p)) * exp(-t * 9) * Math.min(1, t * 500); })); }],
+    thud: [() => add(SR * 0.24, [drop(0.22, 150, 62, 30, 16, 0.2), 1], [burst(0.1, 420, 1, 35), 0.5])],
+    crack: [() => { const L = []; for (let i = 0; i < 9; i++) L.push([modal(900 + 2600 * Math.abs(rnd()), 0.3, [[1, 1, 18], [1.9, 0.6, 26], [3.1, 0.4, 34]], 0.6), 0.5 + 0.4 * rnd(), Math.abs(rnd()) * 0.13]); L.push([drop(0.25, 220, 60, 22, 13, 0.8), 1, 0]); L.push([burst(0.3, 2600, 0.8, 13), 0.7, 0]); return add(SR * 0.5, ...L); }],
+    fire: [() => { const r = reson(); let g = 0; return norm(make(0.5, (t) => { if (Math.abs(rnd()) > 0.994) g = 1; g *= 0.985; return (r(rnd(), 900, 1) * 0.5 + rnd() * g) * Math.pow(1 - t / 0.5, 1.4); })); }],
+    coin: [() => add(SR * 0.5, [modal(2093, 0.12, [[1, 1, 20], [2.7, 0.4, 30]], 0.3), 0.7], [modal(3136, 0.4, [[1, 1, 9], [2.7, 0.4, 16]], 0.2), 0.8, 0.05])],
+    cash: [() => add(SR * 0.9, [burst(0.05, 2400, 2, 60), 0.6, 0], [burst(0.05, 1500, 2, 60), 0.6, 0.06], [modal(2637, 0.7, [[1, 1, 5], [2.01, 0.6, 7], [3.3, 0.4, 10]], 0.2), 1, 0.11], [modal(2637, 0.6, [[1, 1, 5], [2.01, 0.6, 7]], 0.2), 0.7, 0.2])],
+    gavel: [() => add(SR * 0.5, [modal(410, 0.2, [[1, 1, 26], [2.4, 0.6, 40], [4.7, 0.3, 60]], 1), 1, 0], [drop(0.16, 210, 95, 40, 22, 0.4), 0.7, 0], [modal(410, 0.2, [[1, 1, 26], [2.4, 0.6, 40]], 1), 0.75, 0.17], [drop(0.16, 210, 95, 40, 22, 0.4), 0.5, 0.17])],
+    blast: [() => { const l = lp(0.22); return add(SR * 1.6, [drop(1.2, 160, 28, 9, 3.2, 1), 1], [norm(make(1.6, (t) => l(rnd()) * exp(-t * 3.4))), 0.9], [burst(0.12, 3000, 0.7, 30), 0.6]); }],
+    tock: [() => add(SR * 0.12, [modal(1480, 0.1, [[1, 1, 55], [2.2, 0.5, 80]], 0.8), 1])], tick2: [() => add(SR * 0.12, [modal(1980, 0.1, [[1, 1, 60], [2.2, 0.5, 90]], 0.8), 1])],
+    steam: [() => { const r = reson(); return norm(make(0.7, (t) => r(rnd(), 4200, 0.8) * Math.min(1, t * 20) * Math.pow(1 - t / 0.7, 1.6))); }],
+    crowd: [() => { const r = [reson(), reson(), reson()]; return norm(make(1.8, (t) => { const u = t / 1.8, n = rnd(); return (r[0](n, 620 + 160 * u, 2) + r[1](n, 1150 + 120 * sin(9 * t), 3) * 0.8 + r[2](n, 2600, 2) * 0.35) * Math.min(1, u * 7) * Math.pow(1 - u, 0.8) * (0.85 + 0.15 * sin(TAU * 7 * t)); })); }],
+    // voices
+    cat: [() => voice(0.5, arc(520, 820, 480), arc(500, 1000, 450), arc(1900, 1500, 1000), 0.06, 0.03)], dog: [() => { const b = voice(0.14, arc(260, 330, 170), mix(650, 420), mix(1400, 900), 0.4, 0.25); return add(SR * 0.4, [b, 1, 0], [b, 0.85, 0.19]); }],
+    duck: [() => { const b = voice(0.16, arc(330, 300, 250), mix(950, 750), mix(1900, 1600), 0.8, 0.1); return add(SR * 0.42, [b, 1, 0], [b, 0.8, 0.2]); }], frog: [() => { const b = voice(0.12, mix(120, 210), mix(420, 800), mix(1200, 1700), 0.9, 0.05); return add(SR * 0.4, [b, 0.8, 0], [b, 1, 0.13]); }],
+    roar: [() => voice(0.6, arc(110, 160, 80), arc(400, 750, 350), mix(1300, 800), 1, 0.5)], chick: [() => { const b = voice(0.09, mix(620, 480), mix(1200, 900), mix(2300, 1900), 0.2, 0.05); return add(SR * 0.45, [b, 0.8, 0], [b, 0.8, 0.12], [voice(0.2, arc(600, 820, 560), mix(1300, 1000), mix(2500, 2000), 0.2, 0.05), 1, 0.23]); }],
+    squeak: [() => voice(0.2, arc(760, 1250, 900), mix(1100, 1500), mix(2500, 2900), 0.05, 0.05)], peng: [() => voice(0.34, arc(300, 420, 280), mix(800, 1000), mix(1700, 1500), 0.7, 0.15)],
+    hey: [() => voice(0.3, arc(175, 240, 150), arc(520, 560, 380), arc(1700, 1950, 2200), 0.05, 0.05)], hey2: [() => voice(0.28, arc(270, 350, 240), arc(600, 650, 420), arc(1900, 2150, 2400), 0.04, 0.05)], yay: [() => voice(0.5, arc(330, 560, 430), arc(350, 850, 600), arc(2300, 1500, 2100), 0.04, 0.06)],
+    oh: [() => voice(0.5, mix(250, 150), mix(520, 380), mix(950, 750), 0.04, 0.05)], beep: [() => norm(make(0.3, (t) => sin(TAU * 900 * t + 4 * sin(TAU * 23 * t) * exp(-t * 4)) * exp(-t * 6)))],
+  };
+  const SC = {maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], dor: [0, 2, 3, 5, 7, 9, 10], mix: [0, 2, 4, 5, 7, 9, 10], hic: [0, 1, 4, 5, 7, 8, 10], phr: [0, 1, 3, 5, 7, 8, 10], lyd: [0, 2, 4, 6, 7, 9, 11], har: [0, 2, 3, 5, 7, 8, 11]};
+  const CH = '0123456789abcdefghij';
+  const SIG = [0, 7, 5, 12];
+
+  root.FlixSes = function (opt) {
+    const songs = opt.songs || {}; let C = null, out, musG, duckG, fxG, rev, revM, timer = 0, cur = null, curName = '', step = 0, next = 0, lev = 0.5, levT = 0.5, hush = false, musicOn = opt.music !== false, soundOn = opt.sound !== false, buf = {}, live = 0, last = {}, offline = false;
+    const musVol = opt.musicVol || 0.5, fxVol = opt.fxVol || 0.8;
+    function graph(c) {
+      C = c; buf = {}; const lim = c.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 5; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.16; lim.connect(c.destination);
+      out = c.createGain(); out.gain.value = 0.9; out.connect(lim); duckG = c.createGain(); duckG.connect(out); musG = c.createGain(); musG.gain.value = offline ? musVol : 0; musG.connect(duckG); fxG = c.createGain(); fxG.gain.value = fxVol; fxG.connect(out);
+      const n = Math.floor(c.sampleRate * 1.5), ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k), l = lp(0.35); for (let i = 0; i < n; i++) d[i] = l(rnd()) * Math.pow(1 - i / n, 3.2); }
+      rev = c.createConvolver(); rev.buffer = ir; const wet = c.createGain(); wet.gain.value = 0.5; rev.connect(wet); wet.connect(out); revM = c.createConvolver(); revM.buffer = ir; const w2 = c.createGain(); w2.gain.value = 0.5; revM.connect(w2); w2.connect(musG);
+    }
+    function ctx() { if (!C) { const A = root.AudioContext || root.webkitAudioContext; if (!A) return null; try { graph(new A()); } catch (e) { C = null; } } return C; }
+    const todo = [], near = (name, m) => { const D = I[name]; let q = 0; if (D[1]) { q = D[1][0]; for (const x of D[1]) if (Math.abs(x - m) < Math.abs(q - m)) q = x; } return q; };
+    const ready = (name, m) => !!buf[name + near(name, m)];
+    function warm() { while (todo.length) { const [n, m] = todo.shift(); if (!ready(n, m)) { sample(n, m); return; } } }
+    function wish(S) { for (const T of S.t) for (const i of [T.i, T.i2]) if (i) { if (!I[i][1]) todo.push([i, 60]); else for (const q of I[i][1]) todo.push([i, q]); } }
+    function sample(name, m) { const D = I[name], note = near(name, m), k = name + note; if (!buf[k]) { const a = D[0](hz(note)), b = C.createBuffer(1, a.length, SR); b.getChannelData(0).set(a); buf[k] = b; } return [buf[k], D[1] ? Math.pow(2, (m - note) / 12) : 1]; }
+    // v volume, at time, pan -1..1, rv reverb send, len cut the note, rate extra speed, bend end speed factor
+    function note(name, m, o, bus) { const vol = o.v === undefined ? 0.3 : o.v;
+      if (!I[name] || (live > 70 && !offline) || (bus === musG && !offline && !ready(name, m || 60))) return; const [b, r] = sample(name, m || 60), t = Math.max(C.currentTime, o.at || 0), s = C.createBufferSource(), g = C.createGain(); s.buffer = b; const rate = r * (o.rate || 1); s.playbackRate.setValueAtTime(rate, t); const d = b.duration / rate, e = o.len ? Math.min(o.len, d) : d;
+      if (o.bend) s.playbackRate.exponentialRampToValueAtTime(rate * o.bend, t + e * 0.9);
+      g.gain.setValueAtTime(vol, t); if (o.len && e < d) { g.gain.setValueAtTime(vol, t + e * 0.75); g.gain.linearRampToValueAtTime(0, t + e + 0.04); }
+      let end = g; if (o.pan && C.createStereoPanner) { end = C.createStereoPanner(); end.pan.value = o.pan; g.connect(end); } s.connect(g); end.connect(bus); const nd = [s, g, end]; if (o.rv) { const w = C.createGain(); w.gain.value = o.rv; end.connect(w); w.connect(bus === musG ? revM : rev); nd.push(w); }
+      live++; s.onended = () => { live--; nd.forEach((x) => { try { x.disconnect(); } catch (e2) {} }); }; s.start(t); if (o.len && e < d) s.stop(t + e + 0.06);
+    }
+    const bars = (S) => S.bars || Math.max(...S.t.map((t) => t.p.length));
+    const chordAt = (S, st) => S.ch[Math.floor(st / 16) % S.ch.length];
+    function pitch(S, d) { const n = S.scale.length, o = Math.floor(d / n); return S.root + o * 12 + S.scale[d - o * n]; }
+    function doStep(S, st, t, sd) {
+      const bar = Math.floor(st / 16), i = st % 16, ch = chordAt(S, st), pass = Math.floor(bar / bars(S)); t += i % 2 ? sd * (S.sw || 0) : 0;
+      for (const T of S.t) {
+        if (lev < (T.l || 0) || lev > (T.L === undefined ? 2 : T.L)) continue; const P = T.p[bar % T.p.length]; if (!P) continue; const c = P[i]; if (!c || c === '.' || c === ' ') continue;
+        const fade = T.l ? clamp((lev - T.l) * 6 + 0.35, 0, 1) : 1, name = T.i2 && pass % 2 ? T.i2 : T.i, o = {at: t + (offline ? 0 : Math.random() * 0.004), v: T.v * fade * (S.g || 1), pan: T.pan, rv: T.rv, len: T.len ? T.len * sd : 0, bend: T.bend};
+        if (c === 'x' || c === 'o' || c === '-') { o.v *= c === 'x' ? 1 : c === 'o' ? 0.55 : 0.28; note(name, 60, o, musG); continue; }
+        const d = CH.indexOf(c); if (d < 0) continue; o.v *= i % 4 ? 0.86 : 1;
+        if (T.k) for (const q of T.k) note(name, pitch(S, ch + q) + (T.o || 0), o, musG); else note(name, pitch(S, (T.c ? ch : 0) + d) + (T.o || 0), o, musG);
+      }
+    }
+    const stepDur = (S) => 60 / (S.bpm * (1 + (S.push || 0) * lev)) / 4;
+    function tick() {
+      if (C && C.state === 'running') warm();
+      if (!C || C.state !== 'running' || !cur || !musicOn || !soundOn || hush) return; lev += (levT - lev) * 0.12;
+      if (next < C.currentTime - 0.3) next = C.currentTime + 0.08; while (next < C.currentTime + 0.22) { const sd = stepDur(cur); doStep(cur, step, next, sd); next += sd; step++; }
+    }
+    const fadeMusic = () => { if (musG && !offline) musG.gain.setTargetAtTime(cur && musicOn && soundOn && !hush ? musVol : 0, C.currentTime, 0.12); };
+    const api = {
+      unlock() { if (!soundOn || hush || !ctx()) return; if (C.state !== 'running') C.resume().catch(() => {}); if (!timer) timer = setInterval(tick, 60); fadeMusic(); },
+      play(name) { if (curName === name) return; curName = name; cur = songs[name] || null; if (cur && typeof cur.scale === 'string') cur.scale = SC[cur.scale]; step = 0; if (cur) { wish(cur); if (opt.fx) for (const f of opt.fx) todo.push([f, 72], [f, 84]); } if (C) { next = C.currentTime + 0.12; fadeMusic(); } },
+      stop() { curName = ''; cur = null; if (C) fadeMusic(); },
+      level(x) { levT = clamp(x, 0, 1); },
+      duck(sec, to) { if (!C) return; const g = duckG.gain, t = C.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(to === undefined ? 0.3 : to, t, 0.02); g.setTargetAtTime(1, t + (sec || 0.4), 0.18); },
+      setMusic(on) { musicOn = !!on; if (C) fadeMusic(); }, setSound(on) { soundOn = !!on; if (C) { fadeMusic(); if (on) api.unlock(); } },
+      hush(on) { hush = !!on; if (!C) return; fadeMusic(); if (on) C.suspend().catch(() => {}); else if (soundOn) C.resume().catch(() => {}); },
+      // a scale note of what is playing now, on the current chord: effects stay in tune with the music
+      deg(d, oct) { const S = cur || songs[opt.home] || Object.values(songs)[0]; if (typeof S.scale === 'string') S.scale = SC[S.scale]; const k = [0, 2, 4, 5], n = Math.floor(d / 4), r = d - n * 4; return pitch(S, (cur ? chordAt(S, Math.max(0, step - 3)) : 0) + k[r] + n * 7) + (oct || 0) * 12; },
+      hit(name, m, o) { if (!soundOn || hush || !C || C.state !== 'running') return; o = o || {}; const now = C.currentTime, key = name + (m || 0) + (o.t || 0); if (last[key] !== undefined && now - last[key] < 0.03) return; last[key] = now; note(name, m, {...o, at: now + (o.t || 0), rate: (o.rate || 1) * (o.j ? 1 + (Math.random() - 0.5) * o.j : 1)}, fxG); },
+      // the FLIX signature; flip turns it upside down (a loss)
+      sig(name, o) { o = o || {}; const S = cur || Object.values(songs)[0], r = S.root + (o.o === undefined ? 12 : o.o), g = o.gap || 0.11; SIG.forEach((s, i) => api.hit(name, r + (o.flip ? [12, 5, 7, 0][i] : s), {v: o.v || 0.4, t: (o.t || 0) + i * g + (i === 3 ? g * 0.25 : 0), rv: 0.35, bend: o.flip && i === 3 ? 0.94 : 0})); },
+      wrapAds(A) { if (!A || A.__ses) return; A.__ses = 1; for (const k of ['showInterstitial', 'showRewarded', 'interstitial', 'rewarded']) if (typeof A[k] === 'function') { const f = A[k]; A[k] = function () { let r; api.hush(true); try { r = f.apply(this, arguments); } catch (e) { api.hush(false); throw e; } if (r && r.then) r.then(() => api.hush(false), () => api.hush(false)); else api.hush(false); return r; }; } },
+      stats: () => ({live, state: C && C.state, song: curName, step, lev, hush, gain: musG && musG.gain.value}),
+      // render a song (or a script of effects) into an offline context: used for checking levels and for baking files
+      render(c, name, nbars, level, script) { offline = true; graph(c); lev = levT = level; if (name) { cur = songs[name]; curName = name; if (typeof cur.scale === 'string') cur.scale = SC[cur.scale]; let t = 0.02; for (let s = 0; s < nbars * 16; s++) { const sd = stepDur(cur); doStep(cur, s, t, sd); t += sd; } } if (script) { const st = C.state; const h = api.hit; api.hit = (n, m, o) => { o = o || {}; note(n, m, {...o, at: 0.01 + (o.t || 0)}, fxG); }; script(api); api.hit = h; } return c.startRendering(); },
+      names: () => Object.keys(I), notes: (n) => I[n][1] || null,
+    };
+    if (root.document && !opt.noHide) document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) C.suspend().catch(() => {}); else if (soundOn && !hush) C.resume().catch(() => {}); });
+    return api;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+let AC = null; // the engine owns the audio context now
+function audio() { if (!SAVE.snd) return; SES.wrapAds(window.FlixAds); SES.setMusic(SAVE.mus !== 0); SES.unlock(); }
+// ---- Flix Atış: one tune travels the world. The same melody (built on the FLIX signature) gets the instruments, scale and groove of each world ----
+const SES = (() => {
+  const A = ['0..4..3.7.......', '6.5.4...2.4.....', '0..4..3.9.......', '8.7.5...4.......'], B = ['7.7.6.5.4...2...', '5.5.4.3.2...0...', '3..5..4.2..1....', '4...8...7.......'], R = ['', '', '', ''];
+  const CHD = [0, 5, 3, 4, 0, 5, 3, 4, 5, 3, 1, 4, 0, 5, 3, 4];
+  // L: lead, C: comping, drums as given. The lead rests for four bars in sixteen so it never wears out.
+  const W = (bpm, root, scale, lead, lead2, rest, sw) => ({bpm, root, scale, sw: sw || 0, push: 0.06, bars: 16, ch: CHD, t: [
+    {i: lead, i2: lead2, v: 0.3, rv: 0.45, l: 0.3, p: [...A, ...R, ...B, ...A]}, {i: lead2, v: 0.17, rv: 0.4, pan: 0.35, o: 12, l: 0.55, p: [...R, '....7.4.....7.8.', '', '....9.7.....4.5.', '', ...R, '........4.5.7...', '', '........5.7.9...', '']}, ...rest]});
+  const songs = {
+    sokak: W(102, 62, 'dor', 'whistle', 'saz', [{i: 'saz', v: 0.2, c: 1, pan: -0.25, rv: 0.15, p: ['0.424.2.0.424.2.', '0.424.2.0.4.7.4.']}, {i: 'bass', v: 0.34, c: 1, o: -24, p: ['0.....0.0...4...', '0.....0.0.4.0...']}, {i: 'dum', v: 0.5, p: ['x.......x.......', 'x.......x..x....']}, {i: 'tek', v: 0.26, pan: 0.2, p: ['..x...x.....x...', '..x...x.....x.oo']}, {i: 'ka', v: 0.13, pan: 0.3, l: 0.45, p: ['...o.o.o.o.o.o.o']}, {i: 'clap', v: 0.2, rv: 0.2, l: 0.6, p: ['....x.......x...']}]),
+    turkiye: W(98, 62, 'hic', 'saz', 'flute', [{i: 'nylon', v: 0.2, c: 1, pan: -0.25, rv: 0.15, p: ['0..0..4.0...4...', '0..0..4.0.4.2...']}, {i: 'bass', v: 0.3, c: 1, o: -24, p: ['0.......0...4...']}, {i: 'dum', v: 0.5, p: ['x.....x.x.......', 'x.....x.x...x...']}, {i: 'tek', v: 0.26, pan: 0.2, p: ['..x.x......ox...', '..x.x.oo..x.x.oo']}, {i: 'shaker', v: 0.08, pan: 0.3, p: ['x.o.x.o.x.o.x.o.']}, {i: 'clap', v: 0.16, rv: 0.25, l: 0.55, p: ['........x.......']}]),
+    amerika: W(106, 60, 'mix', 'brass', 'tine', [{i: 'tine', v: 0.14, c: 1, k: [0, 2, 4, 6], pan: -0.25, len: 1.6, p: ['..x...x....x..x.']}, {i: 'bass', v: 0.4, c: 1, o: -24, p: ['0..0..4.0..6.7..', '0..0..4.2..1.0..']}, {i: 'kick', v: 0.5, p: ['x..o..x...x.....']}, {i: 'snare', v: 0.26, rv: 0.12, p: ['....x..-....x..o']}, {i: 'hat', v: 0.12, pan: 0.2, p: ['xoxoxoxoxoxoxoxo']}, {i: 'cow', v: 0.07, pan: -0.4, l: 0.6, p: ['x...x...x...x...']}], 0.12),
+    avrupa: W(112, 62, 'maj', 'flute', 'nylon', [{i: 'nylon', v: 0.2, c: 1, k: [2, 4, 7], pan: -0.2, rv: 0.2, p: ['..x...x...x...x.']}, {i: 'bass', v: 0.36, c: 1, o: -24, p: ['0...4...0...4...']}, {i: 'snap', v: 0.2, rv: 0.2, p: ['....x.......x...']}, {i: 'shaker', v: 0.09, p: ['x.o.x.o.x.o.x.oo']}, {i: 'kick', v: 0.3, l: 0.5, p: ['x.......x.......']}]),
+    asya: W(94, 62, 'maj', 'koto', 'flute', [{i: 'koto', v: 0.15, c: 1, o: -12, pan: -0.3, rv: 0.4, p: ['0.2.4.2.7.4.2.4.', '0...4...7...9...']}, {i: 'bass', v: 0.28, c: 1, o: -24, p: ['0.......0.......']}, {i: 'boom', v: 0.34, rv: 0.25, p: ['x...............', 'x.......o.......']}, {i: 'wood', v: 0.16, pan: 0.3, p: ['......x...x.....', '......x...x.x.x.']}, {i: 'tom', v: 0.26, l: 0.5, p: ['x..x..x.x..x.x..']}]),
+    avustralya: W(100, 60, 'mix', 'marimba', 'whistle', [{i: 'didge', v: 0.3, o: -24, p: ['0...............', '0.......0.......']}, {i: 'marimba', v: 0.2, c: 1, o: -12, pan: -0.25, p: ['0..4..7.0..4..7.']}, {i: 'wood', v: 0.2, pan: 0.35, p: ['x...x...x...x...']}, {i: 'shaker', v: 0.1, p: ['xoxoxoxoxoxoxoxo']}, {i: 'kick', v: 0.42, l: 0.4, p: ['x.....x.x.......']}]),
+    afrika: W(108, 60, 'maj', 'kalimba', 'marimba', [{i: 'kalimba', v: 0.2, c: 1, pan: -0.3, rv: 0.2, p: ['0..2..4..2..4.7.', '7..4..2..4..2.0.']}, {i: 'bass', v: 0.38, c: 1, o: -24, p: ['0..0....4..4....']}, {i: 'tom', v: 0.34, p: ['x..x..x...x.x...']}, {i: 'shaker', v: 0.13, p: ['x.oox.oox.oox.oo']}, {i: 'cow', v: 0.07, pan: 0.4, p: ['x..x..x...x.x...']}, {i: 'choir', v: 0.1, c: 1, o: 0, k: [0, 2, 4], rv: 0.4, l: 0.55, p: ['x...............']}]),
+    antarktika: W(86, 64, 'lyd', 'glass', 'bell', [{i: 'pad', v: 0.1, c: 1, o: -12, k: [0, 2, 4], rv: 0.5, p: ['x...............']}, {i: 'bell', v: 0.09, c: 1, o: 12, pan: 0.35, rv: 0.6, p: ['0...4...7...4...', '..4...7...9...7.']}, {i: 'bass', v: 0.28, c: 1, o: -24, p: ['0.......4.......']}, {i: 'hat', v: 0.07, p: ['..x...x...x...x.']}, {i: 'kick', v: 0.32, l: 0.4, p: ['x.........x.....']}, {i: 'snap', v: 0.13, rv: 0.5, l: 0.4, p: ['....x.......x...']}]),
+    uzay: W(114, 57, 'dor', 'tine', 'whistle', [{i: 'acid', v: 0.2, c: 1, o: -12, pan: -0.15, p: ['0.0.7.0.4.0.6.7.', '0.0.7.0.4.2.1.0.']}, {i: 'choir', v: 0.1, c: 1, k: [0, 2, 4], rv: 0.5, p: ['x...............']}, {i: 'kick', v: 0.42, p: ['x...x...x...x...']}, {i: 'ohat', v: 0.08, pan: 0.2, l: 0.4, p: ['..x...x...x...x.']}, {i: 'clap', v: 0.17, rv: 0.3, l: 0.5, p: ['....x.......x...']}]),
+    menu: {bpm: 88, root: 62, scale: 'dor', bars: 16, ch: CHD, t: [{i: 'whistle', i2: 'saz', v: 0.2, rv: 0.6, p: [...R, ...A, ...B, ...A]}, {i: 'saz', v: 0.19, c: 1, pan: -0.2, rv: 0.3, p: ['0...4...7...4...', '0...4...2...4...']}, {i: 'pad', v: 0.07, c: 1, o: -12, k: [0, 2, 4], rv: 0.3, p: ['x...............']}, {i: 'bass', v: 0.28, c: 1, o: -24, p: ['0.......4.......']}, {i: 'dum', v: 0.28, p: ['x.......x.......']}, {i: 'tek', v: 0.13, pan: 0.2, p: ['..o...o.....o...']}]},
+  };
+  songs.menu.g = 1.35; songs.uzay.g = 1.7; songs.antarktika.g = 1.5; songs.asya.g = 1.3; songs.avustralya.g = 1.2;
+  return FlixSes({songs, home: 'menu', musicVol: 0.5, fx: ['swish', 'tek', 'boing', 'thud', 'bell', 'kalimba', 'air', 'brass', 'crash', 'clap', 'marimba', 'whistle', 'wood', 'cat', 'dog', 'hey', 'hey2', 'yay', 'coin']});
+})();
+const ANI_VOICE = {normal: 0, tavsan: 'squeak', ordek: 'duck', kurbaga: 'frog', dino: 'roar', penguen: 'peng', tilki: 'squeak', koala: 'squeak', panda: 'roar', kanguru: 'squeak', tavuk: 'chick', zurafa: 'squeak'};
+const aniVoice = (d) => { const k = aniSkin().id; if (k !== 'normal') return ANI_VOICE[k] || d; if (CUR_THEME === 'uzay') return 'beep'; return LOCAL_ANI[CUR_THEME] ? ANI_VOICE[LOCAL_ANI[CUR_THEME]] || d : d; };
 const SFX = {
-  launch(p) { noise(0.35, 0.5, 600 + p * 800, 2400); tone(220, 0.12, 'triangle', 0.25, 120); },
-  star(k) { tone(988 * Math.pow(1.26, k), 0.14, 'sine', 0.14); tone(1480 * Math.pow(1.26, k), 0.2, 'sine', 0.08, 0, 0.06); },
-  bounce() { tone(180, 0.15, 'sine', 0.3, 420); },
-  thud(v) { tone(110, 0.1, 'triangle', Math.min(0.3, v * 0.04), 60); },
-  feather() { noise(0.4, 0.25, 1800, 700); },
-  win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 'triangle', 0.16, 0, i * 0.09)); },
-  fail() { tone(330, 0.3, 'triangle', 0.18, 160); },
-  meow() { tone(620, 0.12, 'sawtooth', 0.06, 900); tone(900, 0.28, 'sawtooth', 0.05, 480, 0.11); },
-  bark() { for (const d of [0, 0.18]) { tone(260, 0.09, 'square', 0.08, 150, d); } noise(0.12, 0.25, 900, 400); },
-  hey() { const f = 180 + Math.random() * 120; tone(f, 0.1, 'triangle', 0.16, f * 1.4); tone(f * 1.3, 0.16, 'triangle', 0.12, f * 0.9, 0.09); },
-  yay() { tone(520, 0.1, 'triangle', 0.12, 700); tone(700, 0.18, 'triangle', 0.12, 900, 0.1); },
-  flap() { for (let k = 0; k < 4; k++) setTimeout(() => noise(0.08, 0.2, 1400, 600), k * 70); },
+  launch(p) { SES.level(0.8); SES.hit('swish', 60, {v: 0.45 + p * 0.3, rate: 0.8 + p * 0.5}); SES.hit('tek', 60, {v: 0.5, rate: 0.8}); SES.hit('boing', 60, {v: 0.22, rate: 0.8 + p * 0.4}); },
+  star(k) { const o = {v: 0.3, rv: 0.5}; SES.hit('bell', SES.deg(k, 1), o); SES.hit('kalimba', SES.deg(k + 1, 1), {...o, v: 0.34, t: 0.06}); SES.hit('bell', SES.deg(k + 2, 1), {...o, v: 0.22, t: 0.13}); SES.level(0.65 + k * 0.15); },
+  bounce() { SES.hit('boing', 60, {v: 0.42, j: 0.2}); SES.hit('dum', 60, {v: 0.3, rate: 1.4}); },
+  thud(v) { SES.hit('thud', 60, {v: Math.min(0.65, 0.1 + v * 0.07), j: 0.2}); if (v > 3) SES.hit('wood2', 60, {v: 0.14, j: 0.3}); },
+  feather() { SES.hit('air', 60, {v: 0.35}); [0, 1, 2, 3].forEach((i) => SES.hit('kalimba', SES.deg(i, 1), {v: 0.26, t: i * 0.05, rv: 0.4})); },
+  win() { SES.duck(1.3, 0.22); SES.sig('brass', {v: 0.32, o: 0}); SES.sig('bell', {v: 0.26, o: 12}); SES.hit('crash', 60, {v: 0.2, t: 0.36}); SES.hit('clap', 60, {v: 0.4, t: 0.36, rv: 0.3}); [0, 2, 3].forEach((d) => SES.hit('marimba', SES.deg(d), {v: 0.3, t: 0.48})); },
+  fail() { SES.duck(1.1, 0.25); SES.sig('whistle', {v: 0.3, o: 12, gap: 0.16, flip: 1}); SES.hit('thud', 60, {v: 0.3, t: 0.5}); },
+  meow() { SES.hit(aniVoice('cat'), 60, {v: 0.34, j: 0.16}); }, bark() { SES.hit(aniVoice('dog'), 60, {v: 0.36, j: 0.14}); },
+  hey() { SES.hit(Math.random() < 0.5 ? 'hey' : 'hey2', 60, {v: 0.34, j: 0.2}); }, yay() { SES.hit('yay', 60, {v: 0.34, rate: 1.25, j: 0.14}); },
+  flap() { for (let k = 0; k < 5; k++) SES.hit('air', 60, {v: 0.2 + 0.06 * (k % 2), rate: 2.6 + k * 0.15, t: k * 0.07}); },
+  tap() { SES.hit('wood', 60, {v: 0.2}); SES.hit('kalimba', SES.deg(0, 1), {v: 0.12}); },
+  buy() { SES.hit('coin', 60, {v: 0.35}); SES.sig('kalimba', {v: 0.3, o: 12, gap: 0.08, t: 0.08}); },
+  no() { SES.hit('wood2', 60, {v: 0.3}); SES.hit('wood2', 60, {v: 0.26, t: 0.1, rate: 0.8}); },
 };
+// <<< FLIX SES
 // haptics: Capacitor Haptics inside the iOS app, navigator.vibrate on Android browsers
 const HAP = (() => { try { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Haptics; } catch (e) { return null; } })();
 function buzz(ms) { if (SAVE.vib === 0) return; try { if (HAP) { const n = Array.isArray(ms) ? 30 : ms; if (Array.isArray(ms)) HAP.notification({type: 'SUCCESS'}); else HAP.impact({style: n >= 18 ? 'MEDIUM' : 'LIGHT'}); } else if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
@@ -1587,14 +1776,14 @@ function makeCreature2(id, kind) {
     const c = std(0x5ac83a, 0.6), b = std(0xd8f0a0, 0.7);
     part(SPH, c, 0.18, 0.12, 0.17, 0, 0.16, 0, body); part(SPH, b, 0.13, 0.08, 0.1, 0, 0.13, 0.08, body);
     head = new THREE.Group(); head.position.set(0, 0.26, 0.08); body.add(head); for (const sx of [-1, 1]) { part(SPH, c, 0.06, 0.06, 0.06, sx * 0.08, 0.04, 0, head); part(SPH, std(0xffffff, 0.3), 0.045, 0.045, 0.03, sx * 0.08, 0.05, 0.035, head); part(SPH, std(0x111111, 0.3), 0.022, 0.03, 0.012, sx * 0.08, 0.05, 0.063, head); }
-    part(BOX, std(0x2a5a1a, 0.6), 0.16, 0.012, 0.01, 0, -0.04, 0.14, head);
+    { const mo = part(new THREE.TorusGeometry(1, 0.09, 6, 18, Math.PI), std(0x2a5a1a, 0.6), 0.075, 0.03, 0.05, 0, -0.045, 0.078, head); mo.rotation.z = Math.PI; mo.userData.noInk = true; }
     leg(c, -0.13, 0.12, 0.1, 0.1, 0.03, c, 0.05); leg(c, 0.13, 0.12, 0.1, 0.1, 0.03, c, 0.05); leg(c, -0.16, 0.12, -0.1, 0.1, 0.04, c, 0.07); leg(c, 0.16, 0.12, -0.1, 0.1, 0.04, c, 0.07);
     tail = new THREE.Group(); tail.position.set(0, 0.15, -0.15); body.add(tail);
   } else { // ordek
     const c = std(0xffd21a, 0.6), o = std(0xff8a1a, 0.5);
     part(SPH, c, 0.15, 0.14, 0.2, 0, 0.22, 0, body); head = new THREE.Group(); head.position.set(0, 0.44, 0.1); body.add(head); part(SPH, c, 0.1, 0.1, 0.1, 0, 0, 0, head); part(SPH, o, 0.06, 0.02, 0.07, 0, -0.02, 0.11, head); eyes(head, 0.03, 0.08, 0.045, 0.8);
     leg(o, -0.06, 0.1, 0.02, 0.08, 0.018, o, 0.04); leg(o, 0.06, 0.1, 0.02, 0.08, 0.018, o, 0.04);
-    const w1 = leg(c, -0.14, 0.3, -0.02, 0.12, 0.05, c, 0.03), w2 = leg(c, 0.14, 0.3, -0.02, 0.12, 0.05, c, 0.03); w1.scale.set(0.5, 1, 1.6); w2.scale.set(0.5, 1, 1.6);
+    for (const sx of [-1, 1]) legs.push(wingOn(body, std(0xf0b800, 0.6), sx * 0.145, 0.3, -0.03, 0.035, 0.085, 0.13));
     tail = new THREE.Group(); tail.position.set(0, 0.28, -0.2); body.add(tail); const tc = part(new THREE.ConeGeometry(1, 1, 6), c, 0.06, 0.1, 0.04, 0, 0.03, 0, tail); tc.rotation.x = -1;
   }
   ink(g, 0.014); if (kind === 'dog') g.scale.setScalar(1.15);
@@ -2134,7 +2323,7 @@ let state = 'home', cur = 0;
 const P = {phase: 'aim', shot: 0, body: null, from: null, yaw: 0, got: [], celebrate: 0, reacts: 0, map: false, intro: 0, pen: 0};
 const MAXOVER = 2, SHOT_LIMIT = 8; // shots allowed per hole
 function startLevel(i) {
-  cur = i; buildLevel(i); audio();
+  cur = i; buildLevel(i); audio(); SES.play(CUR_THEME); SES.level(0.5); toyRoot.visible = true; if (podium) podium.visible = false; // the shop hides the FLIX on the people and animal tabs
   Object.assign(P, {phase: 'aim', shot: 0, body: null, got: LV.feathers.map(() => false), celebrate: 0, reacts: 0, map: false, intro: BOT ? 0 : 2.2, pen: 0, bonus: 0, revived: 0});
   bubbles.splice(0).forEach((b) => b.el.remove());
   P.from = startPos(LV); placeToy(P.from); toyRoot.quaternion.identity(); P.yaw = autoYaw(P.from);
@@ -2410,6 +2599,7 @@ function worldCards(id, onPick) {
   el.querySelectorAll('.wc').forEach((b) => b.addEventListener('click', () => { SFX.tap && SFX.tap(); if (pickWorld(+b.dataset.w)) onPick(); }));
 }
 function openHome() {
+  SES.play('menu');
   state = 'home'; ['hud', 'levelsL', 'endL', 'pauseL', 'setL', 'shopL'].forEach((id) => show(id, false)); show('homeL', true); feUI(); if (window.FlixAds) window.FlixAds.setScreen('menu');
   $('starsH').textContent = starTotal() + '/' + LEVELS.length * 3;
   const n = nextLevel(); $('playSub').textContent = WORLDS[WIDX(n)].name + ' · ' + (WLOC(n) + 1) + '. bölüm'; dailyUI(); worldCards('wpick', openHome);
@@ -2431,8 +2621,8 @@ function openLevels() {
   }
   $('grid').innerHTML = html; $('grid').querySelectorAll('.lv:not(.lock), .lv.paid').forEach((b) => b.addEventListener('click', () => playLevel(+b.dataset.i))); const pb = $('packBar'); if (pb) pb.addEventListener('click', openPack);
 }
-function pause(on) { if (on && state === 'play') { state = 'pause'; show('pauseL', true); aim = null; previewAim(); } else if (!on && state === 'pause') { state = 'play'; show('pauseL', false); last = performance.now(); } }
-function setUI() { $('restRow').hidden = !NATIVE; $('adsT').textContent = SAVE.noads ? 'Kapalı ✓' : 'Açık'; $('sndT').textContent = SAVE.snd ? 'Açık' : 'Kapalı'; $('vibT').textContent = SAVE.vib === 0 ? 'Kapalı' : 'Açık'; $('sndT').parentNode.classList.toggle('off', !SAVE.snd); $('vibT').parentNode.classList.toggle('off', SAVE.vib === 0); }
+function pause(on) { if (on && state === 'play') { SES.level(0.15); state = 'pause'; show('pauseL', true); aim = null; previewAim(); } else if (!on && state === 'pause') { SES.level(0.5); state = 'play'; show('pauseL', false); last = performance.now(); } }
+function setUI() { $('restRow').hidden = !NATIVE; $('adsT').textContent = SAVE.noads ? 'Kapalı ✓' : 'Açık'; $('sndT').textContent = SAVE.snd ? 'Açık' : 'Kapalı'; $('vibT').textContent = SAVE.vib === 0 ? 'Kapalı' : 'Açık'; $('sndT').parentNode.classList.toggle('off', !SAVE.snd); $('musT').textContent = SAVE.mus === 0 ? 'Kapalı' : 'Açık'; $('musT').parentNode.classList.toggle('off', SAVE.mus === 0); $('vibT').parentNode.classList.toggle('off', SAVE.vib === 0); }
 $('play').addEventListener('click', () => playLevel(nextLevel()));
 $('dailyB').addEventListener('click', () => { audio(); openDaily(); });
 $('howB').addEventListener('click', () => { audio(); openHow(); });
@@ -2443,7 +2633,10 @@ $('shopB').addEventListener('click', () => { audio(); openShop('skin'); });
 document.querySelectorAll('.feBtn').forEach((b) => b.addEventListener('click', () => { audio(); if (state === 'shop') { shopTab = 'fe'; renderShop(); } else if (state === 'home' || state === 'levels') openShop('fe'); }));
 $('adsRow').addEventListener('click', () => { show('setL', false); openShop('fe'); });
 $('restRow').addEventListener('click', async () => { if (!window.FlixNative) return; $('restT').textContent = '...'; try { await window.FlixNative.restore(); toastShop('Geri yüklendi', 'satın alımların kontrol edildi'); } catch (e) { toastShop('Geri yükleme olmadı', 'internet bağlantını kontrol et'); } $('restT').textContent = 'Geri yükle'; setUI(); });
-$('sndRow').addEventListener('click', () => { SAVE.snd = SAVE.snd ? 0 : 1; save(); setUI(); if (SAVE.snd) audio(); });
+$('sndRow').addEventListener('click', () => { SAVE.snd = SAVE.snd ? 0 : 1; save(); setUI(); SES.setSound(!!SAVE.snd); if (SAVE.snd) audio(); });
+$('musRow').addEventListener('click', () => { SAVE.mus = SAVE.mus === 0 ? 1 : 0; save(); setUI(); SES.setMusic(SAVE.mus !== 0); SFX.tap(); });
+document.addEventListener('pointerdown', () => audio(), {passive: true});
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('button')) SFX.tap(); }, true);
 $('vibRow').addEventListener('click', () => { SAVE.vib = SAVE.vib === 0 ? 1 : 0; save(); setUI(); buzz(15); });
 $('back1').addEventListener('click', openHome); $('retry3').addEventListener('click', () => { if (!endBusy) startLevel(cur); }); $('menu2').addEventListener('click', openLevels); $('menu3').addEventListener('click', () => { if (!endBusy) openLevels(); });
 $('pauseB').addEventListener('click', () => pause(true)); $('resume').addEventListener('click', () => pause(false)); $('retryP').addEventListener('click', () => startLevel(cur));
@@ -2500,7 +2693,7 @@ function render(dt) {
   arrowG.visible = state === 'play' && P.phase === 'aim' && !P.map; if (arrowG.visible) { arrowG.position.set(P.from.x, P.from.y - RAD + 0.05, P.from.z); arrowG.rotation.y = -P.yaw; aimArrow.position.z = -1.0 - Math.sin(T * 5) * 0.12; }
   // trail
   const emit = P.phase === 'fly' && B ? B.p : state === 'shop' && shopTab === 'trail' ? toyRoot.position : null;
-  if (emit) { const k = trailK++ % trailN; trailPos.set([emit.x, emit.y, emit.z], k * 3); trailCol.set(trailColor(trailK).toArray(), k * 3); trailGeo.attributes.position.needsUpdate = true; trailGeo.attributes.color.needsUpdate = true; trail.visible = true; trail.material.size = (trailDef.big ? 0.3 : 0.2) * (B && B.open ? 1.25 : 1); trail.material.opacity = trailDef.twinkle ? 0.65 + Math.sin(T * 30) * 0.3 : 0.9; } else if (trail.visible) { trail.visible = false; trailPos.fill(0); trailK = 0; }
+  if (emit) { if (!trail.visible) { for (let q = 0; q < trailN; q++) { trailPos.set([emit.x, emit.y, emit.z], q * 3); trailCol.set(trailColor(q).toArray(), q * 3); } trailK = 0; } const k = trailK++ % trailN; trailPos.set([emit.x, emit.y, emit.z], k * 3); trailCol.set(trailColor(trailK).toArray(), k * 3); trailGeo.attributes.position.needsUpdate = true; trailGeo.attributes.color.needsUpdate = true; trail.visible = true; trail.material.size = (trailDef.big ? 0.3 : 0.2) * (B && B.open ? 1.25 : 1); trail.material.opacity = trailDef.twinkle ? 0.65 + Math.sin(T * 30) * 0.3 : 0.9; } else if (trail.visible) { trail.visible = false; trailPos.fill(0); trailK = 0; }
   const tp = toyRoot.position, I = LV && islandAt(tp.x, tp.z);
   toyShadow.visible = !!I && state !== 'home'; if (I) { toyShadow.position.set(tp.x, I.top + 0.02, tp.z); toyShadow.material.opacity = clamp(0.35 - (tp.y - I.top) * 0.03, 0.05, 0.35); }
   for (const s of stars) { s.m.rotation.y = T * 2; s.m.position.y = s.p.y + Math.sin(T * 3 + s.p.x) * 0.1; }
@@ -2522,8 +2715,8 @@ const SKINS0 = [ // body, three feathers, finish
   {id: 'gunbatimi', name: 'Gün Batımı', price: 900, body: 0xff7a1a, fe: [0xffc20e, 0xe22511, 0x7a4fb0]},
   {id: 'bayrak', name: 'Ay Yıldız', price: 1200, body: 0xe22511, fe: [0xffffff, 0xe22511, 0xffffff]},
   {id: 'gece', name: 'Gece', price: 1800, body: 0x1b1330, fe: [0x00e5ff, 0xff2bd6, 0x9dff00], glow: 0.7},
-  {id: 'buz', name: 'Buz', price: 2500, body: 0xbfe9ff, fe: [0xffffff, 0x8fd8ff, 0xd8f4ff], glow: 0.35},
-  {id: 'altin', name: 'Altın', price: 4000, body: 0xffc20e, fe: [0xffe27a, 0xffb000, 0xfff1b8], metal: 0.6, glow: 0.25},
+  {id: 'buz', name: 'Buz', price: 2500, body: 0x8fd0f4, fe: [0x9adcff, 0x4fb4f0, 0xb8ecff], glow: 0.05},
+  {id: 'altin', name: 'Altın', price: 4000, body: 0xffc20e, fe: [0xffd23a, 0xf09a00, 0xffe27a], metal: 0.35, glow: 0.12},
   {id: 'ejder', name: 'Ejderha', price: 8000, body: 0x2a0d0d, fe: [0xff3a00, 0xffc20e, 0xff3a00], metal: 0.3, glow: 0.9},
   {id: 'nane', name: 'Nane', price: 250, body: 0x6ad8b0, fe: [0xffffff, 0x2fa87a, 0xb8f4e0]},
   {id: 'kiraz', name: 'Kiraz', price: 350, body: 0xb8102e, fe: [0x2f8a3a, 0xe8203a, 0x2f8a3a]},
@@ -2534,7 +2727,7 @@ const SKINS0 = [ // body, three feathers, finish
   {id: 'lav', name: 'Lav', price: 2200, body: 0x3a1010, fe: [0xff5a00, 0xffc20e, 0xff2a00], glow: 0.8},
   {id: 'neon', name: 'Neon', price: 3000, body: 0x0a0a1a, fe: [0x00ffd0, 0xff00c8, 0xfff200], glow: 1.0},
   {id: 'galaksi', name: 'Galaksi', price: 5000, body: 0x2a1a6a, fe: [0xb8a0ff, 0x5ad8ff, 0xff8fe8], metal: 0.3, glow: 0.6},
-  {id: 'krom', name: 'Krom', price: 12000, body: 0xd8dce4, fe: [0xffffff, 0xb8c0cc, 0xffffff], metal: 0.95, glow: 0.1},
+  {id: 'krom', name: 'Krom', price: 12000, body: 0xd8dce4, fe: [0xe8f0fa, 0x8fa4c4, 0xe8f0fa], metal: 0.3, glow: 0.5},
 ];
 const SKINS = SKINS0.slice().sort((a, b) => a.price - b.price);
 const TRAILS = [
@@ -2583,7 +2776,7 @@ function applySkin(id) { const S = SKINS.find((s) => s.id === id) || SKINS[0]; a
 // ================= v8: detailed FLIX skins (pattern, feather print, accessory) + real 3D shop pictures =================
 const SKIN_LOOK = {
   klasik: {pat: 'gloss'}, okyanus: {pat: 'waves', fp: 'vein', acc: 'bubbles'}, orman: {pat: 'leaves', fp: 'vein', acc: 'leaf'},
-  seker: {pat: 'sprinkles', fp: 'fluff', acc: 'cherryTop'}, gunbatimi: {pat: 'sunset', fp: 'tip'}, bayrak: {pat: 'moonstar', b1: 0xffffff, b2: 0xe22511},
+  seker: {pat: 'sprinkles', fp: 'fluff', acc: 'cherryTop'}, gunbatimi: {pat: 'sunset', fp: 'tip'}, bayrak: {pat: 'gloss', acc: 'moonstar', b1: 0xffffff, b2: 0xffffff},
   gece: {pat: 'stars', fp: 'spark', acc: 'moon', b1: 0x00e5ff}, buz: {pat: 'crack', fp: 'frost', acc: 'icicles', b1: 0x8fd8ff},
   altin: {pat: 'shine', fp: 'tip', acc: 'crown', b1: 0x8a5a00, b2: 0xfff1b8}, ejder: {pat: 'scales', fp: 'flame', acc: 'horns', b1: 0xffc20e, b2: 0xff3a00},
   nane: {pat: 'candy', fp: 'vein', acc: 'mint'}, kiraz: {pat: 'dots', fp: 'vein', acc: 'cherries', b1: 0x2f8a3a},
@@ -2609,7 +2802,7 @@ function skinBodyTex(S) {
       case 'sunset': { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffd23a'); g.addColorStop(0.4, '#ff7a1a'); g.addColorStop(0.75, '#e22511'); g.addColorStop(1, '#5a2a8a'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,240,180,.55)'; for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(64 + i * 128, 70, 26, 0, 7); x.fill(); } break; }
       case 'moonstar': for (let i = 0; i < 3; i++) { const cx = 80 + i * 170, cy = 120; x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, 40, 0, 7); x.fill(); x.fillStyle = base; x.beginPath(); x.arc(cx + 11, cy, 32, 0, 7); x.fill(); star(cx + 50, cy, 16, '#fff'); } break;
       case 'stars': dots(90, 1, 2.6, ['#ffffff', '#bfe9ff']); for (let i = 0; i < 14; i++) star(rr(0, w), rr(0, h), rr(5, 10), ['#00e5ff', '#ff2bd6', '#9dff00', '#ffffff'][i % 4]); break;
-      case 'crack': { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#e8f8ff'); g.addColorStop(1, '#8fd0f4'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 2.5; for (let i = 0; i < 14; i++) { let px = rr(0, w), py = rr(0, h); x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 5; k++) { px += rr(-28, 28); py += rr(-22, 22); x.lineTo(px, py); } x.stroke(); } dots(40, 1, 3, ['rgba(255,255,255,.9)']); break; }
+      case 'crack': { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#a8dcf8'); g.addColorStop(1, '#5aaee0'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 2.5; for (let i = 0; i < 14; i++) { let px = rr(0, w), py = rr(0, h); x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 5; k++) { px += rr(-28, 28); py += rr(-22, 22); x.lineTo(px, py); } x.stroke(); } dots(40, 1, 3, ['rgba(255,255,255,.9)']); break; }
       case 'shine': { const g = x.createLinearGradient(0, 0, w, h); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, i % 2 ? '#ffe27a' : '#e8a000'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = '#a86a00'; x.lineWidth = 3; for (let y = 40; y < h; y += 60) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); } for (let i = 0; i < 8; i++) { x.fillStyle = ['#e22511', '#1f6fd1', '#2fa84f'][i % 3]; x.beginPath(); x.arc(32 + i * 64, 100, 9, 0, 7); x.fill(); x.strokeStyle = '#fff1b8'; x.lineWidth = 2; x.stroke(); } break; }
       case 'scales': for (let r = 0; r < 14; r++) for (let c = 0; c < 26; c++) { const cx = c * 20 + (r % 2) * 10, cy = r * 18; x.fillStyle = r % 3 === 0 ? '#5a1010' : '#3a0d0d'; x.beginPath(); x.arc(cx, cy, 12, 0, Math.PI); x.fill(); x.strokeStyle = '#ff5a00'; x.lineWidth = 1.6; x.beginPath(); x.arc(cx, cy, 12, 0.2, Math.PI - 0.2); x.stroke(); } break;
       case 'candy': x.fillStyle = '#ffffff'; for (let i = -10; i < 30; i++) { x.beginPath(); x.moveTo(i * 36, 0); x.lineTo(i * 36 + 16, 0); x.lineTo(i * 36 + 16 + h * 0.6, h); x.lineTo(i * 36 + h * 0.6, h); x.fill(); } x.fillStyle = 'rgba(47,168,122,.6)'; for (let i = -10; i < 30; i++) { x.beginPath(); x.moveTo(i * 36 + 20, 0); x.lineTo(i * 36 + 25, 0); x.lineTo(i * 36 + 25 + h * 0.6, h); x.lineTo(i * 36 + 20 + h * 0.6, h); x.fill(); } break;
@@ -2649,25 +2842,29 @@ function skinFeTex(S, i) {
   });
   return (_skT[k] = t);
 }
+// flat emblems: crescent (two arcs) and a five-pointed star
+function moonGeo(r) { const s = new THREE.Shape(); s.absarc(0, 0, r, 0.62, Math.PI * 2 - 0.62, false); s.absarc(r * 0.3, 0, r * 0.76, Math.PI * 2 - 0.87, 0.87, true); return new THREE.ExtrudeGeometry(s, {depth: 0.02, bevelEnabled: false, curveSegments: 20}); }
+function starGeo(r) { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.4 : r; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } return new THREE.ExtrudeGeometry(s, {depth: 0.02, bevelEnabled: false}); }
 // accessories that sit on the toy (toy units: body radius .36, top .46)
 function skinAcc(S) {
   const L = SKIN_LOOK[S.id] || {}, g = new THREE.Group(), M = (geo, mat, x, y, z) => mesh(geo, mat, x, y, z, g);
   const glow = (c, i) => new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: i || 0.6, roughness: 0.3});
   switch (L.acc) {
     case 'crown': { const gd = new THREE.MeshStandardMaterial({color: 0xffc20e, metalness: 0.8, roughness: 0.2, emissive: 0x8a5a00, emissiveIntensity: 0.3}); const r = M(new THREE.CylinderGeometry(0.3, 0.33, 0.12, 20, 1, true), gd, 0, 0.52, 0); r.material.side = THREE.DoubleSide; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; M(new THREE.ConeGeometry(0.06, 0.16, 4), gd, Math.sin(a) * 0.31, 0.66, Math.cos(a) * 0.31); M(new THREE.SphereGeometry(0.03, 8, 6), glow([0xe22511, 0x1f6fd1, 0x2fa84f][i % 3], 0.4), Math.sin(a) * 0.33, 0.53, Math.cos(a) * 0.33); } break; }
-    case 'horns': for (const s of [-1, 1]) { const h = M(new THREE.ConeGeometry(0.07, 0.36, 8), std(0xf4e8c8, 0.5), s * 0.3, 0.55, 0.05); h.rotation.z = -s * 0.7; h.rotation.x = -0.2; } for (let i = 0; i < 4; i++) { const sp = M(new THREE.ConeGeometry(0.05, 0.16, 4), std(0xff5a00, 0.5), 0, 0.12 + i * 0.09, -0.34 - Math.sin(i) * 0.02); sp.rotation.x = -1.3; } for (const s of [-1, 1]) M(new THREE.SphereGeometry(0.045, 8, 6), glow(0xffc20e, 1.0), s * 0.13, 0.3, 0.33); break;
-    case 'antennae': for (const s of [-1, 1]) { const a = M(new THREE.CylinderGeometry(0.012, 0.012, 0.4, 5), std(0x1b1330, 0.5), s * 0.2, 0.62, 0.12); a.rotation.z = -s * 0.5; M(new THREE.SphereGeometry(0.05, 8, 6), std(0x1b1330, 0.4), s * 0.3, 0.8, 0.12); const wg = M(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshStandardMaterial({color: 0xe8f4ff, transparent: true, opacity: 0.6, roughness: 0.1}), s * 0.32, 0.38, -0.25); wg.scale.set(1, 0.55, 0.12); wg.rotation.y = s * 0.6; wg.userData.noInk = true; } for (const s of [-1, 1]) M(new THREE.SphereGeometry(0.045, 8, 6), std(0x1b1330, 0.3), s * 0.12, 0.3, 0.33); break;
+    case 'horns': for (const s of [-1, 1]) { const h = M(new THREE.ConeGeometry(0.07, 0.36, 8), std(0xf4e8c8, 0.5), s * 0.3, 0.55, 0.05); h.rotation.z = -s * 0.7; h.rotation.x = -0.2; } for (let i = 0; i < 4; i++) { const sp = M(new THREE.ConeGeometry(0.05, 0.16, 4), std(0xff5a00, 0.5), 0, 0.12 + i * 0.09, -0.34 - Math.sin(i) * 0.02); sp.rotation.x = -1.3; } for (const s of [-1, 1]) M(new THREE.SphereGeometry(0.05, 10, 8), glow(0xffe14a, 1.0), s * 0.13, 0.25, 0.335).userData.noInk = true; break;
+    case 'antennae': for (const s of [-1, 1]) { const a = M(new THREE.CylinderGeometry(0.012, 0.012, 0.4, 5), std(0x1b1330, 0.5), s * 0.2, 0.62, 0.12); a.rotation.z = -s * 0.5; M(new THREE.SphereGeometry(0.05, 8, 6), std(0x1b1330, 0.4), s * 0.3, 0.8, 0.12); const wg = M(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshStandardMaterial({color: 0xe8f4ff, transparent: true, opacity: 0.6, roughness: 0.1}), s * 0.36, 0.46, -0.16); wg.scale.set(1, 0.5, 0.1); wg.rotation.y = s * 0.5; wg.rotation.z = s * 0.35; wg.userData.noInk = true; } for (const s of [-1, 1]) M(new THREE.SphereGeometry(0.045, 8, 6), std(0x1b1330, 0.3), s * 0.12, 0.255, 0.345); break;
     case 'cherries': for (const s of [-1, 1]) { M(new THREE.SphereGeometry(0.09, 12, 10), std(0xc8102e, 0.25), 0.36 + s * 0.06, 0.08, 0.1 + s * 0.04); const st = M(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 4), std(0x2f6a2a), 0.37 + s * 0.03, 0.22, 0.1); st.rotation.z = s * 0.3; } { const lf = M(new THREE.SphereGeometry(0.08, 8, 6), std(0x2f8a3a, 0.6), 0.4, 0.36, 0.1); lf.scale.set(1.4, 0.3, 0.7); } break;
     case 'cherryTop': M(new THREE.SphereGeometry(0.1, 12, 10), std(0xc8102e, 0.25), 0.32, 0.46, 0.18); { const st = M(new THREE.CylinderGeometry(0.01, 0.01, 0.2, 4), std(0x2f6a2a), 0.34, 0.6, 0.18); st.rotation.z = -0.4; } for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; M(new THREE.SphereGeometry(0.07, 8, 6), std(0xffffff, 0.8), Math.sin(a) * 0.3, 0.45, Math.cos(a) * 0.3); } break;
     case 'leaf': case 'mint': { const lf = M(new THREE.SphereGeometry(0.16, 10, 8), std(L.acc === 'mint' ? 0x3ac890 : 0x3f9a3a, 0.6), 0.3, 0.5, 0.12); lf.scale.set(1.3, 0.22, 0.6); lf.rotation.z = -0.5; const st = M(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 4), std(0x5a3a22), 0.18, 0.5, 0.12); st.rotation.z = 1.0; break; }
-    case 'icicles': for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, l = 0.1 + (i % 3) * 0.05; const c = M(new THREE.ConeGeometry(0.03, l, 6), new THREE.MeshStandardMaterial({color: 0xdff4ff, roughness: 0.05, transparent: true, opacity: 0.85}), Math.sin(a) * 0.35, 0.31 - l / 2, Math.cos(a) * 0.35); c.rotation.x = Math.PI; } for (let i = 0; i < 5; i++) { const a = i * 1.3; M(new THREE.OctahedronGeometry(0.04), glow(0xffffff, 0.6), Math.sin(a) * 0.38, 0.5 + (i % 2) * 0.08, Math.cos(a) * 0.38); } break;
+    case 'icicles': for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, l = 0.1 + (i % 3) * 0.05; const c = M(new THREE.ConeGeometry(0.03, l, 6), new THREE.MeshStandardMaterial({color: 0xdff4ff, roughness: 0.05, transparent: true, opacity: 0.85}), Math.sin(a) * 0.35, 0.31 - l / 2, Math.cos(a) * 0.35); c.rotation.x = Math.PI; } for (let i = 0; i < 5; i++) { const a = i * 1.3; M(new THREE.OctahedronGeometry(0.06), std(0xdff4ff, 0.1), Math.sin(a) * 0.27, 0.49, Math.cos(a) * 0.27).userData.noInk = true; } break;
     case 'ring': { const r = M(new THREE.TorusGeometry(0.55, 0.035, 8, 40), new THREE.MeshStandardMaterial({color: 0xd8c8ff, emissive: 0x8a6aff, emissiveIntensity: 0.4, roughness: 0.3}), 0, 0.26, 0); r.rotation.x = Math.PI / 2 - 0.35; const r2 = M(new THREE.TorusGeometry(0.64, 0.015, 6, 40), glow(0x5ad8ff, 0.5), 0, 0.26, 0); r2.rotation.x = Math.PI / 2 - 0.35; M(new THREE.SphereGeometry(0.06, 10, 8), glow(0xff8fe8, 0.5), 0.6, 0.38, 0.1); break; }
-    case 'halo': { const r = M(new THREE.TorusGeometry(0.22, 0.025, 8, 30), glow(0xfff200, 1.0), 0, 1.45, 0); r.rotation.x = Math.PI / 2; r.userData.noInk = true; break; }
-    case 'moon': { const m = M(new THREE.SphereGeometry(0.09, 12, 10), glow(0xfff6c0, 0.7), 0.42, 0.6, 0.0); for (let i = 0; i < 3; i++) M(new THREE.OctahedronGeometry(0.035), glow([0x00e5ff, 0xff2bd6, 0x9dff00][i], 0.9), -0.4 + i * 0.05, 0.55 + i * 0.12, 0.1); break; }
-    case 'bubbles': for (let i = 0; i < 5; i++) M(new THREE.SphereGeometry(0.035 + i * 0.012, 10, 8), new THREE.MeshStandardMaterial({color: 0xbfefff, transparent: true, opacity: 0.6, roughness: 0.05}), 0.38 + i * 0.02, 0.2 + i * 0.12, 0.12); break;
+    case 'halo': { const r = M(new THREE.TorusGeometry(0.3, 0.028, 8, 36), glow(0xfff200, 1.0), 0, 1.86, -0.12); r.rotation.x = Math.PI / 2; r.userData.noInk = true; break; }
+    case 'moon': { const m = M(moonGeo(0.14), glow(0xfff6c0, 0.8), 0, 0.25, 0.375); m.userData.noInk = true; const m2 = M(moonGeo(0.14), glow(0xfff6c0, 0.8), 0, 0.25, -0.375); m2.rotation.y = Math.PI; m2.userData.noInk = true; break; }
+    case 'moonstar': for (const s of [1, -1]) { const e = new THREE.Group(); e.rotation.y = s > 0 ? 0 : Math.PI; g.add(e); const a = mesh(moonGeo(0.15), glow(0xffffff, 0.35), -0.05, 0.25, 0.378, e), b = mesh(starGeo(0.07), glow(0xffffff, 0.35), 0.1, 0.25, 0.366, e); a.userData.noInk = b.userData.noInk = true; b.rotation.y = 0.25; } break;
+    case 'bubbles': for (let i = 0; i < 5; i++) M(new THREE.SphereGeometry(0.035 + i * 0.012, 10, 8), new THREE.MeshStandardMaterial({color: 0xbfefff, transparent: true, opacity: 0.6, roughness: 0.05}), Math.sin(i * 1.3) * 0.36, 0.5 + (i % 3) * 0.1, Math.cos(i * 1.3) * 0.36).userData.noInk = true; break;
     case 'collar': for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, p = M(new THREE.SphereGeometry(0.13, 10, 8), std(i % 2 ? 0xff8fb8 : 0xffc20e, 0.6), Math.sin(a) * 0.2, 0.5, Math.cos(a) * 0.2); p.scale.set(0.7, 0.35, 1); p.rotation.y = a; p.rotation.x = 0.5; } break;
     case 'gem': { const gm = M(new THREE.OctahedronGeometry(0.1), new THREE.MeshStandardMaterial({color: 0x5ae8a0, metalness: 0.4, roughness: 0.05, emissive: 0x0f7a4a, emissiveIntensity: 0.5}), 0, 0.26, 0.37); gm.scale.set(1, 1.3, 0.6); break; }
-    case 'visor': { const v = M(new THREE.SphereGeometry(0.37, 20, 8, -0.9, 1.8, 1.2, 0.5), new THREE.MeshStandardMaterial({color: 0x1b1330, metalness: 0.9, roughness: 0.1, emissive: 0x1f6fd1, emissiveIntensity: 0.3}), 0, 0.02, 0); v.userData.noInk = true; break; }
+    case 'visor': { const v = M(new THREE.CylinderGeometry(0.385, 0.372, 0.13, 20, 1, true, -0.95, 1.9), new THREE.MeshStandardMaterial({color: 0x2a7ae8, metalness: 0.2, roughness: 0.1, emissive: 0x1f6fd1, emissiveIntensity: 0.6, side: THREE.DoubleSide}), 0, 0.255, 0); v.userData.noInk = true; break; }
   }
   return g;
 }
@@ -2678,7 +2875,7 @@ function applySkinTo(model, S, inkOn) {
   bm.map = tx; bm.emissiveMap = tx; bm.color.setHex(0xffffff); bm.emissive.setHex(0xffffff); bm.emissiveIntensity = 0.08 + gl * 0.45; bm.metalness = S.metal || 0; bm.roughness = S.metal ? 0.22 : 0.38; bm.needsUpdate = true;
   U.feM.forEach((m, i) => { const t = skinFeTex(S, i); m.map = t; m.emissiveMap = t; m.color.setHex(0xffffff); m.emissive.setHex(0xffffff); m.emissiveIntensity = 0.18 + gl * 0.5; m.metalness = (S.metal || 0) * 0.5; m.needsUpdate = true; });
   for (const [b, c, d] of [[U.b1, L.b1, NAVY], [U.b2, L.b2, 0xffffff]]) if (b) { b.material.color.setHex(c !== undefined ? c : d); b.material.emissive.setHex(L.glowBand ? (c || d) : 0); b.material.emissiveIntensity = L.glowBand ? 0.9 : 0; b.material.metalness = S.metal ? 0.6 : 0; }
-  if (U.acc) { model.remove(U.acc); U.acc = null; }
+  if (U.acc) { model.remove(U.acc); U.acc.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.isMeshStandardMaterial) o.material.dispose(); }); U.acc = null; }
   const acc = skinAcc(S); if (acc.children.length) { if (inkOn !== false) ink(acc, 0.018); model.add(acc); U.acc = acc; }
 }
 // ---- real 3D pictures for the shop cards ----
@@ -2692,7 +2889,7 @@ function snapThumb(obj, yaw) {
   const T = thumbR(); if (T.fail) return null;
   const hold = new THREE.Group(); hold.add(obj); hold.rotation.y = yaw || 0; T.sc.add(hold); hold.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(hold), c = bb.getCenter(new V3()), s = bb.getSize(new V3()), R = Math.max(s.x, s.y, s.z) * 0.5;
-  const dist = R / Math.tan(14 * Math.PI / 180) * 0.98; T.cam.position.set(c.x + dist * 0.28, c.y + dist * 0.22, c.z + dist * 0.93); T.cam.lookAt(c);
+  const dist = R / Math.tan(14 * Math.PI / 180) * 1.0 + Math.max(s.x, s.z) * 0.5 + R * 0.12; T.cam.position.set(c.x + dist * 0.28, c.y + dist * 0.22, c.z + dist * 0.93); T.cam.lookAt(c);
   T.r.render(T.sc, T.cam); let u = null; try { u = T.r.domElement.toDataURL('image/png'); } catch (e) {}
   T.sc.remove(hold); return u;
 }
@@ -2787,8 +2984,8 @@ function shopPick(id) {
   T.apply(id);
   if (own) { SAVE[T.key] = id; tryOn = null; save(); tick(); }
   else if (tryOn === id) { // second tap on a previewed item buys it
-    if (SAVE.fe >= it.price) { addFe(-it.price); SAVE.own[key] = 1; SAVE[T.key] = id; tryOn = null; save(); SFX.win(); buzz([20, 30, 20]); toastShop(it.name, 'senin oldu!'); }
-    else { toastShop('Yetersiz tüy', 'bölüm bitir ya da tüy al'); shopTab = 'fe'; tryOn = null; equipAll(); shopPreview(); }
+    if (SAVE.fe >= it.price) { addFe(-it.price); SAVE.own[key] = 1; SAVE[T.key] = id; tryOn = null; save(); SFX.buy(); buzz([20, 30, 20]); toastShop(it.name, 'senin oldu!'); }
+    else { SFX.no(); toastShop('Yetersiz tüy', 'bölüm bitir ya da tüy al'); shopTab = 'fe'; tryOn = null; equipAll(); shopPreview(); }
   } else { tryOn = id; toastShop(it.name, 'denemedesin · almak için tekrar dokun'); }
   renderShop();
 }
@@ -3060,7 +3257,7 @@ resize(); openHome(); requestAnimationFrame(frame);
     urls: function () { var o = {}; DOCS.forEach(function (d) { o[d[0]] = url(d); }); o.hub = BASE + HUB; o.site = SITE; o.mail = MAIL; return o; }
   };
 })();
-FlixLegal.init({"game": "atis", "name": "Flix Atış", "version": "1.5.9", "theme": {"font": "Rubik,system-ui,sans-serif", "head": "'Barlow Condensed',Impact,sans-serif", "ink": "#022753", "card": "#fff8ea", "soft": "#fff", "accent": "#022753", "accentInk": "#fff", "btn": "#ffc20e", "btnInk": "#022753", "shadow": "rgba(2,39,83,.35)", "border": "3px solid #022753", "line": "rgba(2,39,83,.3)", "link": "#e22511"}, "oss": ["three.js (MIT)", "Capacitor (MIT)", "cordova-plugin-purchase (MIT)", "@capacitor-community/admob (MIT) · Google Mobile Ads SDK", "Barlow Condensed, Rubik, Orbitron (SIL OFL 1.1)"]});
+FlixLegal.init({"game": "atis", "name": "Flix Atış", "version": "1.6.0", "theme": {"font": "Rubik,system-ui,sans-serif", "head": "'Barlow Condensed',Impact,sans-serif", "ink": "#022753", "card": "#fff8ea", "soft": "#fff", "accent": "#022753", "accentInk": "#fff", "btn": "#ffc20e", "btnInk": "#022753", "shadow": "rgba(2,39,83,.35)", "border": "3px solid #022753", "line": "rgba(2,39,83,.3)", "link": "#e22511"}, "oss": ["three.js (MIT)", "Capacitor (MIT)", "cordova-plugin-purchase (MIT)", "@capacitor-community/admob (MIT) · Google Mobile Ads SDK", "Barlow Condensed, Rubik, Orbitron (SIL OFL 1.1)"]});
 </script>
 <script>/* FLIX privacy options (v11): Google UMP entry point, app only */
 (function () {
