@@ -1,5 +1,7 @@
 Flix Atış kaynak dosyaları.
 
+v16 (1.6.1): her dünyanın kendi müziği. Dokuz dünya artık ezgi, ölçü, dizi ve öncü çalgı olarak birbirinden ayrı (Sokak 9/8 klarnet, Türkiye 7/8 kemençe, Avrupa akordeon valsi, Asya koto, Avustralya didgeridoo, Afrika balafon, Antarktika 10 vuruşluk cam, Uzay theremin…); ortak "imza" ezgisi kaldırıldı. Ses örnekleri artık ayrı iş parçacığında hazırlanır, oyun sırasında takılma yapmaz. `python3 patch16.py`, sonra `cd ../app && python3 tools/build_www.py`.
+
 v15 (1.6.0): kozmetik düzeltmesi + özgün ses.
 - `python3 patch15.py` (kozmetik). Hayvan kostümü bölümün rastgele sırasını kaydırıyordu: güvercinler başka yere konuyor, aynı atış başka sonuç veriyordu; artık kostümler kendi sayacını kullanıyor. Hayvan modelleri FLIX'in gerçekten çarptığı yüksekliğe ölçeklenir (zürafa çarpma kutusunun iki katıydı; en çok kedi 0.68, köpek 0.92). Atış anında dünyanın ortasında beliren iz noktaları ve eski aksesuarların ekran kartında kalması giderildi. FLIX, insan ve hayvan kostümlerinin parçaları (maske, pelerin, vizör, kanat, kemer...) yerine oturtuldu, dükkân resimleri kesilmiyor.
 - `python3 patch16.py` (ses). flix-ses.js = motor (bütün sesleri telefonda hesaplar, dosya yok), ses16.js = besteler: menü + 9 dünya için ayrı müzik, bütün efektler. Ayarlar'da ayrı Müzik düğmesi. Reklamda ve uygulama arkadayken susar. Aynı yamada: dükkânda insan/hayvan sekmesine bakıp bölüme girince FLIX'in görünmez kalması düzeltildi.

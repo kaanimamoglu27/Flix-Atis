@@ -774,11 +774,13 @@ function stepBody(B, dt, wind, lv) {
 function lvPhys() { return {boxes, bucket, stars: stars.map((s) => s.p), actors: actorsPhys()}; }
 // ---------- audio ----------
 // >>> FLIX SES
-/* FLIX SES: the sound engine shared by the Flix games. Every instrument is computed here (no samples, no files, no licences).
-   The FLIX signature is four notes: root, fifth, fourth, octave. The feather is kicked up, dips, and is kicked higher.
-   const ses = FlixSes({songs: {menu: {...}}});  ses.unlock() on a tap;  ses.play('menu');  ses.level(0..1);  ses.hit('bell', ses.deg(4), {v: .3}); */
+/* FLIX SES 2: the small sound engine of the Flix games. It holds no music: every game brings its own instruments (opt.ins),
+   its own songs, metre and signature. Sounds are computed, never sampled; they are built in a Worker so the game never stops for them.
+   const ses = FlixSes({ins: (H) => ({...}), sig: [0, 3, 7], songs: {menu: {...}}});  ses.unlock() on a tap;  ses.play('menu');  ses.hit('bell', ses.deg(4), {v: .3}); */
 (function (root) {
   'use strict';
+  // everything in LAB runs twice: here (small fallback builds) and inside the Worker, from its own source text
+  function LAB() {
   const SR = 32000, TAU = Math.PI * 2, hz = (m) => 440 * Math.pow(2, (m - 69) / 12), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   let rs = 12345; const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647 * 2 - 1; };
   const make = (sec, fn) => { const n = Math.floor(sec * SR), a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = fn(i / SR, i); const f = Math.min(n, 320); for (let i = 0; i < f; i++) a[n - 1 - i] *= i / f; return a; };
@@ -861,43 +863,58 @@ function lvPhys() { return {boxes, bucket, stars: stars.map((s) => s.p), actors:
     hey: [() => voice(0.3, arc(175, 240, 150), arc(520, 560, 380), arc(1700, 1950, 2200), 0.05, 0.05)], hey2: [() => voice(0.28, arc(270, 350, 240), arc(600, 650, 420), arc(1900, 2150, 2400), 0.04, 0.05)], yay: [() => voice(0.5, arc(330, 560, 430), arc(350, 850, 600), arc(2300, 1500, 2100), 0.04, 0.06)],
     oh: [() => voice(0.5, mix(250, 150), mix(520, 380), mix(950, 750), 0.04, 0.05)], beep: [() => norm(make(0.3, (t) => sin(TAU * 900 * t + 4 * sin(TAU * 23 * t) * exp(-t * 4)) * exp(-t * 6)))],
   };
+  return {I, H: {SR, TAU, hz, clamp, rnd, make, norm, exp, sin, lp, reson, table, osc, sawH, string, modal, voice, mix, arc, burst, drop, add}};
+  }
+  const {I: BASE, H} = LAB(), {SR, hz, clamp, rnd, lp} = H;
   const SC = {maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], dor: [0, 2, 3, 5, 7, 9, 10], mix: [0, 2, 4, 5, 7, 9, 10], hic: [0, 1, 4, 5, 7, 8, 10], phr: [0, 1, 3, 5, 7, 8, 10], lyd: [0, 2, 4, 6, 7, 9, 11], har: [0, 2, 3, 5, 7, 8, 11]};
   const CH = '0123456789abcdefghij';
-  const SIG = [0, 7, 5, 12];
 
   root.FlixSes = function (opt) {
+    const I = Object.assign({}, BASE, opt.ins ? opt.ins(H) : {}), SIG = opt.sig || [0, 7, 12];
     const songs = opt.songs || {}; let C = null, out, musG, duckG, fxG, rev, revM, timer = 0, cur = null, curName = '', step = 0, next = 0, lev = 0.5, levT = 0.5, hush = false, musicOn = opt.music !== false, soundOn = opt.sound !== false, buf = {}, live = 0, last = {}, offline = false;
     const musVol = opt.musicVol || 0.5, fxVol = opt.fxVol || 0.8;
     function graph(c) {
       C = c; buf = {}; const lim = c.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 5; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.16; lim.connect(c.destination);
       out = c.createGain(); out.gain.value = 0.9; out.connect(lim); duckG = c.createGain(); duckG.connect(out); musG = c.createGain(); musG.gain.value = offline ? musVol : 0; musG.connect(duckG); fxG = c.createGain(); fxG.gain.value = fxVol; fxG.connect(out);
-      const n = Math.floor(c.sampleRate * 1.5), ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k), l = lp(0.35); for (let i = 0; i < n; i++) d[i] = l(rnd()) * Math.pow(1 - i / n, 3.2); }
-      rev = c.createConvolver(); rev.buffer = ir; const wet = c.createGain(); wet.gain.value = 0.5; rev.connect(wet); wet.connect(out); revM = c.createConvolver(); revM.buffer = ir; const w2 = c.createGain(); w2.gain.value = 0.5; revM.connect(w2); w2.connect(musG);
+      const n = Math.floor(c.sampleRate * (opt.room || 1.2)), ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k), l = lp(0.35); for (let i = 0; i < n; i++) d[i] = l(rnd()) * Math.pow(1 - i / n, 3.2); }
+      rev = c.createConvolver(); rev.buffer = ir; const wet = c.createGain(); wet.gain.value = 0.5; rev.connect(wet); wet.connect(out); revM = c.createGain(); revM.gain.value = offline ? musVol : 0; revM.connect(rev);
     }
     function ctx() { if (!C) { const A = root.AudioContext || root.webkitAudioContext; if (!A) return null; try { graph(new A()); } catch (e) { C = null; } } return C; }
+    // ---- the workshop: a Worker builds samples; where Workers are not allowed they are built one by one, only in calm moments
+    let shop = null, shopBad = false, pump = 0; const asked = {}, raw = {};
+    function openShop() {
+      if (shop || shopBad || offline) return; try {
+        const src = 'const L=(' + LAB + ')();const I=Object.assign({},L.I,(' + (opt.ins || (() => ({}))) + ')(L.H));onmessage=(e)=>{const [k,n,f]=e.data;try{const a=I[n][0](f);postMessage([k,a],[a.buffer])}catch(x){postMessage([k,null])}}';
+        const u = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})); shop = new Worker(u);
+        shop.onmessage = (e) => { const [k, a] = e.data; if (a) raw[k] = a; };
+        shop.onerror = () => { shop = null; shopBad = true; for (const k in asked) if (!raw[k]) { const q = asked[k]; delete asked[k]; todo.push(q); } slow(); };
+      } catch (e) { shop = null; shopBad = true; }
+    }
+    const order = (n, m) => { const q = near(n, m), k = n + q; if (raw[k] || asked[k]) return; asked[k] = [n, q]; shop.postMessage([k, n, hz(q)]); };
     const todo = [], near = (name, m) => { const D = I[name]; let q = 0; if (D[1]) { q = D[1][0]; for (const x of D[1]) if (Math.abs(x - m) < Math.abs(q - m)) q = x; } return q; };
-    const ready = (name, m) => !!buf[name + near(name, m)];
-    function warm() { while (todo.length) { const [n, m] = todo.shift(); if (!ready(n, m)) { sample(n, m); return; } } }
+    const ready = (name, m) => !!raw[name + near(name, m)];
+    const slow = () => { if (!pump) pump = setInterval(() => { if (!todo.length) { clearInterval(pump); pump = 0; } else warm(); }, 90); };
+    function warm() { openShop(); if (shop) { while (todo.length) order(...todo.shift()); return; } if (opt.busy && opt.busy()) return; while (todo.length) { const [n, m] = todo.shift(); if (!ready(n, m)) { const q = near(n, m); raw[n + q] = I[n][0](hz(q)); return; } } }
     function wish(S) { for (const T of S.t) for (const i of [T.i, T.i2]) if (i) { if (!I[i][1]) todo.push([i, 60]); else for (const q of I[i][1]) todo.push([i, q]); } }
-    function sample(name, m) { const D = I[name], note = near(name, m), k = name + note; if (!buf[k]) { const a = D[0](hz(note)), b = C.createBuffer(1, a.length, SR); b.getChannelData(0).set(a); buf[k] = b; } return [buf[k], D[1] ? Math.pow(2, (m - note) / 12) : 1]; }
+    function sample(name, m) { const D = I[name], note = near(name, m), k = name + note; if (!buf[k]) { const a = raw[k] || (raw[k] = D[0](hz(note))), b = C.createBuffer(1, a.length, SR); b.getChannelData(0).set(a); buf[k] = b; } return [buf[k], D[1] ? Math.pow(2, (m - note) / 12) : 1]; }
     // v volume, at time, pan -1..1, rv reverb send, len cut the note, rate extra speed, bend end speed factor
     function note(name, m, o, bus) { const vol = o.v === undefined ? 0.3 : o.v;
-      if (!I[name] || (live > 70 && !offline) || (bus === musG && !offline && !ready(name, m || 60))) return; const [b, r] = sample(name, m || 60), t = Math.max(C.currentTime, o.at || 0), s = C.createBufferSource(), g = C.createGain(); s.buffer = b; const rate = r * (o.rate || 1); s.playbackRate.setValueAtTime(rate, t); const d = b.duration / rate, e = o.len ? Math.min(o.len, d) : d;
+      if (!I[name] || (live > 70 && !offline) || (!offline && !ready(name, m || 60) && (bus === musG || shop || (opt.busy && opt.busy()) ? (bus === fxG && todo.push([name, m || 60]), true) : false))) return; const [b, r] = sample(name, m || 60), t = Math.max(C.currentTime, o.at || 0), s = C.createBufferSource(), g = C.createGain(); s.buffer = b; const rate = r * (o.rate || 1); s.playbackRate.setValueAtTime(rate, t); const d = b.duration / rate, e = o.len ? Math.min(o.len, d) : d;
       if (o.bend) s.playbackRate.exponentialRampToValueAtTime(rate * o.bend, t + e * 0.9);
       g.gain.setValueAtTime(vol, t); if (o.len && e < d) { g.gain.setValueAtTime(vol, t + e * 0.75); g.gain.linearRampToValueAtTime(0, t + e + 0.04); }
       let end = g; if (o.pan && C.createStereoPanner) { end = C.createStereoPanner(); end.pan.value = o.pan; g.connect(end); } s.connect(g); end.connect(bus); const nd = [s, g, end]; if (o.rv) { const w = C.createGain(); w.gain.value = o.rv; end.connect(w); w.connect(bus === musG ? revM : rev); nd.push(w); }
       live++; s.onended = () => { live--; nd.forEach((x) => { try { x.disconnect(); } catch (e2) {} }); }; s.start(t); if (o.len && e < d) s.stop(t + e + 0.06);
     }
     const bars = (S) => S.bars || Math.max(...S.t.map((t) => t.p.length));
-    const chordAt = (S, st) => S.ch[Math.floor(st / 16) % S.ch.length];
+    const chordAt = (S, st) => S.ch[Math.floor(st / (S.beat || 16)) % S.ch.length];
     function pitch(S, d) { const n = S.scale.length, o = Math.floor(d / n); return S.root + o * 12 + S.scale[d - o * n]; }
     function doStep(S, st, t, sd) {
-      const bar = Math.floor(st / 16), i = st % 16, ch = chordAt(S, st), pass = Math.floor(bar / bars(S)); t += i % 2 ? sd * (S.sw || 0) : 0;
+      const bt = S.beat || 16, bar = Math.floor(st / bt), i = st % bt, ch = chordAt(S, st), pass = Math.floor(bar / bars(S)); t += i % 2 ? sd * (S.sw || 0) : 0;
       for (const T of S.t) {
-        if (lev < (T.l || 0) || lev > (T.L === undefined ? 2 : T.L)) continue; const P = T.p[bar % T.p.length]; if (!P) continue; const c = P[i]; if (!c || c === '.' || c === ' ') continue;
+        if (lev < (T.l || 0) || lev > (T.L === undefined ? 2 : T.L)) continue; const P = T.p[bar % T.p.length]; if (!P) continue; const c = P[i % P.length]; if (!c || c === '.' || c === ' ') continue;
         const fade = T.l ? clamp((lev - T.l) * 6 + 0.35, 0, 1) : 1, name = T.i2 && pass % 2 ? T.i2 : T.i, o = {at: t + (offline ? 0 : Math.random() * 0.004), v: T.v * fade * (S.g || 1), pan: T.pan, rv: T.rv, len: T.len ? T.len * sd : 0, bend: T.bend};
         if (c === 'x' || c === 'o' || c === '-') { o.v *= c === 'x' ? 1 : c === 'o' ? 0.55 : 0.28; note(name, 60, o, musG); continue; }
-        const d = CH.indexOf(c); if (d < 0) continue; o.v *= i % 4 ? 0.86 : 1;
+        const d = CH.indexOf(c); if (d < 0) continue; o.v *= S.acc ? (S.acc[i % S.acc.length] === 'x' ? 1 : 0.78) : i % 4 ? 0.86 : 1;
         if (T.k) for (const q of T.k) note(name, pitch(S, ch + q) + (T.o || 0), o, musG); else note(name, pitch(S, (T.c ? ch : 0) + d) + (T.o || 0), o, musG);
       }
     }
@@ -907,7 +924,7 @@ function lvPhys() { return {boxes, bucket, stars: stars.map((s) => s.p), actors:
       if (!C || C.state !== 'running' || !cur || !musicOn || !soundOn || hush) return; lev += (levT - lev) * 0.12;
       if (next < C.currentTime - 0.3) next = C.currentTime + 0.08; while (next < C.currentTime + 0.22) { const sd = stepDur(cur); doStep(cur, step, next, sd); next += sd; step++; }
     }
-    const fadeMusic = () => { if (musG && !offline) musG.gain.setTargetAtTime(cur && musicOn && soundOn && !hush ? musVol : 0, C.currentTime, 0.12); };
+    const fadeMusic = () => { if (musG && !offline) for (const g of [musG, revM]) g.gain.setTargetAtTime(cur && musicOn && soundOn && !hush ? musVol : 0, C.currentTime, 0.12); };
     const api = {
       unlock() { if (!soundOn || hush || !ctx()) return; if (C.state !== 'running') C.resume().catch(() => {}); if (!timer) timer = setInterval(tick, 60); fadeMusic(); },
       play(name) { if (curName === name) return; curName = name; cur = songs[name] || null; if (cur && typeof cur.scale === 'string') cur.scale = SC[cur.scale]; step = 0; if (cur) { wish(cur); if (opt.fx) for (const f of opt.fx) todo.push([f, 72], [f, 84]); } if (C) { next = C.currentTime + 0.12; fadeMusic(); } },
@@ -919,41 +936,65 @@ function lvPhys() { return {boxes, bucket, stars: stars.map((s) => s.p), actors:
       // a scale note of what is playing now, on the current chord: effects stay in tune with the music
       deg(d, oct) { const S = cur || songs[opt.home] || Object.values(songs)[0]; if (typeof S.scale === 'string') S.scale = SC[S.scale]; const k = [0, 2, 4, 5], n = Math.floor(d / 4), r = d - n * 4; return pitch(S, (cur ? chordAt(S, Math.max(0, step - 3)) : 0) + k[r] + n * 7) + (oct || 0) * 12; },
       hit(name, m, o) { if (!soundOn || hush || !C || C.state !== 'running') return; o = o || {}; const now = C.currentTime, key = name + (m || 0) + (o.t || 0); if (last[key] !== undefined && now - last[key] < 0.03) return; last[key] = now; note(name, m, {...o, at: now + (o.t || 0), rate: (o.rate || 1) * (o.j ? 1 + (Math.random() - 0.5) * o.j : 1)}, fxG); },
-      // the FLIX signature; flip turns it upside down (a loss)
-      sig(name, o) { o = o || {}; const S = cur || Object.values(songs)[0], r = S.root + (o.o === undefined ? 12 : o.o), g = o.gap || 0.11; SIG.forEach((s, i) => api.hit(name, r + (o.flip ? [12, 5, 7, 0][i] : s), {v: o.v || 0.4, t: (o.t || 0) + i * g + (i === 3 ? g * 0.25 : 0), rv: 0.35, bend: o.flip && i === 3 ? 0.94 : 0})); },
+      // this game's own signature; flip plays it backwards (a loss)
+      sig(name, o) { o = o || {}; const S = cur || Object.values(songs)[0], r = S.root + (o.o === undefined ? 12 : o.o), g = o.gap || 0.11; const L = SIG.length - 1, Q = o.flip ? SIG.slice().reverse() : SIG; Q.forEach((s, i) => api.hit(name, r + s, {v: o.v || 0.4, t: (o.t || 0) + (opt.sigT ? opt.sigT[i] : i) * g, rv: 0.35, bend: o.flip && i === L ? 0.94 : 0})); },
       wrapAds(A) { if (!A || A.__ses) return; A.__ses = 1; for (const k of ['showInterstitial', 'showRewarded', 'interstitial', 'rewarded']) if (typeof A[k] === 'function') { const f = A[k]; A[k] = function () { let r; api.hush(true); try { r = f.apply(this, arguments); } catch (e) { api.hush(false); throw e; } if (r && r.then) r.then(() => api.hush(false), () => api.hush(false)); else api.hush(false); return r; }; } },
-      stats: () => ({live, state: C && C.state, song: curName, step, lev, hush, gain: musG && musG.gain.value}),
+      stats: () => ({built: Object.keys(raw).length, todo: todo.length, shop: !!shop, live, state: C && C.state, song: curName, step, lev, hush, gain: musG && musG.gain.value}), ins: I,
       // render a song (or a script of effects) into an offline context: used for checking levels and for baking files
-      render(c, name, nbars, level, script) { offline = true; graph(c); lev = levT = level; if (name) { cur = songs[name]; curName = name; if (typeof cur.scale === 'string') cur.scale = SC[cur.scale]; let t = 0.02; for (let s = 0; s < nbars * 16; s++) { const sd = stepDur(cur); doStep(cur, s, t, sd); t += sd; } } if (script) { const st = C.state; const h = api.hit; api.hit = (n, m, o) => { o = o || {}; note(n, m, {...o, at: 0.01 + (o.t || 0)}, fxG); }; script(api); api.hit = h; } return c.startRendering(); },
+      render(c, name, nbars, level, script) { offline = true; graph(c); lev = levT = level; if (name) { cur = songs[name]; curName = name; if (typeof cur.scale === 'string') cur.scale = SC[cur.scale]; let t = 0.02; for (let s = 0; s < nbars * (cur.beat || 16); s++) { const sd = stepDur(cur); doStep(cur, s, t, sd); t += sd; } } if (script) { const st = C.state; const h = api.hit; api.hit = (n, m, o) => { o = o || {}; note(n, m, {...o, at: 0.01 + (o.t || 0)}, fxG); }; script(api); api.hit = h; } return c.startRendering(); },
       names: () => Object.keys(I), notes: (n) => I[n][1] || null,
     };
+    // start building while the player is still looking at the menu: the home song first, then effects, then the rest
+    if (root.document && !opt.lazy) setTimeout(() => { for (const n of [opt.home, 0, ...Object.keys(songs)]) { if (n === 0) { for (const f of opt.fx || []) todo.push([f, 72], [f, 84], [f, 60]); } else if (songs[n]) wish(songs[n]); } warm(); if (!shop) slow(); }, 200);
     if (root.document && !opt.noHide) document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) C.suspend().catch(() => {}); else if (soundOn && !hush) C.resume().catch(() => {}); });
     return api;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 let AC = null; // the engine owns the audio context now
 function audio() { if (!SAVE.snd) return; SES.wrapAds(window.FlixAds); SES.setMusic(SAVE.mus !== 0); SES.unlock(); }
-// ---- Flix Atış: one tune travels the world. The same melody (built on the FLIX signature) gets the instruments, scale and groove of each world ----
+// ---- Flix Atış: a body, a whistle and nine places. No two worlds share a tune, a metre or a lead ----
 const SES = (() => {
-  const A = ['0..4..3.7.......', '6.5.4...2.4.....', '0..4..3.9.......', '8.7.5...4.......'], B = ['7.7.6.5.4...2...', '5.5.4.3.2...0...', '3..5..4.2..1....', '4...8...7.......'], R = ['', '', '', ''];
-  const CHD = [0, 5, 3, 4, 0, 5, 3, 4, 5, 3, 1, 4, 0, 5, 3, 4];
-  // L: lead, C: comping, drums as given. The lead rests for four bars in sixteen so it never wears out.
-  const W = (bpm, root, scale, lead, lead2, rest, sw) => ({bpm, root, scale, sw: sw || 0, push: 0.06, bars: 16, ch: CHD, t: [
-    {i: lead, i2: lead2, v: 0.3, rv: 0.45, l: 0.3, p: [...A, ...R, ...B, ...A]}, {i: lead2, v: 0.17, rv: 0.4, pan: 0.35, o: 12, l: 0.55, p: [...R, '....7.4.....7.8.', '', '....9.7.....4.5.', '', ...R, '........4.5.7...', '', '........5.7.9...', '']}, ...rest]});
-  const songs = {
-    sokak: W(102, 62, 'dor', 'whistle', 'saz', [{i: 'saz', v: 0.2, c: 1, pan: -0.25, rv: 0.15, p: ['0.424.2.0.424.2.', '0.424.2.0.4.7.4.']}, {i: 'bass', v: 0.34, c: 1, o: -24, p: ['0.....0.0...4...', '0.....0.0.4.0...']}, {i: 'dum', v: 0.5, p: ['x.......x.......', 'x.......x..x....']}, {i: 'tek', v: 0.26, pan: 0.2, p: ['..x...x.....x...', '..x...x.....x.oo']}, {i: 'ka', v: 0.13, pan: 0.3, l: 0.45, p: ['...o.o.o.o.o.o.o']}, {i: 'clap', v: 0.2, rv: 0.2, l: 0.6, p: ['....x.......x...']}]),
-    turkiye: W(98, 62, 'hic', 'saz', 'flute', [{i: 'nylon', v: 0.2, c: 1, pan: -0.25, rv: 0.15, p: ['0..0..4.0...4...', '0..0..4.0.4.2...']}, {i: 'bass', v: 0.3, c: 1, o: -24, p: ['0.......0...4...']}, {i: 'dum', v: 0.5, p: ['x.....x.x.......', 'x.....x.x...x...']}, {i: 'tek', v: 0.26, pan: 0.2, p: ['..x.x......ox...', '..x.x.oo..x.x.oo']}, {i: 'shaker', v: 0.08, pan: 0.3, p: ['x.o.x.o.x.o.x.o.']}, {i: 'clap', v: 0.16, rv: 0.25, l: 0.55, p: ['........x.......']}]),
-    amerika: W(106, 60, 'mix', 'brass', 'tine', [{i: 'tine', v: 0.14, c: 1, k: [0, 2, 4, 6], pan: -0.25, len: 1.6, p: ['..x...x....x..x.']}, {i: 'bass', v: 0.4, c: 1, o: -24, p: ['0..0..4.0..6.7..', '0..0..4.2..1.0..']}, {i: 'kick', v: 0.5, p: ['x..o..x...x.....']}, {i: 'snare', v: 0.26, rv: 0.12, p: ['....x..-....x..o']}, {i: 'hat', v: 0.12, pan: 0.2, p: ['xoxoxoxoxoxoxoxo']}, {i: 'cow', v: 0.07, pan: -0.4, l: 0.6, p: ['x...x...x...x...']}], 0.12),
-    avrupa: W(112, 62, 'maj', 'flute', 'nylon', [{i: 'nylon', v: 0.2, c: 1, k: [2, 4, 7], pan: -0.2, rv: 0.2, p: ['..x...x...x...x.']}, {i: 'bass', v: 0.36, c: 1, o: -24, p: ['0...4...0...4...']}, {i: 'snap', v: 0.2, rv: 0.2, p: ['....x.......x...']}, {i: 'shaker', v: 0.09, p: ['x.o.x.o.x.o.x.oo']}, {i: 'kick', v: 0.3, l: 0.5, p: ['x.......x.......']}]),
-    asya: W(94, 62, 'maj', 'koto', 'flute', [{i: 'koto', v: 0.15, c: 1, o: -12, pan: -0.3, rv: 0.4, p: ['0.2.4.2.7.4.2.4.', '0...4...7...9...']}, {i: 'bass', v: 0.28, c: 1, o: -24, p: ['0.......0.......']}, {i: 'boom', v: 0.34, rv: 0.25, p: ['x...............', 'x.......o.......']}, {i: 'wood', v: 0.16, pan: 0.3, p: ['......x...x.....', '......x...x.x.x.']}, {i: 'tom', v: 0.26, l: 0.5, p: ['x..x..x.x..x.x..']}]),
-    avustralya: W(100, 60, 'mix', 'marimba', 'whistle', [{i: 'didge', v: 0.3, o: -24, p: ['0...............', '0.......0.......']}, {i: 'marimba', v: 0.2, c: 1, o: -12, pan: -0.25, p: ['0..4..7.0..4..7.']}, {i: 'wood', v: 0.2, pan: 0.35, p: ['x...x...x...x...']}, {i: 'shaker', v: 0.1, p: ['xoxoxoxoxoxoxoxo']}, {i: 'kick', v: 0.42, l: 0.4, p: ['x.....x.x.......']}]),
-    afrika: W(108, 60, 'maj', 'kalimba', 'marimba', [{i: 'kalimba', v: 0.2, c: 1, pan: -0.3, rv: 0.2, p: ['0..2..4..2..4.7.', '7..4..2..4..2.0.']}, {i: 'bass', v: 0.38, c: 1, o: -24, p: ['0..0....4..4....']}, {i: 'tom', v: 0.34, p: ['x..x..x...x.x...']}, {i: 'shaker', v: 0.13, p: ['x.oox.oox.oox.oo']}, {i: 'cow', v: 0.07, pan: 0.4, p: ['x..x..x...x.x...']}, {i: 'choir', v: 0.1, c: 1, o: 0, k: [0, 2, 4], rv: 0.4, l: 0.55, p: ['x...............']}]),
-    antarktika: W(86, 64, 'lyd', 'glass', 'bell', [{i: 'pad', v: 0.1, c: 1, o: -12, k: [0, 2, 4], rv: 0.5, p: ['x...............']}, {i: 'bell', v: 0.09, c: 1, o: 12, pan: 0.35, rv: 0.6, p: ['0...4...7...4...', '..4...7...9...7.']}, {i: 'bass', v: 0.28, c: 1, o: -24, p: ['0.......4.......']}, {i: 'hat', v: 0.07, p: ['..x...x...x...x.']}, {i: 'kick', v: 0.32, l: 0.4, p: ['x.........x.....']}, {i: 'snap', v: 0.13, rv: 0.5, l: 0.4, p: ['....x.......x...']}]),
-    uzay: W(114, 57, 'dor', 'tine', 'whistle', [{i: 'acid', v: 0.2, c: 1, o: -12, pan: -0.15, p: ['0.0.7.0.4.0.6.7.', '0.0.7.0.4.2.1.0.']}, {i: 'choir', v: 0.1, c: 1, k: [0, 2, 4], rv: 0.5, p: ['x...............']}, {i: 'kick', v: 0.42, p: ['x...x...x...x...']}, {i: 'ohat', v: 0.08, pan: 0.2, l: 0.4, p: ['..x...x...x...x.']}, {i: 'clap', v: 0.17, rv: 0.3, l: 0.5, p: ['....x.......x...']}]),
-    menu: {bpm: 88, root: 62, scale: 'dor', bars: 16, ch: CHD, t: [{i: 'whistle', i2: 'saz', v: 0.2, rv: 0.6, p: [...R, ...A, ...B, ...A]}, {i: 'saz', v: 0.19, c: 1, pan: -0.2, rv: 0.3, p: ['0...4...7...4...', '0...4...2...4...']}, {i: 'pad', v: 0.07, c: 1, o: -12, k: [0, 2, 4], rv: 0.3, p: ['x...............']}, {i: 'bass', v: 0.28, c: 1, o: -24, p: ['0.......4.......']}, {i: 'dum', v: 0.28, p: ['x.......x.......']}, {i: 'tek', v: 0.13, pan: 0.2, p: ['..o...o.....o...']}]},
+  // Flix Atış is played by a body first: stomps, palms, whistles. Every world then brings its own metre, scale, tune and lead instrument.
+  const ins = ({make, norm, modal, sin, exp, TAU, SR, rnd, lp, reson, osc, table, sawH, drop, burst, add}) => {
+    const odd = [1, 0, .75, 0, .5, 0, .14, 0, .1], reed = table(odd), saw = table(sawH(22)), acc = table([1, .7, .5, .42, .3, .22, .12, .1]);
+    return {
+      stomp: [() => add(SR * .3, [drop(.25, 130, 52, 30, 14, .6), 1], [burst(.05, 700, 1, 40), .35])], palm: [() => add(SR * .12, [burst(.09, 1500, 1.4, 45), 1], [burst(.05, 620, 2, 60), .6])],
+      clar: [(f) => { const o = osc(reed), l = lp(.4); return norm(make(1.1, (t) => l(o(f * (1 + .007 * sin(TAU * 5.4 * t) * Math.min(1, t * 4) - .03 * exp(-t * 40))) + .03 * rnd()) * Math.min(1, t * 45) * Math.pow(1 - t / 1.1, .6))); }, [57, 65, 73, 81]],
+      bow: [(f) => { const o = osc(saw), r = reson(), r2 = reson(), l = lp(.5); return norm(make(.9, (t) => { const x = o(f * (1 + .012 * sin(TAU * 6.4 * t) * Math.min(1, t * 5))) + .12 * rnd(); return l(r(x, 900, 3) + .8 * r2(x, 2400, 4) + .3 * x) * Math.min(1, t * 30) * Math.pow(1 - t / .9, .5); })); }, [62, 70, 78, 86]],
+      acc: [(f) => { const a = osc(acc), b = osc(acc), c = osc(acc); return norm(make(1.2, (t) => (a(f) + b(f * 1.007) + .6 * c(f * .5)) * Math.min(1, t * 28) * Math.pow(1 - t / 1.2, .45) * (1 + .08 * sin(TAU * 6 * t)))); }, [50, 60, 70, 80]],
+      ther: [(f) => { let p = 0; return norm(make(1.8, (t) => { p += f * (1 - .06 * exp(-t * 9) + .014 * sin(TAU * 5.8 * t) * Math.min(1, t * 2)) / SR; return (sin(TAU * p) + .16 * sin(TAU * 2 * p)) * Math.min(1, t * 12) * Math.pow(1 - t / 1.8, .7); })); }, [62, 74, 86]],
+      balaf: [(f) => add(SR * .8, [modal(f, .8, [[1, 1, 8], [3.9, .35, 22], [9.2, .12, 40]], .5), 1], [norm(make(.3, (t) => Math.sign(sin(TAU * f * 2 * t)) * exp(-t * 18) * rnd())), .09]), [55, 67, 79]],
+      talk: [() => { let p = 0; return norm(make(.5, (t) => { p += (120 + 110 * sin(Math.PI * Math.min(1, t * 2.6))) / SR; return sin(TAU * p) * exp(-t * 6) * Math.min(1, t * 200); })); }],
+      stick: [() => modal(1180, .14, [[1, 1, 38], [1.71, .7, 52], [3.1, .3, 80]], .9)], wash: [() => { const r = reson(); return norm(make(.13, (t) => r(rnd() * (sin(TAU * 62 * t) > 0 ? 1 : .15), 3600, 1.2) * Math.pow(1 - t / .13, .8))); }],
+      taiko: [() => add(SR * 1.1, [drop(1, 118, 56, 16, 4.6, .5), 1], [burst(.06, 480, 1, 50), .5])], sho: [(f) => norm(make(3, (t) => { let s = 0; for (const [k, v] of [[1, 1], [1.5, .7], [2, .6], [2.25, .45], [3, .3]]) s += v * sin(TAU * f * k * t + k) * (1 + .1 * sin(TAU * .6 * k * t)); return s * Math.min(1, t * 1.6) * Math.min(1, (3 - t) * 1.2); })), [62]],
+      surdo: [() => drop(.5, 96, 58, 18, 7, .3)], shaker: [() => { const r = reson(); return norm(make(.09, (t) => r(rnd(), 6200, 1.2) * sin(Math.PI * t / .09))); }],
+    };
   };
-  songs.menu.g = 1.35; songs.uzay.g = 1.7; songs.antarktika.g = 1.5; songs.asya.g = 1.3; songs.avustralya.g = 1.2;
-  return FlixSes({songs, home: 'menu', musicVol: 0.5, fx: ['swish', 'tek', 'boing', 'thud', 'bell', 'kalimba', 'air', 'brass', 'crash', 'clap', 'marimba', 'whistle', 'wood', 'cat', 'dog', 'hey', 'hey2', 'yay', 'coin']});
+  const _ = '', body = (v) => [{i: 'stomp', v: .5 * v, p: ['x.......x.x.....']}, {i: 'palm', v: .3 * v, rv: .2, p: ['....x.......x.oo', '....x..o....x...']}];
+  const songs = {
+    // menu: somebody on the street, whistling to their own claps
+    menu: {g: 1.35, bpm: 92, root: 62, scale: 'maj', sw: .22, bars: 8, ch: [0, 0, 3, 4], t: [...body(.8), {i: 'whistle', v: .26, rv: .5, p: ['4..2..0.2...4...', '7..6..4.5.......', '5..3..1.3...5...', '4.2.1...........', '4..2..0.2...4...', '7..9..b.9...7...', '5.5.6.5.4...1...', '0...............']}, {i: 'bass', v: .26, c: 1, o: -24, p: ['0.....0...4.....']}, {i: 'shaker', v: .1, pan: .4, p: ['..x...x...x...x.']}]},
+    // street: a Roman 9/8, two, two, two, three
+    sokak: {bpm: 126, root: 57, scale: 'hic', beat: 18, acc: 'x...x...x...x.....', bars: 8, push: .06, ch: [0, 0, 1, 0, 3, 3, 1, 0], t: [{i: 'dum', v: .55, p: ['x.......x...x.....']}, {i: 'tek', v: .3, pan: .25, p: ['....x.o....o..x.x.', '..o.x...x..o..x.xo']}, {i: 'palm', v: .22, l: .4, p: ['x...x...x...x..x..']}, {i: 'acc', v: .12, c: 1, k: [0, 2, 4], len: .9, pan: -.3, p: ['....x.......x.....']}, {i: 'bass', v: .32, c: 1, o: -24, p: ['0.......4...0...2.']},
+      {i: 'clar', v: .24, rv: .35, o: 12, p: ['4.5.4.3.2...1.2.3.', '4...4...2.1.0.....', '5.6.5.4.3...2.3.4.', '4.3.2.1.0.........', '7.8.7.6.5...4.5.6.', '7...5...4.3.2.....', '3.4.3.2.1...2.1.0.', '0.................']}]},
+    // Black Sea seven-eight on a bowed kemençe
+    turkiye: {bpm: 148, root: 62, scale: 'min', beat: 14, acc: 'x...x...x.....', bars: 8, ch: [0, 0, 6, 6, 5, 5, 6, 0], t: [{i: 'taiko', v: .42, p: ['x.......x.....']}, {i: 'tek', v: .26, pan: .3, p: ['....x.....x.x.', '..o.x...o.x.x.']}, {i: 'bow', v: .13, p: ['0...0...0...0.'], o: 0, pan: -.35}, {i: 'bass', v: .3, c: 1, o: -24, p: ['0...4...0.....']}, {i: 'bow', v: .25, rv: .25, o: 12, p: ['0.2.4.4.3.4.3.', '2.3.2.1.0.1.2.', '1.2.3.3.2.3.2.', '1...1...1.....', '5.4.3.4.2.3.4.', '3.2.1.2.0.1.2.', '1.2.1.0.1...2.', '0...0...0.....']}]},
+    // back porch: banjo rolls, washboard, stomp
+    amerika: {g: 1.2, bpm: 116, root: 55, scale: [0, 2, 4, 7, 9], bars: 8, ch: [0, 0, 3, 0, 0, 3, 2, 0], t: [{i: 'stomp', v: .5, p: ['x...x...x...x...']}, {i: 'wash', v: .22, pan: .3, p: ['..x.o.x...x.o.xo']}, {i: 'banjo', v: .2, c: 1, pan: -.25, p: ['0.2.4.5.2.4.5.7.', '5.4.2.0.4.2.5.4.']}, {i: 'bass', v: .34, c: 1, o: -24, p: ['0.......2.......']}, {i: 'bow', v: .2, o: 12, rv: .2, p: ['2..3..2.0.......', '0..1..2.3...2...', '5..4..3.2...3...', '2...............', '2..3..5.7.......', '5..4..3.2...0...', '1..2..1.0.......', '0...............']}]},
+    // a musette waltz on the accordion
+    avrupa: {g: 1.3, bpm: 152, root: 60, scale: 'maj', beat: 12, acc: 'x...........', bars: 8, ch: [0, 0, 1, 4, 1, 4, 0, 0], t: [{i: 'bass', v: .36, c: 1, o: -24, p: ['0...........', '4...........']}, {i: 'nylon', v: .16, c: 1, k: [0, 2, 4], pan: -.3, len: 1.6, p: ['....x...x...']}, {i: 'snap', v: .1, pan: .3, p: ['....x...x...']}, {i: 'acc', v: .2, rv: .3, o: 12, len: 3, p: ['4...3...4...', '7.......4...', '5...4...5...', '8...........', '3...2...3...', '6.......4...', '4.5.4.3.2.1.', '0...........']}]},
+    // five notes and silence
+    asya: {g: 1.9, bpm: 76, root: 62, scale: [0, 2, 3, 7, 8], bars: 8, ch: [0], t: [{i: 'sho', v: .12, rv: .6, p: ['0...............', _]}, {i: 'taiko', v: .42, rv: .4, p: ['x...............', '..........o...x.', 'x.......o.......', '..........ooooxx']}, {i: 'koto', v: .26, rv: .45, p: ['0.....2.3.......', '5...4.3.........', '3.....4.5..7....', '5...............', '7..8..7.5.......', '4...3.2.........', '3.2.1.0.........', _]}, {i: 'koto', v: .14, o: -12, pan: -.35, p: ['0...3...5...3...']}, {i: 'flute', v: .15, rv: .7, l: .4, p: [_, '........7.......', _, '....8...7.......']}]},
+    // clap sticks over a drone, triplets walking
+    avustralya: {g: 1.2, bpm: 132, root: 57, scale: [0, 2, 5, 7, 10], beat: 24, acc: 'x.....', bars: 4, ch: [0], t: [{i: 'didge', v: .1, o: -24, p: ['0...........0.......0...', '0.......0...0...........']}, {i: 'stick', v: .28, rv: .25, p: ['x.....x.....x.....x.....', 'x.....x.....x..x..x..x..']}, {i: 'stomp', v: .36, l: .3, p: ['x...........x...........']}, {i: 'whistle', v: .17, rv: .5, o: 12, p: ['0.....2.....4...3...2...', '1.....0.................', '4.....5.....4...2...1...', '2.....0.................']}, {i: 'balaf', v: .14, pan: -.3, l: .35, p: ['0...2...4...2...1...2...']}]},
+    // three against two on the balafon
+    afrika: {g: 1.5, bpm: 168, root: 55, scale: [0, 2, 4, 7, 9], beat: 24, acc: 'x.....', bars: 4, ch: [0, 0, 3, 0], t: [{i: 'balaf', v: .24, c: 1, pan: -.25, p: ['5...4...2...5...4...2...', '5...7...5...4...2...4...']}, {i: 'balaf', v: .22, c: 1, o: -12, pan: .25, p: ['0.....2.....0.....4.....']}, {i: 'talk', v: .36, p: ['x...........x.....x.....', 'x.........x.......x...x.']}, {i: 'stick', v: .16, pan: .4, p: ['x...x.x...x...x...x.....']}, {i: 'shaker', v: .13, p: ['x.o.x.o.x.o.x.o.x.o.x.o.']}, {i: 'hey', v: .13, rv: .3, l: .5, p: [_, '..................x.....']}, {i: 'kalimba', v: .24, rv: .3, o: 12, p: ['7.....5...4...5.........', '7.....8...7...5.........', '4.....5...4...2.........', '0.......................']}]},
+    // ten slow beats of ice
+    antarktika: {g: 1.6, bpm: 72, root: 64, scale: 'lyd', beat: 20, acc: 'x.........', bars: 4, ch: [0, 1, 0, 4], t: [{i: 'glass', v: .16, c: 1, rv: .7, p: ['0.....4...8.........', '4.....7...9.........']}, {i: 'sho', v: .07, o: 0, rv: .6, p: ['0...................']}, {i: 'bell', v: .1, o: 12, pan: .35, rv: .7, p: ['............7...4...', '................9...']}, {i: 'bass', v: .2, c: 1, o: -24, p: ['0.........4.........']}, {i: 'shaker', v: .07, pan: -.4, p: ['x.o.x.o.x.o.x.o.x.o.']}, {i: 'flute', v: .15, rv: .7, o: 12, p: ['4.........6.........', '7...................', '8.........7...6.....', '4...................']}]},
+    // a theremin over a machine pulse
+    uzay: {g: 1.6, bpm: 124, root: 57, scale: 'dor', bars: 8, ch: [0, 0, 5, 5, 3, 3, 4, 4], t: [{i: 'kick', v: .42, p: ['x...x...x...x...']}, {i: 'acid', v: .2, c: 1, o: -12, p: ['0.0.7.0.0.4.0.6.', '0.0.7.0.0.4.2.1.']}, {i: 'hat', v: .1, pan: .3, p: ['..x...x...x...x.']}, {i: 'ther', v: .2, rv: .6, p: ['4...............', '7.......6.......', '5...............', _, '3.......4.......', '5...............', '6.......4.......', _]}, {i: 'glass', v: .08, o: 12, pan: -.4, rv: .5, p: ['7..4..2.7..4..2.']}]},
+  };
+  return FlixSes({ins, songs, sig: [0, 4, 7, 9, 12], sigT: [0, .8, 1.6, 3, 4], home: 'menu', musicVol: 0.5, busy: () => typeof state !== 'undefined' && state === 'play', fx: ['swish', 'tek', 'boing', 'thud', 'bell', 'kalimba', 'air', 'brass', 'crash', 'clap', 'marimba', 'whistle', 'wood', 'cat', 'dog', 'hey', 'hey2', 'yay', 'coin', 'palm', 'stomp']});
 })();
 const ANI_VOICE = {normal: 0, tavsan: 'squeak', ordek: 'duck', kurbaga: 'frog', dino: 'roar', penguen: 'peng', tilki: 'squeak', koala: 'squeak', panda: 'roar', kanguru: 'squeak', tavuk: 'chick', zurafa: 'squeak'};
 const aniVoice = (d) => { const k = aniSkin().id; if (k !== 'normal') return ANI_VOICE[k] || d; if (CUR_THEME === 'uzay') return 'beep'; return LOCAL_ANI[CUR_THEME] ? ANI_VOICE[LOCAL_ANI[CUR_THEME]] || d : d; };
@@ -963,7 +1004,7 @@ const SFX = {
   bounce() { SES.hit('boing', 60, {v: 0.42, j: 0.2}); SES.hit('dum', 60, {v: 0.3, rate: 1.4}); },
   thud(v) { SES.hit('thud', 60, {v: Math.min(0.65, 0.1 + v * 0.07), j: 0.2}); if (v > 3) SES.hit('wood2', 60, {v: 0.14, j: 0.3}); },
   feather() { SES.hit('air', 60, {v: 0.35}); [0, 1, 2, 3].forEach((i) => SES.hit('kalimba', SES.deg(i, 1), {v: 0.26, t: i * 0.05, rv: 0.4})); },
-  win() { SES.duck(1.3, 0.22); SES.sig('brass', {v: 0.32, o: 0}); SES.sig('bell', {v: 0.26, o: 12}); SES.hit('crash', 60, {v: 0.2, t: 0.36}); SES.hit('clap', 60, {v: 0.4, t: 0.36, rv: 0.3}); [0, 2, 3].forEach((d) => SES.hit('marimba', SES.deg(d), {v: 0.3, t: 0.48})); },
+  win() { SES.duck(1.3, 0.22); SES.sig('whistle', {v: 0.34, o: 12, gap: .12}); [0, 1.6, 3, 4, 4.6].forEach((k) => SES.hit('palm', 60, {v: .45, t: k * .12, rv: .3})); SES.hit('stomp', 60, {v: .5, t: .48}); SES.hit('crash', 60, {v: 0.2, t: 0.36}); SES.hit('clap', 60, {v: 0.4, t: 0.36, rv: 0.3}); [0, 2, 3].forEach((d) => SES.hit('marimba', SES.deg(d), {v: 0.3, t: 0.48})); },
   fail() { SES.duck(1.1, 0.25); SES.sig('whistle', {v: 0.3, o: 12, gap: 0.16, flip: 1}); SES.hit('thud', 60, {v: 0.3, t: 0.5}); },
   meow() { SES.hit(aniVoice('cat'), 60, {v: 0.34, j: 0.16}); }, bark() { SES.hit(aniVoice('dog'), 60, {v: 0.36, j: 0.14}); },
   hey() { SES.hit(Math.random() < 0.5 ? 'hey' : 'hey2', 60, {v: 0.34, j: 0.2}); }, yay() { SES.hit('yay', 60, {v: 0.34, rate: 1.25, j: 0.14}); },
