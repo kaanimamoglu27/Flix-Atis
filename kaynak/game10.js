@@ -1897,7 +1897,7 @@ function win() {
     $('endStars').querySelectorAll('svg').forEach((s, k) => setTimeout(() => { s.classList.add('show'); if (k < nStars) SFX.star(k); }, 250 + k * 260));
     $('retry3').hidden = false; endAd('double', fe); if (window.FlixAds) window.FlixAds.setScreen('over');
     $('next').querySelector('b').textContent = WLOC(cur) < PER_WORLD - 1 ? 'SONRAKİ' : 'BÖLÜMLER';
-    $('next').onclick = async () => { if ($('next').dataset.busy) return; $('next').dataset.busy = 1; await maybeInterstitial(); delete $('next').dataset.busy; if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); };
+    $('next').dataset.t0 = Date.now(); $('next').onclick = async () => { if ($('next').dataset.busy || (!BOT && Date.now() - (+$('next').dataset.t0 || 0) < 1000)) return; $('next').dataset.busy = 1; await maybeInterstitial(); delete $('next').dataset.busy; if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); };
   }, BOT ? 50 : 1500);
 }
 // reward ad on the score card: 2x feathers after a win, +2 shots once after running out
@@ -1923,7 +1923,7 @@ function lose() {
     state = 'end'; show('hud', false); show('endL', true);
     $('endT').textContent = 'OLMADI!'; $('endT').className = 'big meh'; $('endW').innerHTML = `${SHOT_LIMIT + (P.bonus || 0)} atış hakkın bitti. Bir daha dene!`;
     $('endStars').innerHTML = ''; $('endRows').innerHTML = '<div class="row"><span>İpucu: atmadan önce sağa sola kaydırıp yolu seç, harita tuşuyla tüm sokağa bak.</span></div>';
-    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = async () => { await maybeLoseAd(); startLevel(cur); }; endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over');
+    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').dataset.t0 = Date.now(); $('next').onclick = async () => { if ($('next').dataset.busy || (!BOT && Date.now() - (+$('next').dataset.t0 || 0) < 1000)) return; $('next').dataset.busy = 1; await maybeLoseAd(); delete $('next').dataset.busy; startLevel(cur); }; endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over');
   }, BOT ? 50 : 1000);
 }
 
