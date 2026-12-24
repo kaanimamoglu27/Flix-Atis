@@ -2124,7 +2124,7 @@ function win() {
     $('endStars').innerHTML = [0, 1, 2].map((k) => STAR(k < nStars)).join('');
     $('endRows').innerHTML = row('Bölüm', 10) + row('Yıldız', nStars * 5) + (nFe ? row('Altın tüy x' + nFe, nFe * 5) : '') + (P.shot < LV.par ? row('Par altı', 10) : '') + (P.reacts ? row('Şaşkın komşu x' + Math.min(5, P.reacts), Math.min(5, P.reacts) * 2) : '') + `<div class="tot"><span>Toplam</span><b>+${fe} tüy</b></div>`;
     $('endStars').querySelectorAll('svg').forEach((s, k) => setTimeout(() => { s.classList.add('show'); if (k < nStars) SFX.star(k); }, 250 + k * 260));
-    $('retry3').hidden = false; endAd('double', fe); if (window.FlixAds) window.FlixAds.setScreen('over');
+    $('retry3').hidden = false; endAd('double', fe); if (window.FlixAds) window.FlixAds.setScreen('over'); if (!BOT && window.FlixReview) { window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => state === 'end' && !$('endL').hidden); }
     $('next').querySelector('b').textContent = WLOC(cur) < PER_WORLD - 1 ? 'SONRAKİ' : 'BÖLÜMLER';
     $('next').onclick = () => endGo(maybeInterstitial, () => { if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); });
   }, BOT ? 50 : 1500);
@@ -2155,7 +2155,7 @@ function lose() {
     state = 'end'; show('hud', false); show('endL', true);
     $('endT').textContent = 'OLMADI!'; $('endT').className = 'big meh'; $('endW').innerHTML = `${SHOT_LIMIT + (P.bonus || 0)} atış hakkın bitti. Bir daha dene!`;
     $('endStars').innerHTML = ''; $('endRows').innerHTML = '<div class="row"><span>İpucu: atmadan önce sağa sola kaydırıp yolu seç, harita tuşuyla tüm sokağa bak.</span></div>';
-    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = () => endGo(maybeLoseAd, () => startLevel(cur)); endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over');
+    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = () => endGo(maybeLoseAd, () => startLevel(cur)); endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over'); if (!BOT && window.FlixReview) { window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => state === 'end' && !$('endL').hidden); }
   }, BOT ? 50 : 1000);
 }
 
