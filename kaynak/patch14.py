@@ -1,22 +1,35 @@
-# v14 (1.5.7): reklam kuralı (CEO, 12.12): geçiş reklamı yalnız oyuncu "SONRAKİ" / "TEKRAR"a basınca,
-# bitiş paneli açıldıktan sonra 1 sn dokunuş kilidi (yanlışlıkla basıp reklama düşmesin), çift dokunuşta
-# iki reklam yok (TEKRAR'a da meşgul kilidi). Otomatik tetik yok (?bot=1 zaten reklamsız).
-# ../index.html ve game10.js'i yerinde yamalar; iki kez çalıştırılırsa bir şey yapmaz.
-# Sonra: cd ../app && python3 tools/build_www.py
-import os
+# v14 (1.5.9): end screen taps and the interstitial.
+# 1. TEKRAR after a loss had no lock (SONRAKİ had one): a double tap counted two finished levels, so the
+#    every-3rd-level interstitial came too early, and the level was started twice. Both buttons now share endGo().
+# 2. While that break runs, Tekrar / Bölümler under the score card do nothing (they used to start a level that
+#    was then replaced when the ad closed).
+# 3. Version text 1.5.9 (Settings and the Legal/About panel).
+# The 1 s touch lock before the ad itself lives in app/www/ads.js (tapGate).
+# Applies to ../index.html, game10.js (JS) and shell7.html (HTML) in place; running twice changes nothing.
+# Then: cd ../app && python3 tools/build_www.py
+import os, sys
 D = os.path.dirname(os.path.abspath(__file__))
-OLD, NEW = '1.5.6', '1.5.7'
-R = [
- ("$('next').onclick = async () => { if ($('next').dataset.busy) return; $('next').dataset.busy = 1; await maybeInterstitial();",
-  "$('next').dataset.t0 = Date.now(); $('next').onclick = async () => { if ($('next').dataset.busy || (!BOT && Date.now() - (+$('next').dataset.t0 || 0) < 1000)) return; $('next').dataset.busy = 1; await maybeInterstitial();"),
- ("$('next').onclick = async () => { await maybeLoseAd(); startLevel(cur); };",
-  "$('next').dataset.t0 = Date.now(); $('next').onclick = async () => { if ($('next').dataset.busy || (!BOT && Date.now() - (+$('next').dataset.t0 || 0) < 1000)) return; $('next').dataset.busy = 1; await maybeLoseAd(); delete $('next').dataset.busy; startLevel(cur); };"),
- ('Flix Atış ' + OLD + ' · FLIX TOYS', 'Flix Atış ' + NEW + ' · FLIX TOYS'),
- ('"version": "' + OLD + '"', '"version": "' + NEW + '"'),
+HTML = [('Flix Atış 1.5.6 · FLIX TOYS', 'Flix Atış 1.5.9 · FLIX TOYS'),
+        ('"name": "Flix Atış", "version": "1.5.6"', '"name": "Flix Atış", "version": "1.5.9"')]
+JS = [
+    ("$('next').onclick = async () => { if ($('next').dataset.busy) return; $('next').dataset.busy = 1; await maybeInterstitial(); delete $('next').dataset.busy; if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); };",
+     "$('next').onclick = () => endGo(maybeInterstitial, () => { if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); });"),
+    ("$('next').onclick = async () => { await maybeLoseAd(); startLevel(cur); };",
+     "$('next').onclick = () => endGo(maybeLoseAd, () => startLevel(cur));"),
+    ("$('retry3').addEventListener('click', () => startLevel(cur));", "$('retry3').addEventListener('click', () => { if (!endBusy) startLevel(cur); });"),
+    ("$('menu3').addEventListener('click', openLevels);", "$('menu3').addEventListener('click', () => { if (!endBusy) openLevels(); });"),
+    ("// reward ad on the score card: 2x feathers",
+     "// leaving the score card: one break (and at most one ad) per finished level, however often the button is tapped\n"
+     "let endBusy = false;\n"
+     "async function endGo(brk, go) { if (endBusy) return; endBusy = true; try { await brk(); } catch (e) { console.warn('break', e); } endBusy = false; go(); }\n"
+     "// reward ad on the score card: 2x feathers"),
 ]
-for f in [os.path.join(D, '..', 'index.html'), os.path.join(D, 'game10.js')]:
-    if not os.path.exists(f): continue
-    s = open(f, encoding='utf-8').read(); n = 0
-    for a, b in R:
-        if a in s: s = s.replace(a, b); n += 1
-    open(f, 'w', encoding='utf-8').write(s); print(os.path.basename(f), 'yama:', n)
+def apply(f, reps):
+    p = os.path.join(D, f); s = o = open(p, encoding='utf-8').read()
+    for old, new in reps:
+        if new in s: continue
+        if s.count(old) != 1: sys.exit('%s: expected once, found %d: %s' % (f, s.count(old), old[:70]))
+        s = s.replace(old, new)
+    if s != o: open(p, 'w', encoding='utf-8').write(s)
+    print(f, 'patched' if s != o else 'unchanged')
+apply('../index.html', HTML + JS); apply('game10.js', JS); apply('shell7.html', HTML)
