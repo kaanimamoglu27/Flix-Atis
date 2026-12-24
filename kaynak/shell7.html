@@ -32,7 +32,7 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
 #hudFe{display:flex;gap:3px}#hudFe svg{width:18px;height:22px}
 #wind{position:absolute;top:calc(var(--sat) + 74px);right:14px;pointer-events:none}
 #hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--sat) + 74px);background:rgba(2,39,83,.92);color:#fff;border-radius:16px;padding:10px 14px;pointer-events:none;min-width:230px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-#hint .st{font-size:15px;font-weight:700;opacity:.5;padding:3px 0 3px 26px;position:relative;white-space:nowrap}
+#hint .st{font-size:15px;font-weight:700;opacity:.5;padding:3px 0 3px 26px;position:relative;white-space:nowrap}html:not([lang=tr]) #hint{width:max-content;max-width:calc(100vw - 24px)}html:not([lang=tr]) #hint .st{white-space:normal}html:not([lang=tr]) #tuy b{font-size:15px;line-height:1.05;text-align:center;max-width:92px;overflow-wrap:anywhere}@media (max-width:360px){html:not([lang=tr]) .tile{font-size:11.5px;letter-spacing:-.2px}}html:not([lang=tr]) #tuy small{font-size:10px;text-align:center;max-width:84px}
 #hint .st:before{content:'';position:absolute;left:2px;top:6px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
 #hint .st.on{opacity:1}#hint .st.on:before{border-color:var(--yel);background:var(--yel)}
 #hint .st.ok{opacity:.55;text-decoration:line-through}#hint .st.ok:before{background:#2fa84f;border-color:#2fa84f}
@@ -303,7 +303,7 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
   <div class="hbar"><button class="hpill feBtn" aria-label="Tüy"><svg viewBox="0 0 20 24" width="16" height="19"><path d="M10 23C3 15 4 6 10 1c6 5 7 14 0 22z" fill="#2fa84f" stroke="#022753" stroke-width="1.8"/></svg><b class="feN">0</b><i class="plus">+</i></button>
     <div class="hpill"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="#ffc20e" stroke="#022753" stroke-width="2" stroke-linejoin="round"/></svg><b id="starsH">0</b></div><div class="grow"></div>
     <button class="hicon" id="setB" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="#022753" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></button></div>
-  <div class="hlogo"><img alt="FLIX" src="@@LOGO@@"><span class="tape">ATIŞ</span></div>
+  <div class="hlogo"><img alt="FLIX" src="@@LOGO@@"><span class="tape" data-noi18n>ATIŞ</span></div>
   <p class="slogan">Fırlat, süzül, kovaya sok!</p>
   <div class="grow"></div>
   <p class="htip">FLIX'e dokun, sektir</p>

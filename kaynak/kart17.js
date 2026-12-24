@@ -45,7 +45,7 @@ function drawCard() {
   g.fillStyle = 'rgba(255,194,14,.15)'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - 0.2; g.beginPath(); g.moveTo(W / 2, 560); g.arc(W / 2, 560, 1300, a, a + Math.PI / 18); g.fill(); }
   // claim
   big(n === 1 ? 'TEK ATIŞTA' : n + ' ATIŞTA', 56, 178, 176, yel, 700); big('KOVAYA SOKTUM!', 56, 300, 118, '#fff', 740);
-  const logo = document.querySelector('.hlogo img'); if (logo && logo.naturalWidth) { const lw = 200, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, W - 56 - lw, 44, lw, lh); g.save(); g.translate(W - 56 - lw / 2, 44 + lh + 30); g.rotate(-0.035); g.fillStyle = navy; rr(-84, -26, 168, 52, 10); g.fill(); g.font = `italic 900 40px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('ATIŞ', 0, 14); g.restore(); }
+  const logo = document.querySelector('.hlogo img'); if (logo && logo.naturalWidth) { const lw = 200, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, W - 56 - lw, 44, lw, lh); g.save(); g.translate(W - 56 - lw / 2, 44 + lh + 30); g.rotate(-0.035); g.fillStyle = navy; rr(-84, -26, 168, 52, 10); g.fill(); g.font = `italic 900 40px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('ATI\u200bŞ', 0, 14); g.restore(); }
   // the hole, seen from above, with every shot
   const px = 56, py = 352, pw = W - 112, ph = 560, ph3 = cardPhoto(pw, ph);
   g.fillStyle = 'rgba(2,39,83,.4)'; rr(px, py + 14, pw, ph, 40); g.fill(); g.save(); rr(px, py, pw, ph, 40); g.clip(); g.translate(px, py); g.drawImage(ph3.cv, 0, 0);

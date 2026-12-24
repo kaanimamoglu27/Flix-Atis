@@ -2121,7 +2121,7 @@ function win() {
     if (newWorld && !worldOpen(WIDX(cur) + 1)) setTimeout(() => toastShop('YENİ HARİTA: ' + WORLDS[WIDX(cur) + 1].name, fmtN(WORLDS[WIDX(cur) + 1].cost) + ' tüy ile açabilirsin'), 900);
     state = 'end'; show('hud', false); show('endL', true);
     endT0 = Date.now(); $('shareB').hidden = BOT; $('endT').textContent = rating(P.shot, LV.par); $('endT').className = 'big ' + (P.shot <= LV.par ? 'good' : 'meh');
-    $('endW').innerHTML = `<b>${P.shot}</b> atış · par <b>${LV.par}</b>${P.pen ? ` · ${P.pen} ceza` : ''}`;
+    $('endW').innerHTML = `${P.shot === 1 ? '<b>1 atış</b>' : `<b>${P.shot}</b> atış`} · par <b>${LV.par}</b>${P.pen ? ` · ${P.pen} ceza` : ''}`;
     $('endStars').innerHTML = [0, 1, 2].map((k) => STAR(k < nStars)).join('');
     $('endRows').innerHTML = row('Bölüm', 10) + row('Yıldız', nStars * 5) + (nFe ? row('Altın tüy x' + nFe, nFe * 5) : '') + (P.shot < LV.par ? row('Par altı', 10) : '') + (P.reacts ? row('Şaşkın komşu x' + Math.min(5, P.reacts), Math.min(5, P.reacts) * 2) : '') + `<div class="tot"><span>Toplam</span><b>+${fe} tüy</b></div>`;
     $('endStars').querySelectorAll('svg').forEach((s, k) => setTimeout(() => { s.classList.add('show'); if (k < nStars) SFX.star(k); }, 250 + k * 260));
@@ -2782,7 +2782,7 @@ function drawCard() {
   g.fillStyle = 'rgba(255,194,14,.15)'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - 0.2; g.beginPath(); g.moveTo(W / 2, 560); g.arc(W / 2, 560, 1300, a, a + Math.PI / 18); g.fill(); }
   // claim
   big(n === 1 ? 'TEK ATIŞTA' : n + ' ATIŞTA', 56, 178, 176, yel, 700); big('KOVAYA SOKTUM!', 56, 300, 118, '#fff', 740);
-  const logo = document.querySelector('.hlogo img'); if (logo && logo.naturalWidth) { const lw = 200, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, W - 56 - lw, 44, lw, lh); g.save(); g.translate(W - 56 - lw / 2, 44 + lh + 30); g.rotate(-0.035); g.fillStyle = navy; rr(-84, -26, 168, 52, 10); g.fill(); g.font = `italic 900 40px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('ATIŞ', 0, 14); g.restore(); }
+  const logo = document.querySelector('.hlogo img'); if (logo && logo.naturalWidth) { const lw = 200, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, W - 56 - lw, 44, lw, lh); g.save(); g.translate(W - 56 - lw / 2, 44 + lh + 30); g.rotate(-0.035); g.fillStyle = navy; rr(-84, -26, 168, 52, 10); g.fill(); g.font = `italic 900 40px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('ATI\u200bŞ', 0, 14); g.restore(); }
   // the hole, seen from above, with every shot
   const px = 56, py = 352, pw = W - 112, ph = 560, ph3 = cardPhoto(pw, ph);
   g.fillStyle = 'rgba(2,39,83,.4)'; rr(px, py + 14, pw, ph, 40); g.fill(); g.save(); rr(px, py, pw, ph, 40); g.clip(); g.translate(px, py); g.drawImage(ph3.cv, 0, 0);
