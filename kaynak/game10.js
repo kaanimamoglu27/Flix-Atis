@@ -2632,6 +2632,7 @@ function rarity(p) { return p === 0 ? RARITY[0] : RARITY.slice(1).find((r) => p 
 function shopInfo(id) { const el = $('shopInfo'); if (!el) return; const T = TABS[shopTab]; if (!T) { el.hidden = true; return; } const it = T.list.find((x) => x.id === (id || tryOn || SAVE[T.key])) || T.list[0], r = rarity(it.price); el.hidden = false; el.innerHTML = `<b>${it.name}</b><span style="background:${r[2]}">${r[1]}</span>`; }
 function renderShop() {
   feUI(); shopPodium(true); shopInfo(); document.querySelectorAll('#shopTabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === shopTab));
+  $('shopTip').innerHTML = TABS[shopTab] ? 'Bir kez dokun: üstünde dene.<br>Tekrar dokun: tüyle al.' : storeReady() ? 'Paketler gerçek parayla alınır.<br>Ödemeden önce mağaza onay ister.' : 'Tüyle kostüm, iz ve<br>yeni haritalar açılır.';
   const g = $('shopGrid'); let html = '';
   if (TABS[shopTab]) {
     const T = TABS[shopTab], list = T.list, eq = SAVE[T.key];

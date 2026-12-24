@@ -123,7 +123,7 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
 #levels .hd{position:relative}
 #levels .hd .cur{position:absolute;right:16px;top:calc(var(--sat) + 22px)}
 #endL .topbar{justify-content:space-between;gap:8px}#endL .cur{margin-left:auto;flex:none}
-.mbtn.sh{padding:7px 12px 7px 9px;font-size:14px;gap:6px;border-radius:14px;box-shadow:0 3px 0 rgba(2,39,83,.35);white-space:nowrap}.mbtn.sh svg{width:19px;height:19px}.mbtn.sh:disabled{opacity:.7}
+.mbtn.sh{padding:7px 12px 7px 9px;font-size:14px;gap:6px;border-radius:14px;box-shadow:0 3px 0 rgba(2,39,83,.35);white-space:nowrap}.mbtn.sh svg{width:19px;height:19px}.mbtn.sh:disabled{opacity:.7}@media (max-height:640px){#end{padding-top:calc(var(--sat) + 58px);padding-bottom:calc(var(--sab) + 134px)}#end .card{padding:11px 14px 10px}#endT{font-size:46px}#endW{font-size:14px;margin-top:3px}#endStars{margin-top:7px}#endStars svg{width:42px;height:42px}#endRows{margin-top:6px;font-size:13px}#endRows .row{padding:3px 2px}#endRows .tot{padding-top:5px;font-size:15px}#end .adbtn{margin-top:8px;padding:5px 10px}}@media (max-width:340px){#shopTabs button{font-size:12px}}
 .item.earn{box-shadow:none}.note.rest{background:none;text-decoration:underline;opacity:.75;padding:8px;font-size:13px;color:var(--navy)}
 .adbtn{margin-top:14px;width:100%;display:flex;align-items:center;gap:10px;background:#2fa84f;color:#fff;border:3px solid var(--navy);border-radius:16px;padding:8px 12px;box-shadow:0 4px 0 rgba(2,39,83,.35);text-align:left}
 .adbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(2,39,83,.35)}
@@ -353,7 +353,7 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
   <div id="shopSheet">
     <div id="shopTabs"><button data-t="skin">FLIX</button><button data-t="trail">İz</button><button data-t="npc">İnsan</button><button data-t="ani">Hayvan</button><button data-t="fe">Tüy</button></div>
     <div id="shopGrid"></div>
-    <div class="shopFoot"><button class="mbtn" id="shopBack">Geri</button><span>Bir kez dokun: üstünde dene.<br>Tekrar dokun: satın al.</span></div>
+    <div class="shopFoot"><button class="mbtn" id="shopBack">Geri</button><span id="shopTip">Bir kez dokun: üstünde dene.<br>Tekrar dokun: satın al.</span></div>
   </div>
 </div>
 <div class="layer" id="adL" hidden><div id="adBox">
@@ -3007,6 +3007,7 @@ function rarity(p) { return p === 0 ? RARITY[0] : RARITY.slice(1).find((r) => p 
 function shopInfo(id) { const el = $('shopInfo'); if (!el) return; const T = TABS[shopTab]; if (!T) { el.hidden = true; return; } const it = T.list.find((x) => x.id === (id || tryOn || SAVE[T.key])) || T.list[0], r = rarity(it.price); el.hidden = false; el.innerHTML = `<b>${it.name}</b><span style="background:${r[2]}">${r[1]}</span>`; }
 function renderShop() {
   feUI(); shopPodium(true); shopInfo(); document.querySelectorAll('#shopTabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === shopTab));
+  $('shopTip').innerHTML = TABS[shopTab] ? 'Bir kez dokun: üstünde dene.<br>Tekrar dokun: tüyle al.' : storeReady() ? 'Paketler gerçek parayla alınır.<br>Ödemeden önce mağaza onay ister.' : 'Tüyle kostüm, iz ve<br>yeni haritalar açılır.';
   const g = $('shopGrid'); let html = '';
   if (TABS[shopTab]) {
     const T = TABS[shopTab], list = T.list, eq = SAVE[T.key];
