@@ -27,6 +27,7 @@ function cardPhoto(w, h) { // the street in 3D, returns the picture and where th
   const at = (p) => { const q = p.clone().project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
   return {cv, at};
 }
+const tr6 = (s) => window.FlixI18n ? FlixI18n.t(s) : s; // whole phrases in the chosen language
 function cardToy(size) { // the player's own FLIX, feathers open
   const R = thumbR(); if (R.fail) return null; const sd = seed; seed = 77;
   try {
@@ -74,7 +75,7 @@ async function shareCard() {
     if (document.fonts && document.fonts.load) await Promise.race([Promise.all(["italic 900 60px 'Barlow Condensed'", '800 30px Rubik'].map((f) => document.fonts.load(f, 'ATIŞ ığüşöçİĞ 3'))), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
     await new Promise((r) => setTimeout(r, 30)); // lets the button repaint before the picture is drawn
     const w = WORLDS[WIDX(cur)], n = P.shot, cv = drawCard();
-    const r = window.FlixShare ? await window.FlixShare.send(cv, {game: 'atis', title: 'Flix Atış', text: `${w.name[0] + w.name.slice(1).toLocaleLowerCase('tr')} ${WLOC(cur) + 1}. bölümde FLIX'i ${n === 1 ? 'tek' : n} atışta kovaya soktum. Sen kaç atışta sokarsın?`}) : 'failed';
+    const r = window.FlixShare ? await window.FlixShare.send(cv, {game: 'atis', title: 'Flix Atış', text: ['Flix Atış, ' + tr6(w.name[0] + w.name.slice(1).toLocaleLowerCase('tr')) + ' · ' + tr6('Bölüm ' + (WLOC(cur) + 1)) + '.', tr6(`FLIX'i ${n === 1 ? 'tek' : n} atışta kovaya soktum.`), tr6('Sen kaç atışta sokarsın?')].join(' ')}) : 'failed';
     if (r === 'failed') toastShop('Paylaşılamadı', 'biraz sonra tekrar dene'); else if (r === 'saved') toastShop('Kart indirildi', 'arkadaşına gönderebilirsin');
   } catch (e) { console.warn('card', e); toastShop('Paylaşılamadı', 'biraz sonra tekrar dene'); }
   b.innerHTML = was; b.disabled = false; cardBusy = false;
