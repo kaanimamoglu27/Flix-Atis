@@ -1994,7 +1994,7 @@ function startLevel(i) {
   cur = i; buildLevel(i); audio(); SES.play(CUR_THEME); SES.level(0.5); toyRoot.visible = true; if (podium) podium.visible = false; // the shop hides the FLIX on the people and animal tabs
   Object.assign(P, {phase: 'aim', shot: 0, body: null, got: LV.feathers.map(() => false), celebrate: 0, reacts: 0, map: false, intro: BOT ? 0 : 2.2, pen: 0, bonus: 0, revived: 0});
   bubbles.splice(0).forEach((b) => b.el.remove());
-  P.from = startPos(LV); placeToy(P.from); toyRoot.quaternion.identity(); P.yaw = autoYaw(P.from);
+  P.path = []; P.from = startPos(LV); placeToy(P.from); toyRoot.quaternion.identity(); P.yaw = autoYaw(P.from);
   ['homeL', 'levelsL', 'endL', 'pauseL', 'shopL'].forEach((id) => show(id, false)); show('hud', true); state = 'play'; if (window.FlixAds) window.FlixAds.setScreen('game');
   $('lvN').textContent = i + 1; $('lvName').textContent = LV.name; $('par').textContent = LV.par;
   $('wind').hidden = !LV.wind; $('windV').textContent = (LV.wind > 0 ? '→ ' : '← ') + Math.round(Math.abs(LV.wind) * 3);
@@ -2039,7 +2039,7 @@ function previewAim() {
 function shoot(pow) {
   P.shot++; hudShots();
   if (!P.revived && P.shot >= SHOT_LIMIT - 2 && window.FlixAds && window.FlixAds.prepareRewarded) window.FlixAds.prepareRewarded('shots');
-  P.body = newBody(P.from, launchVel(P.yaw, pow)); P.phase = 'fly'; P.flyT = 0; SAVE.seen = 1; save();
+  P.body = newBody(P.from, launchVel(P.yaw, pow)); P.phase = 'fly'; P.flyT = 0; P.path.push({n: P.shot, p: [P.from.clone()]}); SAVE.seen = 1; save();
   SFX.launch(pow); buzz(15); squash = 1; tuyUI(); dotsG.children.forEach((m) => { m.visible = false; }); $('aimsvg').innerHTML = '';
   if (LV.tut === 1) tutorDone(1); if (LV.tut === 2 && !BOT) setTimeout(() => { if (P.phase === 'fly') toast('BASILI TUT', 'süzül!', '#2fa84f'); }, 450);
 }
@@ -2084,6 +2084,7 @@ function endShot(B) {
   const how = B.done;
   for (const a of actors) if (a.kind === 'pigeon' && !a.fly && Math.hypot(a.x - B.p.x, a.z - B.p.z) < 2.2) { scarePigeons(a); break; }
   featherOff();
+  { const f = P.path && P.path[P.path.length - 1]; if (f) { f.p.push(B.p.clone()); f.out = how !== 'in' && !(how === 'rest' && islandAt(B.p.x, B.p.z) && B.p.y > -0.4); } }
   if (how === 'in') return win();
   const onGround = how === 'rest' && islandAt(B.p.x, B.p.z) && B.p.y > -0.4;
   if (onGround) { P.from = freeLie(new V3(B.p.x, B.p.y, B.p.z)); if (LV.tut === 1) tutor(['Durduğu yerden devam et', 'Kovaya at!']); }
@@ -2119,19 +2120,19 @@ function win() {
   setTimeout(() => {
     if (newWorld && !worldOpen(WIDX(cur) + 1)) setTimeout(() => toastShop('YENİ HARİTA: ' + WORLDS[WIDX(cur) + 1].name, fmtN(WORLDS[WIDX(cur) + 1].cost) + ' tüy ile açabilirsin'), 900);
     state = 'end'; show('hud', false); show('endL', true);
-    $('endT').textContent = rating(P.shot, LV.par); $('endT').className = 'big ' + (P.shot <= LV.par ? 'good' : 'meh');
+    endT0 = Date.now(); $('shareB').hidden = BOT; $('endT').textContent = rating(P.shot, LV.par); $('endT').className = 'big ' + (P.shot <= LV.par ? 'good' : 'meh');
     $('endW').innerHTML = `<b>${P.shot}</b> atış · par <b>${LV.par}</b>${P.pen ? ` · ${P.pen} ceza` : ''}`;
     $('endStars').innerHTML = [0, 1, 2].map((k) => STAR(k < nStars)).join('');
     $('endRows').innerHTML = row('Bölüm', 10) + row('Yıldız', nStars * 5) + (nFe ? row('Altın tüy x' + nFe, nFe * 5) : '') + (P.shot < LV.par ? row('Par altı', 10) : '') + (P.reacts ? row('Şaşkın komşu x' + Math.min(5, P.reacts), Math.min(5, P.reacts) * 2) : '') + `<div class="tot"><span>Toplam</span><b>+${fe} tüy</b></div>`;
     $('endStars').querySelectorAll('svg').forEach((s, k) => setTimeout(() => { s.classList.add('show'); if (k < nStars) SFX.star(k); }, 250 + k * 260));
-    $('retry3').hidden = false; endAd('double', fe); if (window.FlixAds) window.FlixAds.setScreen('over'); if (!BOT && window.FlixReview) { window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => state === 'end' && !$('endL').hidden); }
+    $('retry3').hidden = false; endAd('double', fe); if (window.FlixAds) window.FlixAds.setScreen('over'); if (!BOT && window.FlixReview) { window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => state === 'end' && !$('endL').hidden && !cardBusy); }
     $('next').querySelector('b').textContent = WLOC(cur) < PER_WORLD - 1 ? 'SONRAKİ' : 'BÖLÜMLER';
     $('next').onclick = () => endGo(maybeInterstitial, () => { if (WLOC(cur) < PER_WORLD - 1) playLevel(cur + 1); else openLevels(); });
   }, BOT ? 50 : 1500);
 }
 // leaving the score card: one break (and at most one ad) per finished level, however often the button is tapped
-let endBusy = false;
-async function endGo(brk, go) { if (endBusy) return; endBusy = true; try { await brk(); } catch (e) { console.warn('break', e); } endBusy = false; go(); }
+let endBusy = false, endT0 = 0;
+async function endGo(brk, go) { if (endBusy || cardBusy || (!BOT && Date.now() - endT0 < 1000)) return; endBusy = true; try { await brk(); } catch (e) { console.warn('break', e); } endBusy = false; go(); }
 // reward ad on the score card: 2x feathers after a win, +2 shots once after running out
 function endAd(kind, fe) {
   const b = $('endAd'); if (!kind || BOT) { b.hidden = true; return; }
@@ -2153,9 +2154,9 @@ function lose() {
   P.phase = 'lost'; SFX.fail();
   setTimeout(() => {
     state = 'end'; show('hud', false); show('endL', true);
-    $('endT').textContent = 'OLMADI!'; $('endT').className = 'big meh'; $('endW').innerHTML = `${SHOT_LIMIT + (P.bonus || 0)} atış hakkın bitti. Bir daha dene!`;
+    endT0 = Date.now(); $('shareB').hidden = true; $('endT').textContent = 'OLMADI!'; $('endT').className = 'big meh'; $('endW').innerHTML = `${SHOT_LIMIT + (P.bonus || 0)} atış hakkın bitti. Bir daha dene!`;
     $('endStars').innerHTML = ''; $('endRows').innerHTML = '<div class="row"><span>İpucu: atmadan önce sağa sola kaydırıp yolu seç, harita tuşuyla tüm sokağa bak.</span></div>';
-    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = () => endGo(maybeLoseAd, () => startLevel(cur)); endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over'); if (!BOT && window.FlixReview) { window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => state === 'end' && !$('endL').hidden); }
+    $('retry3').hidden = true; $('next').querySelector('b').textContent = 'TEKRAR'; $('next').onclick = () => endGo(maybeLoseAd, () => startLevel(cur)); endAd(P.revived ? null : 'revive'); if (window.FlixAds) window.FlixAds.setScreen('over'); if (!BOT && window.FlixReview) { window.FlixReview.roundFinished(); window.FlixReview.maybeAsk(() => state === 'end' && !$('endL').hidden && !cardBusy); }
   }, BOT ? 50 : 1000);
 }
 
@@ -2290,7 +2291,7 @@ function openLevels() {
   $('grid').innerHTML = html; $('grid').querySelectorAll('.lv:not(.lock), .lv.paid').forEach((b) => b.addEventListener('click', () => playLevel(+b.dataset.i))); const pb = $('packBar'); if (pb) pb.addEventListener('click', openPack);
 }
 function pause(on) { if (on && state === 'play') { SES.level(0.15); state = 'pause'; show('pauseL', true); aim = null; previewAim(); } else if (!on && state === 'pause') { SES.level(0.5); state = 'play'; show('pauseL', false); last = performance.now(); } }
-function setUI() { $('restRow').hidden = !NATIVE; $('adsT').textContent = SAVE.noads ? 'Kapalı ✓' : 'Açık'; $('sndT').textContent = SAVE.snd ? 'Açık' : 'Kapalı'; $('vibT').textContent = SAVE.vib === 0 ? 'Kapalı' : 'Açık'; $('sndT').parentNode.classList.toggle('off', !SAVE.snd); $('musT').textContent = SAVE.mus === 0 ? 'Kapalı' : 'Açık'; $('musT').parentNode.classList.toggle('off', SAVE.mus === 0); $('vibT').parentNode.classList.toggle('off', SAVE.vib === 0); }
+function setUI() { $('restRow').hidden = !NATIVE; $('adsRow').querySelector('small').textContent = SAVE.noads ? 'Ödüllü reklamlar isteğe bağlı' : storeReady() ? 'Reklamsız paket dükkânda' : 'Yalnız bölüm aralarında'; $('adsT').textContent = SAVE.noads ? 'Kapalı ✓' : 'Açık'; $('sndT').textContent = SAVE.snd ? 'Açık' : 'Kapalı'; $('vibT').textContent = SAVE.vib === 0 ? 'Kapalı' : 'Açık'; $('sndT').parentNode.classList.toggle('off', !SAVE.snd); $('musT').textContent = SAVE.mus === 0 ? 'Kapalı' : 'Açık'; $('musT').parentNode.classList.toggle('off', SAVE.mus === 0); $('vibT').parentNode.classList.toggle('off', SAVE.vib === 0); }
 $('play').addEventListener('click', () => playLevel(nextLevel()));
 $('dailyB').addEventListener('click', () => { audio(); openDaily(); });
 $('howB').addEventListener('click', () => { audio(); openHow(); });
@@ -2300,13 +2301,14 @@ $('setClose').addEventListener('click', () => show('setL', false));
 $('shopB').addEventListener('click', () => { audio(); openShop('skin'); });
 document.querySelectorAll('.feBtn').forEach((b) => b.addEventListener('click', () => { audio(); if (state === 'shop') { shopTab = 'fe'; renderShop(); } else if (state === 'home' || state === 'levels') openShop('fe'); }));
 $('adsRow').addEventListener('click', () => { show('setL', false); openShop('fe'); });
-$('restRow').addEventListener('click', async () => { if (!window.FlixNative) return; $('restT').textContent = '...'; try { await window.FlixNative.restore(); toastShop('Geri yüklendi', 'satın alımların kontrol edildi'); } catch (e) { toastShop('Geri yükleme olmadı', 'internet bağlantını kontrol et'); } $('restT').textContent = 'Geri yükle'; setUI(); });
+$('restRow').addEventListener('click', restoreAll);
+async function restoreAll() { if (!window.FlixNative || $('restT').textContent === '...') return; $('restT').textContent = '...'; try { const got = await window.FlixNative.restore(); if (got && got.length) toastShop('Geri yüklendi', 'satın alımların hesabında'); else toastShop('Geri yüklenecek bir şey yok', 'bu hesapta kalıcı satın alım bulunamadı'); } catch (e) { toastShop('Geri yükleme olmadı', 'internet bağlantını kontrol et'); } $('restT').textContent = 'Geri yükle'; setUI(); }
 $('sndRow').addEventListener('click', () => { SAVE.snd = SAVE.snd ? 0 : 1; save(); setUI(); SES.setSound(!!SAVE.snd); if (SAVE.snd) audio(); });
 $('musRow').addEventListener('click', () => { SAVE.mus = SAVE.mus === 0 ? 1 : 0; save(); setUI(); SES.setMusic(SAVE.mus !== 0); SFX.tap(); });
 document.addEventListener('pointerdown', () => audio(), {passive: true});
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('button')) SFX.tap(); }, true);
 $('vibRow').addEventListener('click', () => { SAVE.vib = SAVE.vib === 0 ? 1 : 0; save(); setUI(); buzz(15); });
-$('back1').addEventListener('click', openHome); $('retry3').addEventListener('click', () => { if (!endBusy) startLevel(cur); }); $('menu2').addEventListener('click', openLevels); $('menu3').addEventListener('click', () => { if (!endBusy) openLevels(); });
+$('back1').addEventListener('click', openHome); $('retry3').addEventListener('click', () => { if (!endBusy && !cardBusy) startLevel(cur); }); $('menu2').addEventListener('click', openLevels); $('menu3').addEventListener('click', () => { if (!endBusy && !cardBusy) openLevels(); });
 $('pauseB').addEventListener('click', () => pause(true)); $('resume').addEventListener('click', () => pause(false)); $('retryP').addEventListener('click', () => startLevel(cur));
 $('homeP').addEventListener('click', openHome);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); if (AC) AC.suspend(); } else if (AC) AC.resume(); });
@@ -2338,7 +2340,7 @@ function frame(now) {
       P.body.got.forEach((g, k) => { if (g && !before[k] && !P.got[k]) { P.got[k] = true; stars[k].m.visible = false; sparks(stars[k].p, 0xffc20e); SFX.star(P.got.filter(Boolean).length - 1); hudFeathers(); } });
       if (P.body.done) { const B = P.body; placeToy(B.p); endShot(B); break; }
     }
-    if (P.body) { placeToy(P.body.p); tuyUI(); }
+    if (P.body) { placeToy(P.body.p); tuyUI(); const f = P.path && P.path[P.path.length - 1]; if (f && f.p.length < 400 && f.p[f.p.length - 1].distanceTo(P.body.p) > 0.25) f.p.push(P.body.p.clone()); }
   }
   if (state !== 'pause') updateActors(dt);
   render(dt);
@@ -2413,10 +2415,10 @@ const TRAILS = [
 // in-app products (ids must match App Store Connect); prices are the fallbacks shown until the store loads
 const PACKS = [
   {id: 'atis_feathers_500', fe: 500, price: '₺39,99'},
-  {id: 'atis_feathers_1200', fe: 1200, price: '₺79,99', tag: '+%20'},
-  {id: 'atis_feathers_3500', fe: 3500, price: '₺199,99', tag: '+%40'},
-  {id: 'atis_feathers_8000', fe: 8000, price: '₺399,99', tag: 'EN POPÜLER'},
-  {id: 'atis_feathers_20000', fe: 20000, price: '₺799,99', tag: 'EN AVANTAJLI'},
+  {id: 'atis_feathers_1200', fe: 1200, price: '₺79,99'},
+  {id: 'atis_feathers_3500', fe: 3500, price: '₺199,99'},
+  {id: 'atis_feathers_8000', fe: 8000, price: '₺399,99'},
+  {id: 'atis_feathers_20000', fe: 20000, price: '₺799,99'},
 ];
 const STARTER = {id: 'atis_starter', fe: 2500, skin: 'gece', price: '₺119,99'};
 const NOADS = {id: 'atis_noads', price: '₺119,99'};
@@ -2594,7 +2596,13 @@ function maybeInterstitial() { SAVE.wins++; save(); return adTurn(); }
 function freeFeState() { const d = new Date().toDateString(); if (SAVE.ads.day !== d) { SAVE.ads.day = d; SAVE.ads.n = 0; } const wait = SAVE.ads.last + AD_CFG.freeCooldownMin * 60000 - Date.now(); return {left: AD_CFG.freePerDay - SAVE.ads.n, wait: Math.max(0, wait)}; }
 
 // ---- purchases ----
-function priceOf(p) { return (window.FlixNative && window.FlixNative.price(p.id)) || p.price; }
+// in the app: the store's own price or null (never the web demo's TL price). Without a price the product is not offered.
+function priceOf(p) { return NATIVE ? (window.FlixNative && window.FlixNative.price(p.id)) || null : p.price; }
+function amountOf(p) { return NATIVE ? (window.FlixNative && window.FlixNative.amount && window.FlixNative.amount(p.id)) || 0 : parseFloat(p.price.replace(/[^\d,]/g, '').replace(',', '.')); }
+// '+%20' = that many more feathers for the same money than the smallest pack, from the prices shown right now
+function packTag(p) { const a0 = amountOf(PACKS[0]), a = amountOf(p); if (!a0 || !a || p === PACKS[0]) return ''; const more = Math.floor((p.fe / a) / (PACKS[0].fe / a0) * 100 - 100 + 0.5); return more >= 5 ? '%' + more + ' FAZLA' : ''; }
+let shopT0 = 0;
+const storeReady = () => !NATIVE || [STARTER, NOADS, ...PACKS].some((p) => priceOf(p)), STORE = /android/i.test(navigator.userAgent) ? 'Google Play' : 'App Store';
 function grant(id, tx) {
   if (tx) { if (SAVE.tx.includes(tx)) return; SAVE.tx.push(tx); if (SAVE.tx.length > 60) SAVE.tx.shift(); }
   const pk = PACKS.find((p) => p.id === id);
@@ -2636,14 +2644,17 @@ function renderShop() {
   } else {
     const fs = freeFeState();
     html += `<button class="item wide free" id="freeFe" ${fs.left <= 0 || fs.wait > 0 ? 'disabled' : ''}><div class="pv big">▶</div><div class="nm">Reklam izle: <b>+${AD_CFG.freeFe} tüy</b><small>${fs.left <= 0 ? 'Bugünlük bitti' : fs.wait > 0 ? Math.ceil(fs.wait / 60000) + ' dk sonra' : 'Bugün ' + fs.left + ' hak'}</small></div></button>`;
-    if (!SAVE.starter) html += `<button class="item wide deal" data-buy="${STARTER.id}"><div class="pv">${thumbHTML('skin', SKINS.find((s) => s.id === STARTER.skin), toySVG)}</div><div class="nm">Başlangıç Paketi<small>${fmtN(STARTER.fe)} tüy + Gece kostümü · tek sefer</small></div><div class="pr buy">${priceOf(STARTER)}</div></button>`;
-    for (const p of PACKS) html += `<button class="item pack" data-buy="${p.id}">${p.tag ? `<i class="tg">${p.tag}</i>` : ''}<div class="pv fe">${'<svg viewBox="0 0 20 24"><path d="M10 23C3 15 4 6 10 1c6 5 7 14 0 22z" fill="#2fa84f" stroke="#022753" stroke-width="1.6"/></svg>'.repeat(Math.min(4, 1 + PACKS.indexOf(p)))}</div><div class="nm">${fmtN(p.fe)} tüy</div><div class="pr buy">${priceOf(p)}</div></button>`;
-    html += `<button class="item wide" data-buy="${NOADS.id}" ${SAVE.noads ? 'disabled' : ''}><div class="pv big">⊘</div><div class="nm">Reklamsız<small>${SAVE.noads ? 'Satın alındı' : 'Bölüm arası reklamlar kalkar, ödüllü reklamlar isteğe bağlı kalır'}</small></div><div class="pr buy">${SAVE.noads ? '✓' : priceOf(NOADS)}</div></button>`;
-    html += `<div class="note">${NATIVE ? 'Ödemeler App Store üzerinden alınır.' : 'Web sürümü: ödeme ekranı demodur, gerçek ödeme alınmaz.'}</div>`;
+    if (!SAVE.starter && priceOf(STARTER)) html += `<button class="item wide deal" data-buy="${STARTER.id}"><div class="pv">${thumbHTML('skin', SKINS.find((s) => s.id === STARTER.skin), toySVG)}</div><div class="nm">Başlangıç Paketi<small>${fmtN(STARTER.fe)} tüy + Gece kostümü · tek sefer</small></div><div class="pr buy">${priceOf(STARTER)}</div></button>`;
+    for (const p of PACKS) if (priceOf(p)) html += `<button class="item pack" data-buy="${p.id}">${packTag(p) ? `<i class="tg">${packTag(p)}</i>` : ''}<div class="pv fe">${'<svg viewBox="0 0 20 24"><path d="M10 23C3 15 4 6 10 1c6 5 7 14 0 22z" fill="#2fa84f" stroke="#022753" stroke-width="1.6"/></svg>'.repeat(Math.min(4, 1 + PACKS.indexOf(p)))}</div><div class="nm">${fmtN(p.fe)} tüy</div><div class="pr buy">${priceOf(p)}</div></button>`;
+    if (SAVE.noads || priceOf(NOADS)) html += `<button class="item wide" data-buy="${NOADS.id}" ${SAVE.noads ? 'disabled' : ''}><div class="pv big">⊘</div><div class="nm">Reklamsız<small>${SAVE.noads ? 'Satın alındı' : 'Bölüm arası reklamlar kalkar, ödüllü reklamlar isteğe bağlı kalır'}</small></div><div class="pr buy">${SAVE.noads ? '✓' : priceOf(NOADS)}</div></button>`;
+    if (!storeReady()) html += Date.now() - shopT0 < 8000 ? '<div class="note">Mağaza fiyatları yükleniyor…</div>' : '<div class="item wide earn"><div class="nm">Tüy paketleri şu an satışta değil<small>Tüy kazanmanın üç yolu: bölüm bitir, her gün hediyeni al, yukarıdaki reklamı izle.</small></div></div>';
+    else html += `<div class="note">${NATIVE ? 'Tek seferlik ödeme, abonelik yok. Ödeme ' + STORE + ' üzerinden alınır.' : 'Web sürümü: ödeme ekranı demodur, gerçek ödeme alınmaz.'}</div>`;
+    if (NATIVE) html += '<button class="note rest" id="shopRest">Satın alımları geri yükle</button>';
   }
   g.innerHTML = html;
   g.querySelectorAll('.item[data-id]').forEach((b) => b.addEventListener('click', () => shopPick(b.dataset.id)));
   g.querySelectorAll('.item[data-buy]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.buy, p = PACKS.find((q) => q.id === id) || (id === STARTER.id ? {...STARTER, title: 'Başlangıç Paketi'} : id === PACK2.id ? {...PACK2, title: 'Sokak 2 paketi'} : {...NOADS, title: 'Reklamsız'}); buyProduct({...p, title: p.title || fmtN(p.fe) + ' tüy'}); }));
+  const sr = $('shopRest'); if (sr) sr.addEventListener('click', restoreAll);
   const ff = $('freeFe'); if (ff) ff.addEventListener('click', async () => { if (ff.disabled) return; ff.disabled = true; const r = await adRewarded('fe'); if (r === 'rewarded') { SAVE.ads.n++; SAVE.ads.last = Date.now(); addFe(AD_CFG.freeFe, 'reklam ödülü'); renderShop(); } else { ff.disabled = false; toastShop('Reklam şu an yok', 'biraz sonra dene'); } });
 }
 function shopPick(id) {
@@ -2658,7 +2669,7 @@ function shopPick(id) {
   renderShop();
 }
 let demoTrail = 0;
-function openShop(tab) { state = 'shop'; shopTab = tab || 'skin'; tryOn = null; shopPreview(); ['hud', 'levelsL', 'endL', 'pauseL', 'setL', 'homeL'].forEach((id) => show(id, false)); show('shopL', true); renderShop(); render(0); snapCam(); if (window.FlixAds) window.FlixAds.setScreen('menu'); }
+function openShop(tab) { state = 'shop'; if (!storeReady()) { shopT0 = Date.now(); setTimeout(() => { if (state === 'shop' && shopTab === 'fe') renderShop(); }, 8100); } shopTab = tab || 'skin'; tryOn = null; shopPreview(); ['hud', 'levelsL', 'endL', 'pauseL', 'setL', 'homeL'].forEach((id) => show(id, false)); show('shopL', true); renderShop(); render(0); snapCam(); if (window.FlixAds) window.FlixAds.setScreen('menu'); }
 function closeShop() { show('shopL', false); state = 'home'; tryOn = null; equipAll(); shopPreview(); openHome(); }
 $('shopTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; shopTab = b.dataset.t; tryOn = null; equipAll(); shopPreview(); renderShop(); });
 $('shopBack').addEventListener('click', closeShop);
@@ -2722,7 +2733,89 @@ function dlg(tag, title, body, btns) {
 }
 function maybeLoseAd() { SAVE.loses++; save(); return adTurn(); }
 dailyUI();
-
+// >>> KART 17
+// ---- v17: score card to send to a friend (1080x1350). Everything on it comes from the hole that was just finished:
+// shots, par, stars, world, level, the player's own FLIX and trail, and the real flight of every shot over the real street.
+let cardBusy = false;
+function cardFrame(cam, pts, w, h) { // looks along the route from above and steps back until every point fits
+  const a = startPos(LV), yaw = Math.atan2(bucket.x - a.x, bucket.z - a.z), bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new V3()), e = 0.98;
+  cam.aspect = w / h; cam.near = 1; cam.far = 400; cam.updateProjectionMatrix();
+  for (let d = 13; d < 160; d *= 1.05) {
+    cam.position.set(c.x - Math.sin(yaw) * Math.cos(e) * d + Math.cos(yaw) * d * 0.16, c.y + Math.sin(e) * d, c.z - Math.cos(yaw) * Math.cos(e) * d - Math.sin(yaw) * d * 0.16);
+    cam.lookAt(c); cam.updateMatrixWorld(true);
+    if (pts.every((p) => { const q = p.clone().project(cam); return Math.abs(q.x) < 0.8 && q.y < 0.74 && q.y > -0.78 && q.z < 1; })) break;
+  }
+}
+function cardPhoto(w, h) { // the street in 3D, returns the picture and where the points landed on it
+  const cam = new THREE.PerspectiveCamera(38, w / h, 1, 400), pts = P.path.flatMap((f) => f.p).concat([new V3(bucket.x, bucket.rimY + 1.2, bucket.z)]);
+  cardFrame(cam, pts, w, h);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const pr = renderer.getPixelRatio(), fog = scene.fog, f0 = fog && [fog.near, fog.far], hide = [toyShadow, arrowG, trail, ...parts.map((p) => p.m)], was = hide.map((m) => m.visible);
+  const sunT = sun.target.position.clone(), sunP = sun.position.clone(), c = new THREE.Box3().setFromPoints(pts).getCenter(new V3());
+  try {
+    for (const o of OCC) if (o.cur !== 1) { occAlpha(o, 1); o.a = 1; }
+    hide.forEach((m) => { m.visible = false; }); if (fog) { fog.near = 300; fog.far = 600; }
+    sun.target.position.copy(c); sun.position.copy(c).add(new V3(8, 20, 7)); sun.target.updateMatrixWorld();
+    renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.render(scene, cam); cv.getContext('2d').drawImage(renderer.domElement, 0, 0, w, h);
+  } finally {
+    hide.forEach((m, i) => { m.visible = was[i]; }); if (fog) { fog.near = f0[0]; fog.far = f0[1]; }
+    sun.target.position.copy(sunT); sun.position.copy(sunP); renderer.setPixelRatio(pr); renderer.setSize(VW(), VH()); renderer.render(scene, camera);
+  }
+  const at = (p) => { const q = p.clone().project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
+  return {cv, at};
+}
+function cardToy(size) { // the player's own FLIX, feathers open
+  const R = thumbR(); if (R.fail) return null; const sd = seed; seed = 77;
+  try {
+    const m = makeToy(); applySkinTo(m, SKINS.find((s) => s.id === SAVE.skin) || SKINS[0]); m.userData.fe.forEach((f, i) => { f.rotation.z = -(i - 1) * 0.72; });
+    R.r.setSize(size, size, false); snapThumb(m, -0.35); const c = document.createElement('canvas'); c.width = c.height = size; c.getContext('2d').drawImage(R.r.domElement, 0, 0); return c;
+  } catch (e) { console.warn('card toy', e); return null; } finally { seed = sd; R.r.setSize(144, 144); }
+}
+function drawCard() {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const n = P.shot, w = WORLDS[WIDX(cur)], BIG = "'Barlow Condensed',Impact,sans-serif", RUB = 'Rubik,sans-serif', navy = '#022753', yel = '#ffc20e', red = '#e22511';
+  const rr = (x, y, a, b, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + a, y, x + a, y + b, r); g.arcTo(x + a, y + b, x, y + b, r); g.arcTo(x, y + b, x, y, r); g.arcTo(x, y, x + a, y, r); g.closePath(); };
+  const big = (t, x, y, size, col, maxW, al) => { let s = size; do { g.font = `italic 900 ${s}px ${BIG}`; s -= 4; } while (maxW && g.measureText(t).width > maxW && s > 24); g.textAlign = al || 'left'; g.lineJoin = 'round'; g.lineWidth = s * 0.13; g.strokeStyle = g.fillStyle = navy; g.fillText(t, x, y + s * 0.07); g.strokeText(t, x, y + s * 0.07); g.strokeText(t, x, y); g.fillStyle = col; g.fillText(t, x, y); return g.measureText(t).width; };
+  // background: the home screen's red burst
+  const bg = g.createRadialGradient(W / 2, 560, 60, W / 2, 560, 1000); bg.addColorStop(0, '#f5452a'); bg.addColorStop(0.5, red); bg.addColorStop(1, '#b81606'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,194,14,.15)'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - 0.2; g.beginPath(); g.moveTo(W / 2, 560); g.arc(W / 2, 560, 1300, a, a + Math.PI / 18); g.fill(); }
+  // claim
+  big(n === 1 ? 'TEK ATIŞTA' : n + ' ATIŞTA', 56, 178, 176, yel, 700); big('KOVAYA SOKTUM!', 56, 300, 118, '#fff', 740);
+  const logo = document.querySelector('.hlogo img'); if (logo && logo.naturalWidth) { const lw = 200, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, W - 56 - lw, 44, lw, lh); g.save(); g.translate(W - 56 - lw / 2, 44 + lh + 30); g.rotate(-0.035); g.fillStyle = navy; rr(-84, -26, 168, 52, 10); g.fill(); g.font = `italic 900 40px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('ATIŞ', 0, 14); g.restore(); }
+  // the hole, seen from above, with every shot
+  const px = 56, py = 352, pw = W - 112, ph = 560, ph3 = cardPhoto(pw, ph);
+  g.fillStyle = 'rgba(2,39,83,.4)'; rr(px, py + 14, pw, ph, 40); g.fill(); g.save(); rr(px, py, pw, ph, 40); g.clip(); g.translate(px, py); g.drawImage(ph3.cv, 0, 0);
+  const lines = P.path.map((f) => f.p.map(ph3.at)); g.lineCap = g.lineJoin = 'round';
+  for (const [lw, col] of [[17, navy], [9, null]]) lines.forEach((L, i) => { if (L.length < 2) return; g.beginPath(); L.forEach((q, k) => g[k ? 'lineTo' : 'moveTo'](q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || (P.path[i].out ? '#ff8a7a' : '#' + new THREE.Color(trailColor(i * 5)).getHexString()); g.stroke(); });
+  P.path.forEach((f, i) => { if (f.out && lines[i].length) { const q = lines[i][lines[i].length - 1]; big('×', q[0], q[1] + 24, 76, '#ff8a7a', 0, 'center'); } });
+  lines.forEach((L, i) => { if (!L.length) return; const q = L[0]; g.beginPath(); g.arc(q[0], q[1], 25, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = navy; g.stroke(); g.font = `italic 900 36px ${BIG}`; g.textAlign = 'center'; g.fillStyle = navy; g.fillText(P.path[i].n, q[0] - 1, q[1] + 12); });
+  { const q = ph3.at(new V3(bucket.x, bucket.rimY + 0.4, bucket.z)); g.save(); g.translate(Math.max(110, Math.min(pw - 110, q[0])), Math.max(84, q[1] - 34)); g.fillStyle = navy; g.beginPath(); g.moveTo(-16, -10); g.lineTo(16, -10); g.lineTo(0, 14); g.fill(); rr(-76, -62, 152, 54, 14); g.fill(); g.font = `italic 900 38px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('KOVA', 0, -21); g.restore(); }
+  g.restore(); g.lineWidth = 10; g.strokeStyle = navy; rr(px, py, pw, ph, 40); g.stroke();
+  { const t = w.name + ' · BÖLÜM ' + (WLOC(cur) + 1); g.font = `800 30px ${RUB}`; const tw = g.measureText(t).width + 44; g.fillStyle = w.col; rr(px + 26, py - 28, tw, 60, 16); g.fill(); g.lineWidth = 7; g.strokeStyle = navy; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(t, px + 48, py + 13); }
+  // golf score strip
+  const sy = 946; g.fillStyle = navy; rr(56, sy + 8, W - 112, 120, 28); g.fill(); g.fillStyle = '#fff8ea'; rr(56, sy, W - 112, 120, 28); g.fill(); g.lineWidth = 8; g.strokeStyle = navy; g.stroke();
+  const cell = (x, k, v, col) => { g.textAlign = 'center'; g.font = `800 22px ${RUB}`; g.fillStyle = 'rgba(2,39,83,.65)'; g.fillText(k, x, sy + 38); g.font = `italic 900 68px ${BIG}`; g.fillStyle = col; g.fillText(v, x, sy + 100); };
+  cell(150, 'ATIŞ', n, red); cell(300, 'PAR', LV.par, navy); if (P.pen) cell(440, 'CEZA', P.pen, navy);
+  const star = (x, y, r, on) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = navy; g.stroke(); g.fillStyle = on ? yel : '#d9d4c8'; g.fill(); };
+  for (let k = 0; k < 3; k++) star((P.pen ? 566 : 480) + k * 82, sy + 62, 34, k < starsFor(n, LV.par));
+  // dare, name, stores; the player's FLIX on the right
+  const toy = cardToy(440); if (toy) g.drawImage(toy, W - 424, 908, 440, 440);
+  big(n === 1 ? 'SEN DE YAPABİLİR MİSİN?' : 'SEN KAÇ ATIŞTA SOKARSIN?', 56, 1176, 76, yel, 610);
+  g.textAlign = 'left'; big('FLIX ATIŞ', 56, 1254, 64, '#fff'); g.font = `700 28px ${RUB}`; g.fillStyle = '#fff'; g.fillText("App Store ve Google Play'de ücretsiz", 56, 1306);
+  return cv;
+}
+async function shareCard() {
+  if (cardBusy || endBusy || state !== 'end' || P.phase !== 'won') return; cardBusy = true; const b = $('shareB'), was = b.innerHTML; b.disabled = true; b.querySelector('span').textContent = 'Hazırlanıyor';
+  try {
+    if (document.fonts && document.fonts.load) await Promise.race([Promise.all(["italic 900 60px 'Barlow Condensed'", '800 30px Rubik'].map((f) => document.fonts.load(f, 'ATIŞ ığüşöçİĞ 3'))), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
+    await new Promise((r) => setTimeout(r, 30)); // lets the button repaint before the picture is drawn
+    const w = WORLDS[WIDX(cur)], n = P.shot, cv = drawCard();
+    const r = window.FlixShare ? await window.FlixShare.send(cv, {game: 'atis', title: 'Flix Atış', text: `${w.name[0] + w.name.slice(1).toLocaleLowerCase('tr')} ${WLOC(cur) + 1}. bölümde FLIX'i ${n === 1 ? 'tek' : n} atışta kovaya soktum. Sen kaç atışta sokarsın?`}) : 'failed';
+    if (r === 'failed') toastShop('Paylaşılamadı', 'biraz sonra tekrar dene'); else if (r === 'saved') toastShop('Kart indirildi', 'arkadaşına gönderebilirsin');
+  } catch (e) { console.warn('card', e); toastShop('Paylaşılamadı', 'biraz sonra tekrar dene'); }
+  b.innerHTML = was; b.disabled = false; cardBusy = false;
+}
+$('shareB').addEventListener('click', shareCard);
+// <<< KART 17
 
 if (!NATIVE || BOT) window.__A = {boxes: () => boxes, facadeTex, buyWorld, worldReady, WORLDS, worldOpen, curWorld, nextLevel, playLevel, openPack, openDaily, levelLocked, startJuggle, get shopTab() { return shopTab; }, openShop, grant, addFe, lose, reviveRun, maybeInterstitial, actors: () => actors, reactActor, win, openLevels, X: {scene, camera, toyRoot, toyM, renderer, get bucket() { return bucket; }, get world() { return world; }, stars: () => stars}, P, LEVELS, startLevel, solveShot, state: () => state, SAVE, get LV() { return LV; }, cam: () => camMode, SKINS, TRAILS};
 resize(); openHome(); requestAnimationFrame(frame);

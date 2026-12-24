@@ -123,7 +123,9 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
 .mbtn.ok{background:var(--yel)}
 #levels .hd{position:relative}
 #levels .hd .cur{position:absolute;right:16px;top:calc(var(--sat) + 22px)}
-#endL .topbar{justify-content:flex-end}
+#endL .topbar{justify-content:space-between;gap:8px}#endL .cur{margin-left:auto;flex:none}
+.mbtn.sh{padding:7px 12px 7px 9px;font-size:14px;gap:6px;border-radius:14px;box-shadow:0 3px 0 rgba(2,39,83,.35);white-space:nowrap}.mbtn.sh svg{width:19px;height:19px}.mbtn.sh:disabled{opacity:.7}
+.item.earn{box-shadow:none}.note.rest{background:none;text-decoration:underline;opacity:.75;padding:8px;font-size:13px;color:var(--navy)}
 .adbtn{margin-top:14px;width:100%;display:flex;align-items:center;gap:10px;background:#2fa84f;color:#fff;border:3px solid var(--navy);border-radius:16px;padding:8px 12px;box-shadow:0 4px 0 rgba(2,39,83,.35);text-align:left}
 .adbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(2,39,83,.35)}
 .adbtn i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#fff;color:#2fa84f;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
@@ -321,7 +323,7 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
   <button class="mbtn" id="back1">Geri</button>
 </div>
 <div class="layer" id="endL" hidden>
-  <div class="topbar"><div class="cur nob"><svg viewBox="0 0 20 24" width="15" height="18"><path d="M10 23C3 15 4 6 10 1c6 5 7 14 0 22z" fill="#2fa84f" stroke="#fff" stroke-width="1.8"/></svg><span class="feN">0</span></div></div>
+  <div class="topbar"><button class="mbtn sh" id="shareB" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7L12 2.8 16.5 7"/><path d="M5 12v8h14v-8"/></svg><span>Arkadaşına meydan oku</span></button><div class="cur nob"><svg viewBox="0 0 20 24" width="15" height="18"><path d="M10 23C3 15 4 6 10 1c6 5 7 14 0 22z" fill="#2fa84f" stroke="#fff" stroke-width="1.8"/></svg><span class="feN">0</span></div></div>
   <div id="end"><div class="card">
     <h2 class="big" id="endT">PAR!</h2><div id="endW"></div>
     <div id="endStars"></div><div id="endRows"></div><button class="adbtn" id="endAd" hidden></button></div></div>
@@ -342,7 +344,7 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
     <button class="srow link" id="restRow" hidden><span>Satın alımlar<small>Başka cihazdan aldıkların</small></span><span id="restT">Geri yükle</span></button>
     <button class="srow link" data-flixlegal="legal"><span>Yasal Bilgiler<small>Legal &amp; Information</small></span><span>Aç</span></button>
     <button class="srow link" data-flixlegal="about"><span>Hakkında<small>About · Credits</small></span><span>Aç</span></button>
-    <div class="ver">Flix Atış 1.6.1 · FLIX TOYS</div></div>
+    <div class="ver">Flix Atış 1.7.0 · FLIX TOYS</div></div>
   <button class="btn" id="setClose"><b>TAMAM</b></button>
 </div>
 <div class="layer" id="shopL" hidden>
@@ -368,6 +370,35 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
 <div class="layer" id="dlgL" hidden><div id="dlgBox"><div class="ph" id="dlgTag"></div><h3 class="big" id="dlgT"></h3><div id="dlgB"></div><div id="dlgBtns"></div></div></div>
 <div id="shopToast"></div>
 </div>
+<script>/* FLIX share */
+/* FLIX share card bridge. The game draws a 1080x1350 canvas and calls FlixShare.send(canvas, {game, text}).
+   App: the picture is written to the cache folder and goes to the phone's own share sheet (@capacitor/filesystem + @capacitor/share).
+   Web: the browser's share window, or a download. Rules: nothing is given for sharing (App Store 3.2.2, Google Play incentives),
+   the card shows only what the player really did, and nothing about the player.
+   Returns 'sent', 'cancelled', 'saved' (web download), 'busy' or 'failed'. Never throws. */
+(function () {
+  const Cap = window.Capacitor, native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
+  const LINK = 'https://www.flixgamestudios.com/indir/';   // one address for everybody: opens the App Store or Google Play
+  let busy = false;
+  async function send(cv, o) {
+    if (busy) return 'busy'; busy = true;
+    const text = o.text + ' ' + LINK + o.game + '/', name = 'flix-' + o.game + '.png';
+    try {
+      if (native) {
+        const P = Cap.Plugins || {}; if (!P.Filesystem || !P.Share) return 'failed';
+        const f = await P.Filesystem.writeFile({path: name, data: cv.toDataURL('image/png').split(',')[1], directory: 'CACHE'});
+        await P.Share.share({title: o.title || 'Flix', text, dialogTitle: o.title || 'Flix', files: [f.uri]}); return 'sent';
+      }
+      const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], name, {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text}); return 'sent'; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'saved';
+    } catch (e) { const m = String((e && (e.name + ' ' + e.message)) || e); if (/abort|cancel/i.test(m)) return 'cancelled'; console.warn('share', m); return 'failed'; }
+    finally { busy = false; }
+  }
+  window.FlixShare = {send, link: g => LINK + g + '/'};
+})();
+</script><!-- /FLIX share -->
 <script src="@@THREE@@"></script>
 <script>
 @@GAME@@
@@ -569,6 +600,6 @@ button{font-family:Rubik,sans-serif;touch-action:manipulation;cursor:pointer;bor
     urls: function () { var o = {}; DOCS.forEach(function (d) { o[d[0]] = url(d); }); o.hub = BASE + HUB; o.site = SITE; o.mail = MAIL; return o; }
   };
 })();
-FlixLegal.init({"game": "atis", "name": "Flix Atış", "version": "1.6.1", "theme": {"font": "Rubik,system-ui,sans-serif", "head": "'Barlow Condensed',Impact,sans-serif", "ink": "#022753", "card": "#fff8ea", "soft": "#fff", "accent": "#022753", "accentInk": "#fff", "btn": "#ffc20e", "btnInk": "#022753", "shadow": "rgba(2,39,83,.35)", "border": "3px solid #022753", "line": "rgba(2,39,83,.3)", "link": "#e22511"}, "oss": ["three.js (MIT)", "Capacitor (MIT)", "cordova-plugin-purchase (MIT)", "@capacitor-community/admob (MIT) · Google Mobile Ads SDK", "Barlow Condensed, Rubik, Orbitron (SIL OFL 1.1)"]});
+FlixLegal.init({"game": "atis", "name": "Flix Atış", "version": "1.7.0", "theme": {"font": "Rubik,system-ui,sans-serif", "head": "'Barlow Condensed',Impact,sans-serif", "ink": "#022753", "card": "#fff8ea", "soft": "#fff", "accent": "#022753", "accentInk": "#fff", "btn": "#ffc20e", "btnInk": "#022753", "shadow": "rgba(2,39,83,.35)", "border": "3px solid #022753", "line": "rgba(2,39,83,.3)", "link": "#e22511"}, "oss": ["three.js (MIT)", "Capacitor (MIT)", "cordova-plugin-purchase (MIT)", "@capacitor-community/admob (MIT) · Google Mobile Ads SDK", "Barlow Condensed, Rubik, Orbitron (SIL OFL 1.1)"]});
 </script>
 </body></html>

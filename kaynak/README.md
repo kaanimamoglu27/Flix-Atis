@@ -1,5 +1,12 @@
 Flix Atış kaynak dosyaları.
 
+v17 (1.7.0): meydan okuma kartı ve dürüst dükkân. `python3 patch17.py`, sonra `cd ../app && python3 tools/build_www.py`.
+- Bölüm bitince sol üstte ikinci derecede "Arkadaşına meydan oku" düğmesi. Kart (kart17.js, 1080x1350) biten bölümün kendi verisiyle çizilir: atış sayısı, par, ceza, yıldız, dünya ve bölüm, sokağın 3D kuş bakışı resmi, her atışın gerçek uçuş yolu (P.path) ve oyuncunun kendi FLIX'i. Paylaşım köprüsü ../app/www/flix-share.js: uygulamada telefonun kendi paylaşım penceresi, web'de tarayıcınınki ya da indirme. Paylaşana ödül yok.
+- Bitiş ekranı açıldıktan sonra SONRAKİ/TEKRAR 1 sn kilitli (main'deki 1.5.7 kuralı, endGo içinde). Puan penceresi (flix-review.js) paylaşım açıkken çıkmaz.
+- Dükkân: uygulamada yalnız mağazadan gelen fiyat görünür, fiyatı gelmeyen ürün hiç gösterilmez; Google Play'de ürün yokken tüy sekmesi tüyün nasıl kazanılacağını anlatır. "EN POPÜLER" etiketi kalktı, "%20 FAZLA" gibi etiketler o anki mağaza fiyatlarından hesaplanır. Tüy sekmesinde de "Satın alımları geri yükle" var; geri yüklenecek bir şey yoksa öyle yazıyor.
+- iOS: tr.lproj ve PrivacyInfo.xcprivacy (../app/tools/ios_langs.py), fotoğrafa kaydetme izni metni. Yeni eklentiler: @capacitor/share, @capacitor/filesystem.
+- Test: ../app/tools/test_17.py (Playwright, gerçek Chrome).
+
 v16 (1.6.1): her dünyanın kendi müziği. Dokuz dünya artık ezgi, ölçü, dizi ve öncü çalgı olarak birbirinden ayrı (Sokak 9/8 klarnet, Türkiye 7/8 kemençe, Avrupa akordeon valsi, Asya koto, Avustralya didgeridoo, Afrika balafon, Antarktika 10 vuruşluk cam, Uzay theremin…); ortak "imza" ezgisi kaldırıldı. Ses örnekleri artık ayrı iş parçacığında hazırlanır, oyun sırasında takılma yapmaz. `python3 patch16.py`, sonra `cd ../app && python3 tools/build_www.py`.
 
 v15 (1.6.0): kozmetik düzeltmesi + özgün ses.

@@ -14,7 +14,7 @@ jobs:
       run:
         working-directory: app
     env:
-      APP_VERSION: '1.5.8'
+      APP_VERSION: '1.7.0'
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
