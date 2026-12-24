@@ -1,0 +1,76 @@
+dil es ['es', 'es', 'en']
+ok ilk es se
+ok ekranlar es se
+   metin es bolum6 | Flix Atış, Calle · Nivel 7. Metí el FLIX en el cubo en un tiro. ¿Cuántos tiros necesitas tú?
+   metin es bolum22 | Flix Atış, Turquía · Nivel 3. Metí el FLIX en el cubo en 3 tiros. ¿Cuántos tiros necesitas tú?
+ok sonuc es se
+dil es ['es', 'es', 'en']
+ok ilk es max
+ok ekranlar es max
+   metin es bolum6 | Flix Atış, Calle · Nivel 7. Metí el FLIX en el cubo en un tiro. ¿Cuántos tiros necesitas tú?
+   metin es bolum22 | Flix Atış, Turquía · Nivel 3. Metí el FLIX en el cubo en 3 tiros. ¿Cuántos tiros necesitas tú?
+ok sonuc es max
+== err 0
+== tr 3
+   es | ATIŞ ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '15-gunluk-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max', '15-gunluk-max']
+   es | Flix Atış 1.7.0 · FLIX TOYS ['11-ayar-se', '11-ayar-max']
+   es | ¡AL CUBO! ['13-nasil-se', '13-nasil-max']
+== cut 6
+   es | ekran disi: EUROPA bloqueado ['01-acilis-se']
+   es | genis 4: RegaloCOGER ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max']
+   es | genis 9: ABRE PLUMASmantén pulsado ['02-ilk-bolum-se', '20-oyun6-se', '20-oyun22-se', '02-ilk-bolum-max', '20-oyun6-max', '20-oyun22-max']
+   es | ekran disi: EUROPA0/20 ['10-ana-se', '11-ayar-se', '12-bolumler-se', '13-nasil-se']
+   es | ekran disi: ASIA bloqueado ['01-acilis-max']
+   es | ekran disi: ASIA0/20 ['10-ana-max', '11-ayar-max', '12-bolumler-max', '13-nasil-max']
+== miss 51
+   NALBUR NURİ es
+   TOMBİK BÜFE es
+   ŞEKERCİ ŞÜKRÜ es
+   BERBER BAYRAM es
+   PAŞA LOKANTA es
+   FÖNCÜ FERDİ es
+   ŞIPSAK FOTO es
+   TOSUN MARKET es
+   GEVREK FIRIN es
+   TERZİ TEYZE es
+   KUAFÖR KAFA es
+   DÖNERCİ DOYUR es
+   Flix Atış es
+   Flix es
+   FLIX TOYS es
+   presents es
+   PAR es
+   FLIX es
+   Flix Atış 1.7.0 · FLIX TOYS es
+   flixtoysofficial.com es
+   PAR 2 es
+   Ninja es
+   Koala es
+   Panda es
+   PİDECİ PAŞA es
+   BÖREKÇİ BEDRİ es
+   MANAV MUAMMER es
+   KASAP KADİR es
+   MİSKET OYUNCAK es
+   DEMLİK ÇAY EVİ es
+   TATLICI TOMBUL es
+   BÜFE es
+   · par es
+   ATI​Ş es
+   FLIX ATIŞ es
+   Flix Atış, Calle · Nivel 7. Metí el FLIX en el cubo en un tiro. ¿Cuántos tiros necesitas tú? es
+   Reta a un amigo es
+   ŞALGAMCI ŞAHAP es
+   MIDYECİ MİDO es
+   PİŞMANİYECİ PİŞO es
+   BAKLAVACI BARIŞ es
+   KÜNEFECİ KEMAL es
+   GÖZLEMECİ GÜLÜ es
+   TESBİHÇİ TAHSİN es
+   BOZACI BOZO es
+   HALICI HAMDİ es
+   ÇAYCI ÇETİN es
+   Flix Atış, Turquía · Nivel 3. Metí el FLIX en el cubo en 3 tiros. ¿Cuántos tiros necesitas tú? es
+   KÖFTECİ KAMİL es
+   BAKKAL BÜLENT es
+   ÇIRAK ELEKTRİK es

@@ -1,0 +1,73 @@
+dil ar ['ar', 'ar', 'en']
+ok ilk ar se
+ok ekranlar ar se
+   metin ar bolum6 | Flix Atış, الشارع · المرحلة 7. أدخلت FLIX في الدلو برمية واحدة. كم رمية تحتاج أنت؟
+   metin ar bolum22 | Flix Atış, تركيا · المرحلة 3. أدخلت FLIX في الدلو في 3 رميات. كم رمية تحتاج أنت؟
+ok sonuc ar se
+dil ar ['ar', 'ar', 'en']
+ok ilk ar max
+ok ekranlar ar max
+   metin ar bolum6 | Flix Atış, الشارع · المرحلة 7. أدخلت FLIX في الدلو برمية واحدة. كم رمية تحتاج أنت؟
+   metin ar bolum22 | Flix Atış, تركيا · المرحلة 3. أدخلت FLIX في الدلو في 3 رميات. كم رمية تحتاج أنت؟
+ok sonuc ar max
+== err 0
+== tr 2
+   ar | ATIŞ ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '15-gunluk-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max', '15-gunluk-max']
+   ar | Flix Atış 1.7.0 · FLIX TOYS ['11-ayar-se', '11-ayar-max']
+== cut 6
+   ar | ekran disi: أوروبا مقفل ['01-acilis-se']
+   ar | genis 4: هديةخذ ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max']
+   ar | genis 9: افتح الريشاضغط مطولًا ['02-ilk-bolum-se', '20-oyun6-se', '20-oyun22-se', '02-ilk-bolum-max', '20-oyun6-max', '20-oyun22-max']
+   ar | ekran disi: أوروبا0/20 ['10-ana-se', '11-ayar-se', '12-bolumler-se', '13-nasil-se']
+   ar | ekran disi: آسيا مقفل ['01-acilis-max']
+   ar | ekran disi: آسيا0/20 ['10-ana-max', '11-ayar-max', '12-bolumler-max', '13-nasil-max']
+== miss 49
+   NALBUR NURİ ar
+   TOMBİK BÜFE ar
+   ŞEKERCİ ŞÜKRÜ ar
+   BERBER BAYRAM ar
+   PAŞA LOKANTA ar
+   FÖNCÜ FERDİ ar
+   ŞIPSAK FOTO ar
+   TOSUN MARKET ar
+   GEVREK FIRIN ar
+   TERZİ TEYZE ar
+   KUAFÖR KAFA ar
+   DÖNERCİ DOYUR ar
+   Flix Atış ar
+   Flix ar
+   FLIX TOYS ar
+   presents ar
+   PAR ar
+   FLIX ar
+   PAR! ar
+   Flix Atış 1.7.0 · FLIX TOYS ar
+   flixtoysofficial.com ar
+   PAR 2 ar
+   PİDECİ PAŞA ar
+   BÖREKÇİ BEDRİ ar
+   MANAV MUAMMER ar
+   KASAP KADİR ar
+   MİSKET OYUNCAK ar
+   DEMLİK ÇAY EVİ ar
+   TATLICI TOMBUL ar
+   BÜFE ar
+   · par ar
+   ATI​Ş ar
+   FLIX ATIŞ ar
+   Flix Atış, الشارع · المرحلة 7. أدخلت FLIX في الدلو برمية واحدة. كم رمية تحتاج أنت؟ ar
+   تحدَّ صديقًا ar
+   ŞALGAMCI ŞAHAP ar
+   MIDYECİ MİDO ar
+   PİŞMANİYECİ PİŞO ar
+   BAKLAVACI BARIŞ ar
+   KÜNEFECİ KEMAL ar
+   GÖZLEMECİ GÜLÜ ar
+   TESBİHÇİ TAHSİN ar
+   BOZACI BOZO ar
+   HALICI HAMDİ ar
+   ÇAYCI ÇETİN ar
+   Flix Atış, تركيا · المرحلة 3. أدخلت FLIX في الدلو في 3 رميات. كم رمية تحتاج أنت؟ ar
+   KÖFTECİ KAMİL ar
+   BAKKAL BÜLENT ar
+   ÇIRAK ELEKTRİK ar

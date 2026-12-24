@@ -1,0 +1,359 @@
+{
+ "tr": {
+  "es | ATIŞ": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "15-gunluk-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ],
+  "es | Flix Atış 1.7.0 · FLIX TOYS": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ],
+  "es | ¡AL CUBO!": [
+   "13-nasil-se",
+   "13-nasil-max"
+  ]
+ },
+ "cut": {
+  "es | ekran disi: EUROPA bloqueado": [
+   "01-acilis-se"
+  ],
+  "es | genis 4: RegaloCOGER": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max"
+  ],
+  "es | genis 9: ABRE PLUMASmantén pulsado": [
+   "02-ilk-bolum-se",
+   "20-oyun6-se",
+   "20-oyun22-se",
+   "02-ilk-bolum-max",
+   "20-oyun6-max",
+   "20-oyun22-max"
+  ],
+  "es | ekran disi: EUROPA0/20": [
+   "10-ana-se",
+   "11-ayar-se",
+   "12-bolumler-se",
+   "13-nasil-se"
+  ],
+  "es | ekran disi: ASIA bloqueado": [
+   "01-acilis-max"
+  ],
+  "es | ekran disi: ASIA0/20": [
+   "10-ana-max",
+   "11-ayar-max",
+   "12-bolumler-max",
+   "13-nasil-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "TOMBİK BÜFE": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "BERBER BAYRAM": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "PAŞA LOKANTA": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "FÖNCÜ FERDİ": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "ŞIPSAK FOTO": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "TOSUN MARKET": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "GEVREK FIRIN": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "TERZİ TEYZE": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "KUAFÖR KAFA": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "DÖNERCİ DOYUR": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Flix Atış": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Flix": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "FLIX TOYS": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "presents": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "PAR": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "FLIX": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "flixtoysofficial.com": [
+   "es",
+   "es",
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "PAR 2": [
+   "es",
+   "es",
+   "es",
+   "es"
+  ],
+  "Ninja": [
+   "es",
+   "es"
+  ],
+  "Koala": [
+   "es",
+   "es"
+  ],
+  "Panda": [
+   "es",
+   "es"
+  ],
+  "PİDECİ PAŞA": [
+   "es",
+   "es"
+  ],
+  "BÖREKÇİ BEDRİ": [
+   "es",
+   "es"
+  ],
+  "MANAV MUAMMER": [
+   "es",
+   "es"
+  ],
+  "KASAP KADİR": [
+   "es",
+   "es"
+  ],
+  "MİSKET OYUNCAK": [
+   "es",
+   "es"
+  ],
+  "DEMLİK ÇAY EVİ": [
+   "es",
+   "es"
+  ],
+  "TATLICI TOMBUL": [
+   "es",
+   "es"
+  ],
+  "BÜFE": [
+   "es",
+   "es"
+  ],
+  "· par": [
+   "es",
+   "es"
+  ],
+  "ATI​Ş": [
+   "es",
+   "es"
+  ],
+  "FLIX ATIŞ": [
+   "es",
+   "es"
+  ],
+  "Flix Atış, Calle · Nivel 7. Metí el FLIX en el cubo en un tiro. ¿Cuántos tiros necesitas tú?": [
+   "es",
+   "es"
+  ],
+  "Reta a un amigo": [
+   "es",
+   "es"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "es",
+   "es"
+  ],
+  "MIDYECİ MİDO": [
+   "es",
+   "es"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "es",
+   "es"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "es",
+   "es"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "es",
+   "es"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "es",
+   "es"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "es",
+   "es"
+  ],
+  "BOZACI BOZO": [
+   "es",
+   "es"
+  ],
+  "HALICI HAMDİ": [
+   "es",
+   "es"
+  ],
+  "ÇAYCI ÇETİN": [
+   "es",
+   "es"
+  ],
+  "Flix Atış, Turquía · Nivel 3. Metí el FLIX en el cubo en 3 tiros. ¿Cuántos tiros necesitas tú?": [
+   "es",
+   "es"
+  ],
+  "KÖFTECİ KAMİL": [
+   "es",
+   "es"
+  ],
+  "BAKKAL BÜLENT": [
+   "es",
+   "es"
+  ],
+  "ÇIRAK ELEKTRİK": [
+   "es",
+   "es"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk es se",
+  "ok ekranlar es se",
+  "ok sonuc es se",
+  "ok ilk es max",
+  "ok ekranlar es max",
+  "ok sonuc es max"
+ ]
+}

@@ -1,0 +1,75 @@
+dil fr ['fr', 'fr', 'en']
+ok ilk fr se
+ok ekranlar fr se
+   metin fr bolum6 | Flix Atış, Rue · Niveau 7. J'ai mis le FLIX dans le seau en un tir. Et toi, en combien de tirs ?
+   metin fr bolum22 | Flix Atış, Turquie · Niveau 3. J'ai mis le FLIX dans le seau en 3 tirs. Et toi, en combien de tirs ?
+ok sonuc fr se
+dil fr ['fr', 'fr', 'en']
+ok ilk fr max
+ok ekranlar fr max
+   metin fr bolum6 | Flix Atış, Rue · Niveau 7. J'ai mis le FLIX dans le seau en un tir. Et toi, en combien de tirs ?
+   metin fr bolum22 | Flix Atış, Turquie · Niveau 3. J'ai mis le FLIX dans le seau en 3 tirs. Et toi, en combien de tirs ?
+ok sonuc fr max
+== err 0
+== tr 2
+   fr | ATIŞ ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '15-gunluk-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max', '15-gunluk-max']
+   fr | Flix Atış 1.7.0 · FLIX TOYS ['11-ayar-se', '11-ayar-max']
+== cut 6
+   fr | ekran disi: EUROPE verrouillé ['01-acilis-se']
+   fr | genis 4: CadeauPRENDRE ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max', '15-gunluk-max']
+   fr | genis 9: OUVRIR LES PLUMESmaintiens ['02-ilk-bolum-se', '20-oyun6-se', '20-oyun22-se', '02-ilk-bolum-max', '20-oyun6-max', '20-oyun22-max']
+   fr | ekran disi: EUROPE0/20 ['10-ana-se', '11-ayar-se', '12-bolumler-se', '13-nasil-se']
+   fr | ekran disi: ASIE verrouillé ['01-acilis-max']
+   fr | ekran disi: ASIE0/20 ['10-ana-max', '11-ayar-max', '12-bolumler-max', '13-nasil-max', '15-gunluk-max']
+== miss 51
+   NALBUR NURİ fr
+   TOMBİK BÜFE fr
+   ŞEKERCİ ŞÜKRÜ fr
+   BERBER BAYRAM fr
+   PAŞA LOKANTA fr
+   FÖNCÜ FERDİ fr
+   ŞIPSAK FOTO fr
+   TOSUN MARKET fr
+   GEVREK FIRIN fr
+   TERZİ TEYZE fr
+   KUAFÖR KAFA fr
+   DÖNERCİ DOYUR fr
+   Flix Atış fr
+   Flix fr
+   FLIX TOYS fr
+   presents fr
+   PAR fr
+   FLIX fr
+   Flix Atış 1.7.0 · FLIX TOYS fr
+   flixtoysofficial.com fr
+   PAR 2 fr
+   Ninja fr
+   Koala fr
+   Panda fr
+   PİDECİ PAŞA fr
+   BÖREKÇİ BEDRİ fr
+   MANAV MUAMMER fr
+   KASAP KADİR fr
+   MİSKET OYUNCAK fr
+   DEMLİK ÇAY EVİ fr
+   TATLICI TOMBUL fr
+   BÜFE fr
+   · par fr
+   ATI​Ş fr
+   FLIX ATIŞ fr
+   Flix Atış, Rue · Niveau 7. J'ai mis le FLIX dans le seau en un tir. Et toi, en combien de tirs ? fr
+   Défie un ami fr
+   ŞALGAMCI ŞAHAP fr
+   MIDYECİ MİDO fr
+   PİŞMANİYECİ PİŞO fr
+   BAKLAVACI BARIŞ fr
+   KÜNEFECİ KEMAL fr
+   GÖZLEMECİ GÜLÜ fr
+   TESBİHÇİ TAHSİN fr
+   BOZACI BOZO fr
+   HALICI HAMDİ fr
+   ÇAYCI ÇETİN fr
+   Flix Atış, Turquie · Niveau 3. J'ai mis le FLIX dans le seau en 3 tirs. Et toi, en combien de tirs ? fr
+   KÖFTECİ KAMİL fr
+   BAKKAL BÜLENT fr
+   ÇIRAK ELEKTRİK fr

@@ -1,0 +1,384 @@
+{
+ "tr": {
+  "de | ATIŞ": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "15-gunluk-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ],
+  "de | Flix Atış 1.7.0 · FLIX TOYS": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ]
+ },
+ "cut": {
+  "de | ekran disi: EUROPA gesperrt": [
+   "01-acilis-se"
+  ],
+  "de | genis 4: GeschenkHOLEN": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max"
+  ],
+  "de | genis 9: FEDERN AUFgedrückt halten": [
+   "02-ilk-bolum-se",
+   "20-oyun6-se",
+   "20-oyun22-se",
+   "02-ilk-bolum-max",
+   "20-oyun6-max",
+   "20-oyun22-max"
+  ],
+  "de | ekran disi: EUROPA0/20": [
+   "10-ana-se",
+   "11-ayar-se",
+   "12-bolumler-se",
+   "13-nasil-se"
+  ],
+  "de | genis 6: GEWÖHNLICHWassermelone 500": [
+   "14-dukkan0-se"
+  ],
+  "de | genis 4: EPISCHSternenstaub 2.500": [
+   "14-dukkan1-se"
+  ],
+  "de | genis 12: SELTENFeuerwehrmann 1.000": [
+   "14-dukkan2-se"
+  ],
+  "de | ekran disi: ASIEN gesperrt": [
+   "01-acilis-max"
+  ],
+  "de | ekran disi: ASIEN0/20": [
+   "10-ana-max",
+   "11-ayar-max",
+   "12-bolumler-max",
+   "13-nasil-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "TOMBİK BÜFE": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "BERBER BAYRAM": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAŞA LOKANTA": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "MENÜ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FÖNCÜ FERDİ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "ŞIPSAK FOTO": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "TOSUN MARKET": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "GEVREK FIRIN": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "TERZİ TEYZE": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "KUAFÖR KAFA": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "DÖNERCİ DOYUR": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix Atış": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FLIX TOYS": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "presents": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAR": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FLIX": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAR!": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "flixtoysofficial.com": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAR 2": [
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Neon": [
+   "de",
+   "de"
+  ],
+  "Ninja": [
+   "de",
+   "de"
+  ],
+  "Koala": [
+   "de",
+   "de"
+  ],
+  "Panda": [
+   "de",
+   "de"
+  ],
+  "PİDECİ PAŞA": [
+   "de",
+   "de"
+  ],
+  "BÖREKÇİ BEDRİ": [
+   "de",
+   "de"
+  ],
+  "MANAV MUAMMER": [
+   "de",
+   "de"
+  ],
+  "KASAP KADİR": [
+   "de",
+   "de"
+  ],
+  "MİSKET OYUNCAK": [
+   "de",
+   "de"
+  ],
+  "DEMLİK ÇAY EVİ": [
+   "de",
+   "de"
+  ],
+  "TATLICI TOMBUL": [
+   "de",
+   "de"
+  ],
+  "BÜFE": [
+   "de",
+   "de"
+  ],
+  "· par": [
+   "de",
+   "de"
+  ],
+  "ATI​Ş": [
+   "de",
+   "de"
+  ],
+  "FLIX ATIŞ": [
+   "de",
+   "de"
+  ],
+  "Flix Atış, Straße · Level 7. Ich habe den FLIX mit einem Wurf in den Eimer gebracht. Wie viele Würfe brauchst du?": [
+   "de",
+   "de"
+  ],
+  "Fordere Freunde heraus": [
+   "de",
+   "de"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "de",
+   "de"
+  ],
+  "MIDYECİ MİDO": [
+   "de",
+   "de"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "de",
+   "de"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "de",
+   "de"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "de",
+   "de"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "de",
+   "de"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "de",
+   "de"
+  ],
+  "BOZACI BOZO": [
+   "de",
+   "de"
+  ],
+  "HALICI HAMDİ": [
+   "de",
+   "de"
+  ],
+  "ÇAYCI ÇETİN": [
+   "de",
+   "de"
+  ],
+  "Flix Atış, Türkei · Level 3. Ich habe den FLIX mit 3 Würfen in den Eimer gebracht. Wie viele Würfe brauchst du?": [
+   "de",
+   "de"
+  ],
+  "KÖFTECİ KAMİL": [
+   "de",
+   "de"
+  ],
+  "BAKKAL BÜLENT": [
+   "de",
+   "de"
+  ],
+  "ÇIRAK ELEKTRİK": [
+   "de",
+   "de"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk de se",
+  "ok ekranlar de se",
+  "ok sonuc de se",
+  "ok ilk de max",
+  "ok ekranlar de max",
+  "ok sonuc de max"
+ ]
+}

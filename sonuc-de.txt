@@ -1,0 +1,81 @@
+dil de ['de', 'de', 'en']
+ok ilk de se
+ok ekranlar de se
+   metin de bolum6 | Flix Atış, Straße · Level 7. Ich habe den FLIX mit einem Wurf in den Eimer gebracht. Wie viele Würfe brauchst du?
+   metin de bolum22 | Flix Atış, Türkei · Level 3. Ich habe den FLIX mit 3 Würfen in den Eimer gebracht. Wie viele Würfe brauchst du?
+ok sonuc de se
+dil de ['de', 'de', 'en']
+ok ilk de max
+ok ekranlar de max
+   metin de bolum6 | Flix Atış, Straße · Level 7. Ich habe den FLIX mit einem Wurf in den Eimer gebracht. Wie viele Würfe brauchst du?
+   metin de bolum22 | Flix Atış, Türkei · Level 3. Ich habe den FLIX mit 3 Würfen in den Eimer gebracht. Wie viele Würfe brauchst du?
+ok sonuc de max
+== err 0
+== tr 2
+   de | ATIŞ ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '15-gunluk-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max', '15-gunluk-max']
+   de | Flix Atış 1.7.0 · FLIX TOYS ['11-ayar-se', '11-ayar-max']
+== cut 9
+   de | ekran disi: EUROPA gesperrt ['01-acilis-se']
+   de | genis 4: GeschenkHOLEN ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max']
+   de | genis 9: FEDERN AUFgedrückt halten ['02-ilk-bolum-se', '20-oyun6-se', '20-oyun22-se', '02-ilk-bolum-max', '20-oyun6-max', '20-oyun22-max']
+   de | ekran disi: EUROPA0/20 ['10-ana-se', '11-ayar-se', '12-bolumler-se', '13-nasil-se']
+   de | genis 6: GEWÖHNLICHWassermelone 500 ['14-dukkan0-se']
+   de | genis 4: EPISCHSternenstaub 2.500 ['14-dukkan1-se']
+   de | genis 12: SELTENFeuerwehrmann 1.000 ['14-dukkan2-se']
+   de | ekran disi: ASIEN gesperrt ['01-acilis-max']
+   de | ekran disi: ASIEN0/20 ['10-ana-max', '11-ayar-max', '12-bolumler-max', '13-nasil-max']
+== miss 54
+   NALBUR NURİ de
+   TOMBİK BÜFE de
+   ŞEKERCİ ŞÜKRÜ de
+   BERBER BAYRAM de
+   PAŞA LOKANTA de
+   MENÜ de
+   FÖNCÜ FERDİ de
+   ŞIPSAK FOTO de
+   TOSUN MARKET de
+   GEVREK FIRIN de
+   TERZİ TEYZE de
+   KUAFÖR KAFA de
+   DÖNERCİ DOYUR de
+   Flix Atış de
+   Flix de
+   FLIX TOYS de
+   presents de
+   PAR de
+   FLIX de
+   PAR! de
+   Flix Atış 1.7.0 · FLIX TOYS de
+   flixtoysofficial.com de
+   PAR 2 de
+   Neon de
+   Ninja de
+   Koala de
+   Panda de
+   PİDECİ PAŞA de
+   BÖREKÇİ BEDRİ de
+   MANAV MUAMMER de
+   KASAP KADİR de
+   MİSKET OYUNCAK de
+   DEMLİK ÇAY EVİ de
+   TATLICI TOMBUL de
+   BÜFE de
+   · par de
+   ATI​Ş de
+   FLIX ATIŞ de
+   Flix Atış, Straße · Level 7. Ich habe den FLIX mit einem Wurf in den Eimer gebracht. Wie viele Würfe brauchst du? de
+   Fordere Freunde heraus de
+   ŞALGAMCI ŞAHAP de
+   MIDYECİ MİDO de
+   PİŞMANİYECİ PİŞO de
+   BAKLAVACI BARIŞ de
+   KÜNEFECİ KEMAL de
+   GÖZLEMECİ GÜLÜ de
+   TESBİHÇİ TAHSİN de
+   BOZACI BOZO de
+   HALICI HAMDİ de
+   ÇAYCI ÇETİN de
+   Flix Atış, Türkei · Level 3. Ich habe den FLIX mit 3 Würfen in den Eimer gebracht. Wie viele Würfe brauchst du? de
+   KÖFTECİ KAMİL de
+   BAKKAL BÜLENT de
+   ÇIRAK ELEKTRİK de

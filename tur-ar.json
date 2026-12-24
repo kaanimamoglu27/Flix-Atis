@@ -1,0 +1,351 @@
+{
+ "tr": {
+  "ar | ATIŞ": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "15-gunluk-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ],
+  "ar | Flix Atış 1.7.0 · FLIX TOYS": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ]
+ },
+ "cut": {
+  "ar | ekran disi: أوروبا مقفل": [
+   "01-acilis-se"
+  ],
+  "ar | genis 4: هديةخذ": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max"
+  ],
+  "ar | genis 9: افتح الريشاضغط مطولًا": [
+   "02-ilk-bolum-se",
+   "20-oyun6-se",
+   "20-oyun22-se",
+   "02-ilk-bolum-max",
+   "20-oyun6-max",
+   "20-oyun22-max"
+  ],
+  "ar | ekran disi: أوروبا0/20": [
+   "10-ana-se",
+   "11-ayar-se",
+   "12-bolumler-se",
+   "13-nasil-se"
+  ],
+  "ar | ekran disi: آسيا مقفل": [
+   "01-acilis-max"
+  ],
+  "ar | ekran disi: آسيا0/20": [
+   "10-ana-max",
+   "11-ayar-max",
+   "12-bolumler-max",
+   "13-nasil-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "TOMBİK BÜFE": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "BERBER BAYRAM": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAŞA LOKANTA": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "FÖNCÜ FERDİ": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "ŞIPSAK FOTO": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "TOSUN MARKET": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "GEVREK FIRIN": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "TERZİ TEYZE": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "KUAFÖR KAFA": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "DÖNERCİ DOYUR": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "Flix Atış": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "Flix": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "FLIX TOYS": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "presents": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAR": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "FLIX": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAR!": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "flixtoysofficial.com": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAR 2": [
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PİDECİ PAŞA": [
+   "ar",
+   "ar"
+  ],
+  "BÖREKÇİ BEDRİ": [
+   "ar",
+   "ar"
+  ],
+  "MANAV MUAMMER": [
+   "ar",
+   "ar"
+  ],
+  "KASAP KADİR": [
+   "ar",
+   "ar"
+  ],
+  "MİSKET OYUNCAK": [
+   "ar",
+   "ar"
+  ],
+  "DEMLİK ÇAY EVİ": [
+   "ar",
+   "ar"
+  ],
+  "TATLICI TOMBUL": [
+   "ar",
+   "ar"
+  ],
+  "BÜFE": [
+   "ar",
+   "ar"
+  ],
+  "· par": [
+   "ar",
+   "ar"
+  ],
+  "ATI​Ş": [
+   "ar",
+   "ar"
+  ],
+  "FLIX ATIŞ": [
+   "ar",
+   "ar"
+  ],
+  "Flix Atış, الشارع · المرحلة 7. أدخلت FLIX في الدلو برمية واحدة. كم رمية تحتاج أنت؟": [
+   "ar",
+   "ar"
+  ],
+  "تحدَّ صديقًا": [
+   "ar",
+   "ar"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "ar",
+   "ar"
+  ],
+  "MIDYECİ MİDO": [
+   "ar",
+   "ar"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "ar",
+   "ar"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "ar",
+   "ar"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "ar",
+   "ar"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "ar",
+   "ar"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "ar",
+   "ar"
+  ],
+  "BOZACI BOZO": [
+   "ar",
+   "ar"
+  ],
+  "HALICI HAMDİ": [
+   "ar",
+   "ar"
+  ],
+  "ÇAYCI ÇETİN": [
+   "ar",
+   "ar"
+  ],
+  "Flix Atış, تركيا · المرحلة 3. أدخلت FLIX في الدلو في 3 رميات. كم رمية تحتاج أنت؟": [
+   "ar",
+   "ar"
+  ],
+  "KÖFTECİ KAMİL": [
+   "ar",
+   "ar"
+  ],
+  "BAKKAL BÜLENT": [
+   "ar",
+   "ar"
+  ],
+  "ÇIRAK ELEKTRİK": [
+   "ar",
+   "ar"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk ar se",
+  "ok ekranlar ar se",
+  "ok sonuc ar se",
+  "ok ilk ar max",
+  "ok ekranlar ar max",
+  "ok sonuc ar max"
+ ]
+}

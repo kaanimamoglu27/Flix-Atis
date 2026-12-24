@@ -1,0 +1,357 @@
+{
+ "tr": {
+  "fr | ATIŞ": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "15-gunluk-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ],
+  "fr | Flix Atış 1.7.0 · FLIX TOYS": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ]
+ },
+ "cut": {
+  "fr | ekran disi: EUROPE verrouillé": [
+   "01-acilis-se"
+  ],
+  "fr | genis 4: CadeauPRENDRE": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ],
+  "fr | genis 9: OUVRIR LES PLUMESmaintiens": [
+   "02-ilk-bolum-se",
+   "20-oyun6-se",
+   "20-oyun22-se",
+   "02-ilk-bolum-max",
+   "20-oyun6-max",
+   "20-oyun22-max"
+  ],
+  "fr | ekran disi: EUROPE0/20": [
+   "10-ana-se",
+   "11-ayar-se",
+   "12-bolumler-se",
+   "13-nasil-se"
+  ],
+  "fr | ekran disi: ASIE verrouillé": [
+   "01-acilis-max"
+  ],
+  "fr | ekran disi: ASIE0/20": [
+   "10-ana-max",
+   "11-ayar-max",
+   "12-bolumler-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "TOMBİK BÜFE": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "BERBER BAYRAM": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "PAŞA LOKANTA": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "FÖNCÜ FERDİ": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "ŞIPSAK FOTO": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "TOSUN MARKET": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "GEVREK FIRIN": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "TERZİ TEYZE": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "KUAFÖR KAFA": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "DÖNERCİ DOYUR": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Flix Atış": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Flix": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "FLIX TOYS": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "presents": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "PAR": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "FLIX": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "flixtoysofficial.com": [
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "PAR 2": [
+   "fr",
+   "fr",
+   "fr",
+   "fr"
+  ],
+  "Ninja": [
+   "fr",
+   "fr"
+  ],
+  "Koala": [
+   "fr",
+   "fr"
+  ],
+  "Panda": [
+   "fr",
+   "fr"
+  ],
+  "PİDECİ PAŞA": [
+   "fr",
+   "fr"
+  ],
+  "BÖREKÇİ BEDRİ": [
+   "fr",
+   "fr"
+  ],
+  "MANAV MUAMMER": [
+   "fr",
+   "fr"
+  ],
+  "KASAP KADİR": [
+   "fr",
+   "fr"
+  ],
+  "MİSKET OYUNCAK": [
+   "fr",
+   "fr"
+  ],
+  "DEMLİK ÇAY EVİ": [
+   "fr",
+   "fr"
+  ],
+  "TATLICI TOMBUL": [
+   "fr",
+   "fr"
+  ],
+  "BÜFE": [
+   "fr",
+   "fr"
+  ],
+  "· par": [
+   "fr",
+   "fr"
+  ],
+  "ATI​Ş": [
+   "fr",
+   "fr"
+  ],
+  "FLIX ATIŞ": [
+   "fr",
+   "fr"
+  ],
+  "Flix Atış, Rue · Niveau 7. J'ai mis le FLIX dans le seau en un tir. Et toi, en combien de tirs ?": [
+   "fr",
+   "fr"
+  ],
+  "Défie un ami": [
+   "fr",
+   "fr"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "fr",
+   "fr"
+  ],
+  "MIDYECİ MİDO": [
+   "fr",
+   "fr"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "fr",
+   "fr"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "fr",
+   "fr"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "fr",
+   "fr"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "fr",
+   "fr"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "fr",
+   "fr"
+  ],
+  "BOZACI BOZO": [
+   "fr",
+   "fr"
+  ],
+  "HALICI HAMDİ": [
+   "fr",
+   "fr"
+  ],
+  "ÇAYCI ÇETİN": [
+   "fr",
+   "fr"
+  ],
+  "Flix Atış, Turquie · Niveau 3. J'ai mis le FLIX dans le seau en 3 tirs. Et toi, en combien de tirs ?": [
+   "fr",
+   "fr"
+  ],
+  "KÖFTECİ KAMİL": [
+   "fr",
+   "fr"
+  ],
+  "BAKKAL BÜLENT": [
+   "fr",
+   "fr"
+  ],
+  "ÇIRAK ELEKTRİK": [
+   "fr",
+   "fr"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk fr se",
+  "ok ekranlar fr se",
+  "ok sonuc fr se",
+  "ok ilk fr max",
+  "ok ekranlar fr max",
+  "ok sonuc fr max"
+ ]
+}

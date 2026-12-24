@@ -1,0 +1,91 @@
+dil en ['en', 'en', 'en']
+ok ilk en se
+ok ekranlar en se
+   metin en bolum6 | Flix Atış, Street · Level 7. I put the FLIX in the bucket in one shot. How many shots do you need?
+   metin en bolum22 | Flix Atış, Turkey · Level 3. I put the FLIX in the bucket in 3 shots. How many shots do you need?
+ok sonuc en se
+dil en ['en', 'en', 'en']
+ok ilk en max
+ok ekranlar en max
+   metin en bolum6 | Flix Atış, Street · Level 7. I put the FLIX in the bucket in one shot. How many shots do you need?
+   metin en bolum22 | Flix Atış, Turkey · Level 3. I put the FLIX in the bucket in 3 shots. How many shots do you need?
+ok sonuc en max
+dil pt ['en', 'en', 'en']
+ok ilk pt se
+dil pt ['en', 'en', 'en']
+ok ilk pt max
+== err 0
+== tr 5
+   en | ATIŞ ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '15-gunluk-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max', '15-gunluk-max']
+   en | TÜRKİYE ['01-acilis-se', '10-ana-se', '11-ayar-se', '12-bolumler-se', '13-nasil-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '12-bolumler-max', '13-nasil-max']
+   en | Flix Atış 1.7.0 · FLIX TOYS ['11-ayar-se', '11-ayar-max']
+   pt | ATIŞ ['01-acilis-se', '01-acilis-max']
+   pt | TÜRKİYE ['01-acilis-se', '01-acilis-max']
+== cut 10
+   en | ekran disi: EUROPE locked ['01-acilis-se']
+   en | genis 4: GiftGET ['01-acilis-se', '10-ana-se', '11-ayar-se', '13-nasil-se', '01-acilis-max', '10-ana-max', '11-ayar-max', '13-nasil-max']
+   en | genis 9: OPEN WINGShold down ['02-ilk-bolum-se', '20-oyun6-se', '20-oyun22-se', '02-ilk-bolum-max', '20-oyun6-max', '20-oyun22-max']
+   en | ekran disi: EUROPE0/20 ['10-ana-se', '11-ayar-se', '12-bolumler-se', '13-nasil-se']
+   en | ekran disi: ASIA locked ['01-acilis-max']
+   en | ekran disi: ASIA0/20 ['10-ana-max', '11-ayar-max', '12-bolumler-max', '13-nasil-max']
+   pt | ekran disi: EUROPE locked ['01-acilis-se']
+   pt | genis 4: GiftGET ['01-acilis-se', '01-acilis-max']
+   pt | genis 9: OPEN WINGShold down ['02-ilk-bolum-se', '02-ilk-bolum-max']
+   pt | ekran disi: ASIA locked ['01-acilis-max']
+== miss 56
+   NALBUR NURİ enpt
+   TOMBİK BÜFE enpt
+   ŞEKERCİ ŞÜKRÜ enpt
+   BERBER BAYRAM enpt
+   PAŞA LOKANTA enpt
+   FÖNCÜ FERDİ enpt
+   ŞIPSAK FOTO enpt
+   TOSUN MARKET enpt
+   GEVREK FIRIN enpt
+   TERZİ TEYZE enpt
+   KUAFÖR KAFA enpt
+   DÖNERCİ DOYUR enpt
+   Flix Atış enpt
+   Flix enpt
+   FLIX TOYS enpt
+   presents enpt
+   PAR enpt
+   FLIX enpt
+   TÜRKİYE enpt
+   PAR! enpt
+   Legal & Information enpt
+   About · Credits enpt
+   Flix Atış 1.7.0 · FLIX TOYS enpt
+   flixtoysofficial.com enpt
+   PAR 2 enpt
+   Neon en
+   Ninja en
+   Koala en
+   Panda en
+   PİDECİ PAŞA en
+   BÖREKÇİ BEDRİ en
+   MANAV MUAMMER en
+   KASAP KADİR en
+   MİSKET OYUNCAK en
+   DEMLİK ÇAY EVİ en
+   TATLICI TOMBUL en
+   BÜFE en
+   · par en
+   ATI​Ş en
+   FLIX ATIŞ en
+   Flix Atış, Street · Level 7. I put the FLIX in the bucket in one shot. How many shots do you need? en
+   Challenge a friend en
+   ŞALGAMCI ŞAHAP en
+   MIDYECİ MİDO en
+   PİŞMANİYECİ PİŞO en
+   BAKLAVACI BARIŞ en
+   KÜNEFECİ KEMAL en
+   GÖZLEMECİ GÜLÜ en
+   TESBİHÇİ TAHSİN en
+   BOZACI BOZO en
+   HALICI HAMDİ en
+   ÇAYCI ÇETİN en
+   Flix Atış, Turkey · Level 3. I put the FLIX in the bucket in 3 shots. How many shots do you need? en
+   KÖFTECİ KAMİL en
+   BAKKAL BÜLENT en
+   ÇIRAK ELEKTRİK en

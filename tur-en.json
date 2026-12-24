@@ -1,0 +1,477 @@
+{
+ "tr": {
+  "en | ATIŞ": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "15-gunluk-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max",
+   "15-gunluk-max"
+  ],
+  "en | TÜRKİYE": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "12-bolumler-se",
+   "13-nasil-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "12-bolumler-max",
+   "13-nasil-max"
+  ],
+  "en | Flix Atış 1.7.0 · FLIX TOYS": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ],
+  "pt | ATIŞ": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ],
+  "pt | TÜRKİYE": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ]
+ },
+ "cut": {
+  "en | ekran disi: EUROPE locked": [
+   "01-acilis-se"
+  ],
+  "en | genis 4: GiftGET": [
+   "01-acilis-se",
+   "10-ana-se",
+   "11-ayar-se",
+   "13-nasil-se",
+   "01-acilis-max",
+   "10-ana-max",
+   "11-ayar-max",
+   "13-nasil-max"
+  ],
+  "en | genis 9: OPEN WINGShold down": [
+   "02-ilk-bolum-se",
+   "20-oyun6-se",
+   "20-oyun22-se",
+   "02-ilk-bolum-max",
+   "20-oyun6-max",
+   "20-oyun22-max"
+  ],
+  "en | ekran disi: EUROPE0/20": [
+   "10-ana-se",
+   "11-ayar-se",
+   "12-bolumler-se",
+   "13-nasil-se"
+  ],
+  "en | ekran disi: ASIA locked": [
+   "01-acilis-max"
+  ],
+  "en | ekran disi: ASIA0/20": [
+   "10-ana-max",
+   "11-ayar-max",
+   "12-bolumler-max",
+   "13-nasil-max"
+  ],
+  "pt | ekran disi: EUROPE locked": [
+   "01-acilis-se"
+  ],
+  "pt | genis 4: GiftGET": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ],
+  "pt | genis 9: OPEN WINGShold down": [
+   "02-ilk-bolum-se",
+   "02-ilk-bolum-max"
+  ],
+  "pt | ekran disi: ASIA locked": [
+   "01-acilis-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "TOMBİK BÜFE": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "BERBER BAYRAM": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "PAŞA LOKANTA": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "FÖNCÜ FERDİ": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "ŞIPSAK FOTO": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "TOSUN MARKET": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "GEVREK FIRIN": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "TERZİ TEYZE": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "KUAFÖR KAFA": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "DÖNERCİ DOYUR": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "Flix Atış": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "Flix": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "FLIX TOYS": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "presents": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "PAR": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "FLIX": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "TÜRKİYE": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "PAR!": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "Legal & Information": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "About · Credits": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "flixtoysofficial.com": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "PAR 2": [
+   "en",
+   "en",
+   "en",
+   "en",
+   "pt",
+   "pt"
+  ],
+  "Neon": [
+   "en",
+   "en"
+  ],
+  "Ninja": [
+   "en",
+   "en"
+  ],
+  "Koala": [
+   "en",
+   "en"
+  ],
+  "Panda": [
+   "en",
+   "en"
+  ],
+  "PİDECİ PAŞA": [
+   "en",
+   "en"
+  ],
+  "BÖREKÇİ BEDRİ": [
+   "en",
+   "en"
+  ],
+  "MANAV MUAMMER": [
+   "en",
+   "en"
+  ],
+  "KASAP KADİR": [
+   "en",
+   "en"
+  ],
+  "MİSKET OYUNCAK": [
+   "en",
+   "en"
+  ],
+  "DEMLİK ÇAY EVİ": [
+   "en",
+   "en"
+  ],
+  "TATLICI TOMBUL": [
+   "en",
+   "en"
+  ],
+  "BÜFE": [
+   "en",
+   "en"
+  ],
+  "· par": [
+   "en",
+   "en"
+  ],
+  "ATI​Ş": [
+   "en",
+   "en"
+  ],
+  "FLIX ATIŞ": [
+   "en",
+   "en"
+  ],
+  "Flix Atış, Street · Level 7. I put the FLIX in the bucket in one shot. How many shots do you need?": [
+   "en",
+   "en"
+  ],
+  "Challenge a friend": [
+   "en",
+   "en"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "en",
+   "en"
+  ],
+  "MIDYECİ MİDO": [
+   "en",
+   "en"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "en",
+   "en"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "en",
+   "en"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "en",
+   "en"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "en",
+   "en"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "en",
+   "en"
+  ],
+  "BOZACI BOZO": [
+   "en",
+   "en"
+  ],
+  "HALICI HAMDİ": [
+   "en",
+   "en"
+  ],
+  "ÇAYCI ÇETİN": [
+   "en",
+   "en"
+  ],
+  "Flix Atış, Turkey · Level 3. I put the FLIX in the bucket in 3 shots. How many shots do you need?": [
+   "en",
+   "en"
+  ],
+  "KÖFTECİ KAMİL": [
+   "en",
+   "en"
+  ],
+  "BAKKAL BÜLENT": [
+   "en",
+   "en"
+  ],
+  "ÇIRAK ELEKTRİK": [
+   "en",
+   "en"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok ilk en se",
+  "ok ekranlar en se",
+  "ok sonuc en se",
+  "ok ilk en max",
+  "ok ekranlar en max",
+  "ok sonuc en max",
+  "ok ilk pt se",
+  "ok ilk pt max"
+ ]
+}
