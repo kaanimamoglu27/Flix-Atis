@@ -1,13 +1,13 @@
 // ---- v17: score card to send to a friend (1080x1350). Everything on it comes from the hole that was just finished:
 // shots, par, stars, world, level, the player's own FLIX and trail, and the real flight of every shot over the real street.
 let cardBusy = false;
-function cardFrame(cam, pts, w, h) { // looks along the route from above and steps back until every point fits
-  const a = startPos(LV), yaw = Math.atan2(bucket.x - a.x, bucket.z - a.z), bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new V3()), e = 0.98;
+function cardFrame(cam, pts, w, h, turn = 1.0, e = 1.0) { // from above, turned so that the street runs across the wide picture; steps back until every point fits
+  const a = startPos(LV), yaw = Math.atan2(bucket.x - a.x, bucket.z - a.z) + turn, bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new V3());
   cam.aspect = w / h; cam.near = 1; cam.far = 400; cam.updateProjectionMatrix();
   for (let d = 13; d < 160; d *= 1.05) {
-    cam.position.set(c.x - Math.sin(yaw) * Math.cos(e) * d + Math.cos(yaw) * d * 0.16, c.y + Math.sin(e) * d, c.z - Math.cos(yaw) * Math.cos(e) * d - Math.sin(yaw) * d * 0.16);
+    cam.position.set(c.x - Math.sin(yaw) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z - Math.cos(yaw) * Math.cos(e) * d);
     cam.lookAt(c); cam.updateMatrixWorld(true);
-    if (pts.every((p) => { const q = p.clone().project(cam); return Math.abs(q.x) < 0.8 && q.y < 0.74 && q.y > -0.78 && q.z < 1; })) break;
+    if (pts.every((p) => { const q = p.clone().project(cam); return Math.abs(q.x) < 0.84 && q.y < 0.7 && q.y > -0.8 && q.z < 1; })) break;
   }
 }
 function cardPhoto(w, h) { // the street in 3D, returns the picture and where the points landed on it
@@ -51,7 +51,8 @@ function drawCard() {
   const lines = P.path.map((f) => f.p.map(ph3.at)); g.lineCap = g.lineJoin = 'round';
   for (const [lw, col] of [[17, navy], [9, null]]) lines.forEach((L, i) => { if (L.length < 2) return; g.beginPath(); L.forEach((q, k) => g[k ? 'lineTo' : 'moveTo'](q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || (P.path[i].out ? '#ff8a7a' : '#' + new THREE.Color(trailColor(i * 5)).getHexString()); g.stroke(); });
   P.path.forEach((f, i) => { if (f.out && lines[i].length) { const q = lines[i][lines[i].length - 1]; big('×', q[0], q[1] + 24, 76, '#ff8a7a', 0, 'center'); } });
-  lines.forEach((L, i) => { if (!L.length) return; const q = L[0]; g.beginPath(); g.arc(q[0], q[1], 25, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = navy; g.stroke(); g.font = `italic 900 36px ${BIG}`; g.textAlign = 'center'; g.fillStyle = navy; g.fillText(P.path[i].n, q[0] - 1, q[1] + 12); });
+  const spots = []; lines.forEach((L, i) => { if (!L.length) return; const near = spots.find((o) => Math.hypot(o.x - L[0][0], o.y - L[0][1]) < 44); if (near) near.n.push(P.path[i].n); else spots.push({x: L[0][0], y: L[0][1], n: [P.path[i].n]}); });
+  for (const o of spots) { g.font = `italic 900 36px ${BIG}`; const t = o.n.join(' · '), hw = Math.max(25, g.measureText(t).width / 2 + 14), x = Math.max(hw + 8, Math.min(pw - hw - 8, o.x)); rr(x - hw, o.y - 25, hw * 2, 50, 25); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = navy; g.stroke(); g.textAlign = 'center'; g.fillStyle = navy; g.fillText(t, x - 1, o.y + 12); }
   { const q = ph3.at(new V3(bucket.x, bucket.rimY + 0.4, bucket.z)); g.save(); g.translate(Math.max(110, Math.min(pw - 110, q[0])), Math.max(84, q[1] - 34)); g.fillStyle = navy; g.beginPath(); g.moveTo(-16, -10); g.lineTo(16, -10); g.lineTo(0, 14); g.fill(); rr(-76, -62, 152, 54, 14); g.fill(); g.font = `italic 900 38px ${BIG}`; g.textAlign = 'center'; g.fillStyle = yel; g.fillText('KOVA', 0, -21); g.restore(); }
   g.restore(); g.lineWidth = 10; g.strokeStyle = navy; rr(px, py, pw, ph, 40); g.stroke();
   { const t = w.name + ' · BÖLÜM ' + (WLOC(cur) + 1); g.font = `800 30px ${RUB}`; const tw = g.measureText(t).width + 44; g.fillStyle = w.col; rr(px + 26, py - 28, tw, 60, 16); g.fill(); g.lineWidth = 7; g.strokeStyle = navy; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(t, px + 48, py + 13); }
