@@ -1,0 +1,61 @@
+ok   ios se: store prices, labels from the prices
+ok   ios: restore answers truthfully
+ok   shop ios se: no page errors []
+ok   ios max: store prices, labels from the prices
+ok   ios: restore answers truthfully
+ok   shop ios max: no page errors []
+ok   android-urunsuz se: says that prices are loading
+ok   android-urunsuz se: no price, no empty product, says how to earn feathers
+ok   android-urunsuz: restore answers truthfully
+ok   shop android-urunsuz se: no page errors []
+ok   android-urunsuz max: says that prices are loading
+ok   android-urunsuz max: no price, no empty product, says how to earn feathers
+ok   android-urunsuz: restore answers truthfully
+ok   shop android-urunsuz max: no page errors []
+ok   SONRAKİ ignores taps in the first second [0, 'end', False, True, 0, 1, True, 1, 'play']
+ok   after the tap: 1 s cover first, no ad yet [0, 'end', False, True, 0, 1, True, 1, 'play']
+ok   three fast taps: one ad, opened under the cover, one level step [0, 'end', False, True, 0, 1, True, 1, 'play']
+ok   no share button after a lost hole
+ok   lock: no page errors []
+ok   se-0: end screen fits, share button clear of ads and cards []
+ok   se-0: every shot has its flight [[1, 51, False]]
+ok   se-0: picture goes to the share sheet {'f': [['flix-atis.png', 'CACHE', 1930828]], 's': [{'title': 'Flix Atış', 'text': "Flix Atış, Sokak · Bölüm 1. FLIX'i tek atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com
+ok   se-0: text says the real shots: Flix Atış, Sokak · Bölüm 1. FLIX'i tek atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/indir/atis/
+ok   se-0: button comes back
+ok   se-0: no page errors []
+ok   mid-22: end screen fits, share button clear of ads and cards []
+ok   mid-22: every shot has its flight [[1, 44, False], [2, 53, False]]
+ok   mid-22: picture goes to the share sheet {'f': [['flix-atis.png', 'CACHE', 1681268]], 's': [{'title': 'Flix Atış', 'text': "Flix Atış, Türkiye · Bölüm 3. FLIX'i 2 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com
+ok   mid-22: text says the real shots: Flix Atış, Türkiye · Bölüm 3. FLIX'i 2 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/indir/atis/
+ok   mid-22: button comes back
+ok   mid-22: no page errors []
+ok   big-6: end screen fits, share button clear of ads and cards []
+ok   big-6: every shot has its flight [[1, 78, False], [2, 25, False]]
+ok   big-6: picture goes to the share sheet {'f': [['flix-atis.png', 'CACHE', 1498032]], 's': [{'title': 'Flix Atış', 'text': "Flix Atış, Sokak · Bölüm 7. FLIX'i 2 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/i
+ok   big-6: text says the real shots: Flix Atış, Sokak · Bölüm 7. FLIX'i 2 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/indir/atis/
+ok   big-6: button comes back
+ok   big-6: no page errors []
+ok   max-164: end screen fits, share button clear of ads and cards []
+ok   max-164: every shot has its flight [[1, 64, False], [2, 75, False]]
+ok   max-164: picture goes to the share sheet {'f': [['flix-atis.png', 'CACHE', 1596284]], 's': [{'title': 'Flix Atış', 'text': "Flix Atış, Uzay · Bölüm 5. FLIX'i 2 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/in
+ok   max-164: text says the real shots: Flix Atış, Uzay · Bölüm 5. FLIX'i 2 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/indir/atis/
+ok   max-164: button comes back
+ok   max-164: no page errors []
+ok   big-85: end screen fits, share button clear of ads and cards []
+ok   big-85: every shot has its flight [[1, 42, True], [3, 42, True], [5, 73, False], [6, 10, False]]
+ok   big-85: picture goes to the share sheet {'f': [['flix-atis.png', 'CACHE', 1484212]], 's': [{'title': 'Flix Atış', 'text': "Flix Atış, Asya · Bölüm 6. FLIX'i 6 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/in
+ok   big-85: text says the real shots: Flix Atış, Asya · Bölüm 6. FLIX'i 6 atışta kovaya soktum. Sen kaç atışta sokarsın? https://www.flixgamestudios.com/indir/atis/
+ok   big-85: button comes back
+ok   big-85: no page errors []
+ok   share cancel: message ""
+ok   cancel: no page errors []
+ok   share fail: message "Paylaşılamadı biraz sonra tekrar dene"
+ok   fail: no page errors []
+ok   web without a share window: the card is downloaded
+ok   web: no page errors []
+ok   se: one tap from the start to a hole that says what to do
+ok   first se: no page errors []
+ok   max: one tap from the start to a hole that says what to do
+ok   a new player's first hole can be finished with touches {'phase': 'won', 'shot': 1, 'par': 2, 'pen': 0, 'path': [[1, 51, False]]}
+ok   first max: no page errors []
+60 passed, 0 failed
