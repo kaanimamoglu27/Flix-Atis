@@ -2825,7 +2825,7 @@ if (!NATIVE || BOT) window.__A = {boxes: () => boxes, facadeTex, buyWorld, world
 resize(); openHome(); requestAnimationFrame(frame);
 // ---- FLIX gün: first steps, welcome back, seasonal look (flix-gun.js) ----
 if (window.FlixGun && !BOT) FlixGun.start({
-  root: '#app', menu: () => state === 'home', probe: '#play', at: ['#wpick', 'beforebegin'], pill: 'align-self:center;margin:0 auto 10px', snow: '#homeL', firstTop: '17%',
+  root: '#app', menu: () => state === 'home', probe: '#play', at: ['#wpick', 'beforebegin'], pill: 'align-self:center;margin:0 auto 10px', snow: '#homeL', firstTop: 'calc(var(--sat) + 8px)',
   lang: () => window.FlixI18n ? FlixI18n.lang : 'tr', old: () => Object.keys(SAVE.lv).length > 0, seen: () => SAVE.daily && SAVE.daily.last ? Date.parse(SAVE.daily.last) : 0,
   ic: '🪶', first: 100, back: 150, partyDelay: 250, give: (n) => { addFe(n); }, sound: (k) => k === 'win' ? SFX.yay() : SFX.tap(),
   look: {font: 'Rubik,sans-serif', disp: "'Barlow Condensed',Impact,sans-serif", canvas: "'Barlow Condensed',Impact,sans-serif"},
