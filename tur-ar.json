@@ -1,0 +1,454 @@
+{
+ "tr": {
+  "ar | ATIŞ": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ]
+ },
+ "cut": {
+  "ar | genis 6: ⭐ خطواتك الأولى 0/3": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "01-ilk-max",
+   "02-adimlar-max"
+  ],
+  "ar | ekran disi: أوروبا مقفل": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se"
+  ],
+  "ar | genis 4: هديةخذ": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "ar | genis 6: ⭐ خطواتك الأولى 3/3": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "ar | genis 6: ❄️ مهرجان الثلج حتى 15 فبراير": [
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "ar | ekran disi: أوروبا0/20": [
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se"
+  ],
+  "ar | genis 6: 🌸 مهرجان الزهور حتى 10 مايو": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "ar | genis 6: 🫧 مهرجان البحر حتى 10 أغسطس": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "ar | genis 6: 🏮 مهرجان الفوانيس حتى 5 نوفمبر": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ],
+  "ar | ekran disi: آسيا مقفل": [
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "ar | ekran disi: آسيا0/20": [
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "TOMBİK BÜFE": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "BERBER BAYRAM": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAŞA LOKANTA": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "FÖNCÜ FERDİ": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "ŞIPSAK FOTO": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "TOSUN MARKET": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "GEVREK FIRIN": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "TERZİ TEYZE": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "KUAFÖR KAFA": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "DÖNERCİ DOYUR": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "Flix Atış": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "Flix": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "FLIX TOYS": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "presents": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAR": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "FLIX": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAR!": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "flixtoysofficial.com": [
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "PAR 2": [
+   "ar",
+   "ar",
+   "ar"
+  ],
+  "· par": [
+   "ar",
+   "ar"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "ar"
+  ],
+  "MIDYECİ MİDO": [
+   "ar"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "ar"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "ar"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "ar"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "ar"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "ar"
+  ],
+  "BÜFE": [
+   "ar"
+  ],
+  "BOZACI BOZO": [
+   "ar"
+  ],
+  "HALICI HAMDİ": [
+   "ar"
+  ],
+  "ÇAYCI ÇETİN": [
+   "ar"
+  ],
+  "ATI​Ş": [
+   "ar"
+  ],
+  "FLIX ATIŞ": [
+   "ar"
+  ],
+  "مهرجان": [
+   "ar"
+  ],
+  "الثلج": [
+   "ar"
+  ],
+  "Flix Atış, تركيا · المرحلة 3. أدخلت FLIX في الدلو في 3 رميات. كم رمية تحتاج أنت؟": [
+   "ar"
+  ],
+  "تحدَّ صديقًا": [
+   "ar"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok yeni ar se",
+  "ok donen ar se",
+  "ok eski ar se",
+  "ok donemler ar se",
+  "ok kart ar se",
+  "ok yeni ar max",
+  "ok donen ar max",
+  "ok eski ar max",
+  "ok donemler ar max",
+  "ok kart ar max"
+ ]
+}

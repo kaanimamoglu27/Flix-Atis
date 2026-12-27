@@ -1,0 +1,464 @@
+{
+ "tr": {
+  "de | ATIŞ": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ]
+ },
+ "cut": {
+  "de | genis 6: ⭐ Deine ersten Schritte 0/3": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "01-ilk-max",
+   "02-adimlar-max"
+  ],
+  "de | ekran disi: EUROPA gesperrt": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se"
+  ],
+  "de | genis 4: GeschenkHOLEN": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "de | genis 6: ⭐ Deine ersten Schritte 3/3": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "de | genis 6: ❄️ Schneefest bis 15. Februar": [
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "de | ekran disi: EUROPA0/20": [
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se"
+  ],
+  "de | genis 6: 🌸 Blütenfest bis 10. Mai": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "de | genis 6: 🫧 Meerfest bis 10. August": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "de | genis 6: 🏮 Laternenfest bis 5. November": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ],
+  "de | ekran disi: ASIEN gesperrt": [
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "de | ekran disi: ASIEN0/20": [
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ]
+ },
+ "miss": {
+  "NALBUR NURİ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "TOMBİK BÜFE": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "ŞEKERCİ ŞÜKRÜ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "BERBER BAYRAM": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAŞA LOKANTA": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "MENÜ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FÖNCÜ FERDİ": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "ŞIPSAK FOTO": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "TOSUN MARKET": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "GEVREK FIRIN": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "TERZİ TEYZE": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "KUAFÖR KAFA": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "DÖNERCİ DOYUR": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix Atış": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FLIX TOYS": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "presents": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAR": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "FLIX": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAR!": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "Flix Atış 1.7.0 · FLIX TOYS": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "flixtoysofficial.com": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "de"
+  ],
+  "PAR 2": [
+   "de",
+   "de",
+   "de"
+  ],
+  "· par": [
+   "de",
+   "de"
+  ],
+  "ŞALGAMCI ŞAHAP": [
+   "de"
+  ],
+  "MIDYECİ MİDO": [
+   "de"
+  ],
+  "PİŞMANİYECİ PİŞO": [
+   "de"
+  ],
+  "BAKLAVACI BARIŞ": [
+   "de"
+  ],
+  "KÜNEFECİ KEMAL": [
+   "de"
+  ],
+  "GÖZLEMECİ GÜLÜ": [
+   "de"
+  ],
+  "TESBİHÇİ TAHSİN": [
+   "de"
+  ],
+  "BÜFE": [
+   "de"
+  ],
+  "BOZACI BOZO": [
+   "de"
+  ],
+  "HALICI HAMDİ": [
+   "de"
+  ],
+  "ÇAYCI ÇETİN": [
+   "de"
+  ],
+  "ATI​Ş": [
+   "de"
+  ],
+  "FLIX ATIŞ": [
+   "de"
+  ],
+  "Schneefest": [
+   "de"
+  ],
+  "Flix Atış, Türkei · Level 3. Ich habe den FLIX mit 3 Würfen in den Eimer gebracht. Wie viele Würfe brauchst du?": [
+   "de"
+  ],
+  "Fordere Freunde heraus": [
+   "de"
+  ]
+ },
+ "err": {},
+ "adim": [
+  "ok yeni de se",
+  "ok donen de se",
+  "ok eski de se",
+  "ok donemler de se",
+  "ok kart de se",
+  "ok yeni de max",
+  "ok donen de max",
+  "ok eski de max",
+  "ok donemler de max",
+  "ok kart de max"
+ ]
+}

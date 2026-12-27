@@ -1,0 +1,98 @@
+ok yeni en se
+ok donen en se
+ok eski en se
+ok donemler en se
+ok kart en se
+ok yeni en max
+ok donen en max
+ok eski en max
+ok donemler en max
+   metin en donem | Flix Atış, Turkey · Level 3. I put the FLIX in the bucket in 3 shots. How many shots do you need?
+ok kart en max
+ok yeni fr se
+ok donen fr se
+ok eski fr se
+ok donemler fr se
+ok kart fr se
+ok yeni fr max
+ok donen fr max
+ok eski fr max
+ok donemler fr max
+   metin fr donem | Flix Atış, Turquie · Niveau 3. J'ai mis le FLIX dans le seau en 3 tirs. Et toi, en combien de tirs ?
+ok kart fr max
+== err 0
+== tr 3
+   en | ATIŞ ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+   en | TÜRKİYE ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+   fr | ATIŞ ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+== cut 22
+   en | genis 6: ⭐ Your first steps 0/3 ['01-ilk-se', '02-adimlar-se', '01-ilk-max', '02-adimlar-max']
+   en | ekran disi: EUROPE locked ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se']
+   en | genis 4: GiftGET ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+   en | genis 6: ⭐ Your first steps 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   en | genis 6: ❄️ Snow days until February 15 ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   en | ekran disi: EUROPE0/20 ['10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se']
+   en | genis 6: 🌸 Blossom days until May 10 ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   en | genis 6: 🫧 Sea days until August 10 ['13-yaz-se', '13-yaz-max']
+   en | genis 6: 🏮 Lantern days until November 5 ['13-sonbahar-se', '13-sonbahar-max']
+   en | ekran disi: ASIA locked ['01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max']
+   en | ekran disi: ASIA0/20 ['10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+   fr | genis 6: ⭐ Tes premiers pas 0/3 ['01-ilk-se', '02-adimlar-se', '01-ilk-max', '02-adimlar-max']
+   fr | ekran disi: EUROPE verrouillé ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se']
+   fr | genis 4: CadeauPRENDRE ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+   fr | genis 6: ⭐ Tes premiers pas 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   fr | genis 6: ❄️ Fête de la neige jusqu'au 15 février ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   fr | ekran disi: EUROPE0/20 ['10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se']
+   fr | genis 6: 🌸 Fête des fleurs jusqu'au 10 mai ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   fr | genis 6: 🫧 Fête de la mer jusqu'au 10 août ['13-yaz-se', '13-yaz-max']
+   fr | genis 6: 🏮 Fête des lanternes jusqu'au 5 novembre ['13-sonbahar-se', '13-sonbahar-max']
+   fr | ekran disi: ASIE verrouillé ['01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max']
+   fr | ekran disi: ASIE0/20 ['10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+== miss 47
+   NALBUR NURİ enfr
+   TOMBİK BÜFE enfr
+   ŞEKERCİ ŞÜKRÜ enfr
+   BERBER BAYRAM enfr
+   PAŞA LOKANTA enfr
+   FÖNCÜ FERDİ enfr
+   ŞIPSAK FOTO enfr
+   TOSUN MARKET enfr
+   GEVREK FIRIN enfr
+   TERZİ TEYZE enfr
+   KUAFÖR KAFA enfr
+   DÖNERCİ DOYUR enfr
+   Flix Atış enfr
+   Flix enfr
+   FLIX TOYS enfr
+   presents enfr
+   PAR enfr
+   FLIX enfr
+   TÜRKİYE en
+   PAR! en
+   Legal & Information en
+   About · Credits en
+   Flix Atış 1.7.0 · FLIX TOYS enfr
+   flixtoysofficial.com enfr
+   PAR 2 enfr
+   · par enfr
+   ŞALGAMCI ŞAHAP enfr
+   MIDYECİ MİDO enfr
+   PİŞMANİYECİ PİŞO enfr
+   BAKLAVACI BARIŞ enfr
+   KÜNEFECİ KEMAL enfr
+   GÖZLEMECİ GÜLÜ enfr
+   TESBİHÇİ TAHSİN enfr
+   BÜFE enfr
+   BOZACI BOZO enfr
+   HALICI HAMDİ enfr
+   ÇAYCI ÇETİN enfr
+   ATI​Ş enfr
+   FLIX ATIŞ enfr
+   Snow en
+   days en
+   Flix Atış, Turkey · Level 3. I put the FLIX in the bucket in 3 shots. How many shots do you need? en
+   Challenge a friend en
+   Fête de la fr
+   neige fr
+   Flix Atış, Turquie · Niveau 3. J'ai mis le FLIX dans le seau en 3 tirs. Et toi, en combien de tirs ? fr
+   Défie un ami fr

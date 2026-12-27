@@ -1,0 +1,66 @@
+ok yeni es se
+ok donen es se
+ok eski es se
+ok donemler es se
+ok kart es se
+ok yeni es max
+ok donen es max
+ok eski es max
+ok donemler es max
+   metin es donem | Flix Atış, Turquía · Nivel 3. Metí el FLIX en el cubo en 3 tiros. ¿Cuántos tiros necesitas tú?
+ok kart es max
+== err 0
+== tr 1
+   es | ATIŞ ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+== cut 11
+   es | genis 6: ⭐ Tus primeros pasos 0/3 ['01-ilk-se', '02-adimlar-se', '01-ilk-max', '02-adimlar-max']
+   es | ekran disi: EUROPA bloqueado ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se']
+   es | genis 4: RegaloCOGER ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '06-donem-se', '07-donem-pencere-se', '10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max', '10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+   es | genis 6: ⭐ Tus primeros pasos 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   es | genis 6: ❄️ Fiesta de la nieve hasta el 15 de febrero ['06-donem-se', '07-donem-pencere-se', '06-donem-max', '07-donem-pencere-max']
+   es | ekran disi: EUROPA0/20 ['10-hosgeldin-se', '11-donem-disi-se', '12-eski-oyuncu-se', '13-yaz-se', '13-sonbahar-se']
+   es | genis 6: 🌸 Fiesta de las flores hasta el 10 de mayo ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   es | genis 6: 🫧 Fiesta del mar hasta el 10 de agosto ['13-yaz-se', '13-yaz-max']
+   es | genis 6: 🏮 Fiesta de los faroles hasta el 5 de noviembre ['13-sonbahar-se', '13-sonbahar-max']
+   es | ekran disi: ASIA bloqueado ['01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '06-donem-max', '07-donem-pencere-max']
+   es | ekran disi: ASIA0/20 ['10-hosgeldin-max', '11-donem-disi-max', '12-eski-oyuncu-max', '13-yaz-max', '13-sonbahar-max']
+== miss 39
+   NALBUR NURİ es
+   TOMBİK BÜFE es
+   ŞEKERCİ ŞÜKRÜ es
+   BERBER BAYRAM es
+   PAŞA LOKANTA es
+   FÖNCÜ FERDİ es
+   ŞIPSAK FOTO es
+   TOSUN MARKET es
+   GEVREK FIRIN es
+   TERZİ TEYZE es
+   KUAFÖR KAFA es
+   DÖNERCİ DOYUR es
+   Flix Atış es
+   Flix es
+   FLIX TOYS es
+   presents es
+   PAR es
+   FLIX es
+   Flix Atış 1.7.0 · FLIX TOYS es
+   flixtoysofficial.com es
+   PAR 2 es
+   · par es
+   ŞALGAMCI ŞAHAP es
+   MIDYECİ MİDO es
+   PİŞMANİYECİ PİŞO es
+   BAKLAVACI BARIŞ es
+   KÜNEFECİ KEMAL es
+   GÖZLEMECİ GÜLÜ es
+   TESBİHÇİ TAHSİN es
+   BÜFE es
+   BOZACI BOZO es
+   HALICI HAMDİ es
+   ÇAYCI ÇETİN es
+   ATI​Ş es
+   FLIX ATIŞ es
+   Fiesta de la es
+   nieve es
+   Flix Atış, Turquía · Nivel 3. Metí el FLIX en el cubo en 3 tiros. ¿Cuántos tiros necesitas tú? es
+   Reta a un amigo es
