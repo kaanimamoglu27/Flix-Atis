@@ -67,6 +67,7 @@ function drawCard() {
   const toy = cardToy(440); if (toy) g.drawImage(toy, W - 424, 908, 440, 440);
   big(n === 1 ? 'SEN DE YAPABİLİR MİSİN?' : 'SEN KAÇ ATIŞTA SOKARSIN?', 56, 1176, 76, yel, 610);
   g.textAlign = 'left'; big('FLIX ATIŞ', 56, 1254, 64, '#fff'); g.font = `700 28px ${RUB}`; g.fillStyle = '#fff'; g.fillText("Ücretsiz oyna · flixgamestudios.com", 56, 1306);
+  if (window.FlixGun) FlixGun.seal(g, 948, 372, 92);
   return cv;
 }
 async function shareCard() {

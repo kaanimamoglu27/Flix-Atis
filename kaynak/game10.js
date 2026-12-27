@@ -2112,7 +2112,7 @@ function freeLie(p) {
 function rating(shots, par) { const d = shots - par; return shots === 1 ? 'TEK ATIŞ!' : d <= -2 ? 'EFSANE!' : d === -1 ? 'SÜPER!' : d === 0 ? 'PAR!' : '+' + d; }
 function starsFor(shots, par) { return shots <= par ? 3 : shots <= par + 2 ? 2 : 1; }
 function win() {
-  P.phase = 'won'; P.celebrate = 1; P.winT = T; SFX.win(); buzz([20, 40, 20]); confetti(bucket.x, bucket.rimY + 0.3, bucket.z); camMode = 'win';
+  P.phase = 'won'; P.celebrate = 1; P.winT = T; if (window.FlixGun) { FlixGun.step('kova'); FlixGun.step('bolum'); FlixGun.round(); } SFX.win(); buzz([20, 40, 20]); confetti(bucket.x, bucket.rimY + 0.3, bucket.z); camMode = 'win';
   const nStars = starsFor(P.shot, LV.par), nFe = P.got.filter(Boolean).length;
   const fe = 10 + nStars * 5 + nFe * 5 + (P.shot < LV.par ? 10 : 0) + Math.min(5, P.reacts || 0) * 2;
   const prev = SAVE.lv[cur] || {s: 0, best: 99}, newWorld = WLOC(cur) === FREE_LEVELS - 1 && WIDX(cur) < WORLDS.length - 1 && !prev.done;
@@ -2337,7 +2337,7 @@ function frame(now) {
       const h = stepBody(P.body, 1 / 120, LV.wind, lvp);
       if (h === 'actor') { if (reactActor(P.body.lastA, P.body.p)) { P.reacts = (P.reacts || 0) + 1; squash = 0.8; if (startJuggle(P.body, P.body.lastA)) break; } }
       else if (h === 'bounce') { SFX.bounce(); squash = 1; buzz(10); } else if (h === 'cloth') { SFX.flap(); squash = 0.45; buzz(6); } else if (h === 'hit' || h === 'rim') { SFX.thud(vy0); squash = 0.6; if (P.body.ground && vy0 > 4) puff(P.body.p); }
-      P.body.got.forEach((g, k) => { if (g && !before[k] && !P.got[k]) { P.got[k] = true; stars[k].m.visible = false; sparks(stars[k].p, 0xffc20e); SFX.star(P.got.filter(Boolean).length - 1); hudFeathers(); } });
+      P.body.got.forEach((g, k) => { if (g && !before[k] && !P.got[k]) { P.got[k] = true; if (window.FlixGun) FlixGun.step('tuy'); stars[k].m.visible = false; sparks(stars[k].p, 0xffc20e); SFX.star(P.got.filter(Boolean).length - 1); hudFeathers(); } });
       if (P.body.done) { const B = P.body; placeToy(B.p); endShot(B); break; }
     }
     if (P.body) { placeToy(P.body.p); tuyUI(); const f = P.path && P.path[P.path.length - 1]; if (f && f.p.length < 400 && f.p[f.p.length - 1].distanceTo(P.body.p) > 0.25) f.p.push(P.body.p.clone()); }
@@ -2804,6 +2804,7 @@ function drawCard() {
   const toy = cardToy(440); if (toy) g.drawImage(toy, W - 424, 908, 440, 440);
   big(n === 1 ? 'SEN DE YAPABİLİR MİSİN?' : 'SEN KAÇ ATIŞTA SOKARSIN?', 56, 1176, 76, yel, 610);
   g.textAlign = 'left'; big('FLIX ATIŞ', 56, 1254, 64, '#fff'); g.font = `700 28px ${RUB}`; g.fillStyle = '#fff'; g.fillText("Ücretsiz oyna · flixgamestudios.com", 56, 1306);
+  if (window.FlixGun) FlixGun.seal(g, 948, 372, 92);
   return cv;
 }
 async function shareCard() {
@@ -2822,3 +2823,12 @@ $('shareB').addEventListener('click', shareCard);
 
 if (!NATIVE || BOT) window.__A = {boxes: () => boxes, facadeTex, buyWorld, worldReady, WORLDS, worldOpen, curWorld, nextLevel, playLevel, openPack, openDaily, levelLocked, startJuggle, get shopTab() { return shopTab; }, openShop, grant, addFe, lose, reviveRun, maybeInterstitial, actors: () => actors, reactActor, win, openLevels, X: {scene, camera, toyRoot, toyM, renderer, get bucket() { return bucket; }, get world() { return world; }, stars: () => stars}, P, LEVELS, startLevel, solveShot, state: () => state, SAVE, get LV() { return LV; }, cam: () => camMode, SKINS, TRAILS};
 resize(); openHome(); requestAnimationFrame(frame);
+// ---- FLIX gün: first steps, welcome back, seasonal look (flix-gun.js) ----
+if (window.FlixGun && !BOT) FlixGun.start({
+  root: '#app', menu: () => state === 'home', probe: '#play', at: ['#wpick', 'beforebegin'], pill: 'align-self:center;margin:0 auto 10px', snow: '#homeL', firstTop: '17%',
+  lang: () => window.FlixI18n ? FlixI18n.lang : 'tr', old: () => Object.keys(SAVE.lv).length > 0, seen: () => SAVE.daily && SAVE.daily.last ? Date.parse(SAVE.daily.last) : 0,
+  ic: '🪶', first: 100, back: 150, partyDelay: 250, give: (n) => { addFe(n); }, sound: (k) => k === 'win' ? SFX.yay() : SFX.tap(),
+  look: {font: 'Rubik,sans-serif', disp: "'Barlow Condensed',Impact,sans-serif", canvas: "'Barlow Condensed',Impact,sans-serif"},
+  firstT: {tr: 'İLK KOVA TAMAM!', en: 'FIRST BUCKET!', fr: 'PREMIER SEAU !', de: 'ERSTER EIMER!', es: '¡PRIMER CUBO!', ar: 'أول دلو!'},
+  steps: [{id: 'kova', n: 1, t: {tr: 'FLIX’i kovaya sok', en: 'Land FLIX in the bucket', fr: 'Envoie FLIX dans le seau', de: 'Triff mit FLIX in den Eimer', es: 'Mete a FLIX en el cubo', ar: 'أدخل FLIX في الدلو'}}, {id: 'tuy', n: 1, t: {tr: 'Bir altın tüy topla', en: 'Collect a golden feather', fr: 'Ramasse une plume dorée', de: 'Sammle eine goldene Feder', es: 'Recoge una pluma dorada', ar: 'اجمع ريشة ذهبية'}}, {id: 'bolum', n: 3, t: {tr: '3 bölüm bitir', en: 'Finish 3 levels', fr: 'Termine 3 niveaux', de: 'Schaff 3 Level', es: 'Termina 3 niveles', ar: 'أكمل 3 مراحل'}}]
+});
